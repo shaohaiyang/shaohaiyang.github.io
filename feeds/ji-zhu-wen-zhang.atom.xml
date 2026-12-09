@@ -1,0 +1,919 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>邵海杨的技术博客 - 技术文章</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/ji-zhu-wen-zhang.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-09T09:48:16.107675+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>绝影 X30 / X30 Pro 二次开发与实机操作说明</title><link href="https://shaohaiyang.github.io/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html" rel="alternate"/><published>2026-10-27T12:00:00+08:00</published><updated>2026-12-09T09:48:16.107675+08:00</updated><author><name>邵海杨</name></author><id>tag:shaohaiyang.github.io,2026-10-27:/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html</id><summary type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2. 操作总览 3. 设备、网络与端口 4.…&lt;/p&gt;</summary><content type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理
+适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28&lt;/p&gt;
+&lt;h2 id="_1"&gt;目录&lt;/h2&gt;
+&lt;p&gt;1. 安全须知 2. 操作总览 3. 设备、网络与端口 4. 开机并进入力控站立 5. SSH 登录与重启运动程序 6. 连接开发机与试运行 7. 单动作操作 8. 健康操组合动作 9. 手柄动作录制 10. FastMCP 与语音控制 11. 参数与安全基线 12. 紧急处理 13. 结束操作 14. 常见问题 附录：接口与状态速查&lt;/p&gt;
+&lt;h2 id="_2"&gt;!安全须知&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;先安全，后动作&lt;/strong&gt; 机器狗在力控站立状态下会主动改变身体姿态。任何动作测试都必须确保周围空旷、地面平整、人员远离，并且操作人员可以立即触发硬急停。软急停不能替代硬急停。
+🛑&lt;/p&gt;
+&lt;h4 id="_3"&gt;必须做到&lt;/h4&gt;
+&lt;p&gt;操作前确认硬急停可用；测试时保持至少 3 米安全距离；先小幅度、低速度、短时间验证。
+🚫&lt;/p&gt;
+&lt;h4 id="_4"&gt;禁止场景&lt;/h4&gt;
+&lt;p&gt;不要在楼梯、斜坡、湿滑地面、狭窄通道、人员密集区或负载参数未配置时运行姿态动作。&lt;/p&gt;
+&lt;h3 id="_5"&gt;动作风险等级&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;动作&lt;/th&gt;
+&lt;th&gt;风险&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;肩部 Roll&lt;/td&gt;
+&lt;td&gt;中&lt;/td&gt;
+&lt;td&gt;身体左右倾斜，幅度过大或节奏过快可能影响平衡。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Yaw 扭头&lt;/td&gt;
+&lt;td&gt;中&lt;/td&gt;
+&lt;td&gt;身体转动会改变重心和周围空间占用。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;身体高度升降&lt;/td&gt;
+&lt;td&gt;较高&lt;/td&gt;
+&lt;td&gt;轴指令码与踏步前进/后退共用，状态错误时非常危险。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Pitch 抬头/低头&lt;/td&gt;
+&lt;td&gt;中&lt;/td&gt;
+&lt;td&gt;前后重心变化，需防止俯仰过大。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;健康操组合动作&lt;/td&gt;
+&lt;td&gt;高&lt;/td&gt;
+&lt;td&gt;连续多段动作，必须在单动作全部验证后再执行。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="2"&gt;2操作总览&lt;/h2&gt;
+&lt;p&gt;1️⃣&lt;/p&gt;
+&lt;h4 id="_6"&gt;准备现场&lt;/h4&gt;
+&lt;p&gt;空旷平整地面、硬急停、网络连通、电量充足。
+2️⃣&lt;/p&gt;
+&lt;h4 id="_7"&gt;进入力控站立&lt;/h4&gt;
+&lt;p&gt;通过手柄或官方控制程序起立并切入力控模式。
+3️⃣&lt;/p&gt;
+&lt;h4 id="_8"&gt;先试运行&lt;/h4&gt;
+&lt;p&gt;所有脚本先执行 &lt;code&gt;--dry-run&lt;/code&gt;，再小幅度真机测试。
+4️⃣&lt;/p&gt;
+&lt;h4 id="_9"&gt;再组合演出&lt;/h4&gt;
+&lt;p&gt;单动作稳定后，再运行健康操组合动作。
+5️⃣&lt;/p&gt;
+&lt;h4 id="_10"&gt;远程维护&lt;/h4&gt;
+&lt;p&gt;SSH 登录运动主机，使用 &lt;code&gt;restart.sh&lt;/code&gt; 重启运动程序。
+6️⃣&lt;/p&gt;
+&lt;h4 id="_11"&gt;录制动作&lt;/h4&gt;
+&lt;p&gt;用 &lt;code&gt;x30_manual_action_recorder.py&lt;/code&gt; 记录手柄动作参数和 replay 数据。
+7️⃣&lt;/p&gt;
+&lt;h4 id="_12"&gt;语音控制&lt;/h4&gt;
+&lt;p&gt;通过 FastMCP 将动作封装为 LLM / 语音助手可调用的 Tools。
+&lt;strong&gt;相关脚本与文档&lt;/strong&gt; &lt;code&gt;force_stand_shoulder_alternating.py&lt;/code&gt;、&lt;code&gt;force_stand_yaw_motion.py&lt;/code&gt;、&lt;code&gt;force_stand_body_height_motion.py&lt;/code&gt;、&lt;code&gt;force_stand_pitch_motion.py&lt;/code&gt;、&lt;code&gt;force_stand_dance.py&lt;/code&gt;、&lt;code&gt;x30_manual_action_recorder.py&lt;/code&gt;、&lt;code&gt;x30_mcp_server.py&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id="3"&gt;3设备、网络与端口&lt;/h2&gt;
+&lt;h3 id="31"&gt;3.1 现场准备&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;地面平整、干燥、无杂物，周围至少留出 3 米安全空间。&lt;/li&gt;
+&lt;li&gt;机器人电量充足，电池安装牢固，机身无明显异常。&lt;/li&gt;
+&lt;li&gt;负载已按应用手册安装并配置 &lt;code&gt;motion.toml&lt;/code&gt; 负载参数。&lt;/li&gt;
+&lt;li&gt;操作人员可随时触及硬急停，并已测试软急停功能。&lt;/li&gt;
+&lt;li&gt;确认机器人当前不在楼梯、斜坡或狭窄区域。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="32"&gt;3.2 网络连接&lt;/h3&gt;
+&lt;p&gt;本套姿态动作脚本只需要与&lt;strong&gt;运动主机&lt;/strong&gt; 通信。电脑通过机器狗 WiFi 或尾部网口接入同一网段。
+| 设备/服务      | 默认地址            | 用途                        |
+|------------|-----------------|---------------------------|
+| 运动主机       | &lt;code&gt;192.168.1.103&lt;/code&gt; | 接收 UDP 运动/姿态指令，端口 &lt;code&gt;43893&lt;/code&gt; |
+| 感知主机       | &lt;code&gt;192.168.1.105&lt;/code&gt; | 地形图、感知、充电；本套基础动作不依赖       |
+| 智能控制器/导航主机 | &lt;code&gt;192.168.1.106&lt;/code&gt; | 导航、建图、巡检业务；本套基础动作不依赖      |&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ping 192.168.1.103
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;如果 ping 不通，先检查 WiFi/网线、电脑 IP 网段、路由器和机器狗电源，不要继续发送运动指令。&lt;/p&gt;
+&lt;h3 id="33-local_portports-bind-port"&gt;3.3 端口语义：local_port、ports 与 bind-port&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;不要混淆三个端口&lt;/strong&gt; &lt;code&gt;--bind-port&lt;/code&gt; 不是根据 &lt;code&gt;local_port&lt;/code&gt; 来的，而是必须等于 &lt;code&gt;network.toml&lt;/code&gt; 中 &lt;code&gt;ports&lt;/code&gt; 列表里分配给“开发机”的接收端口。
+| 位置                    | 含义                            | 示例                   |
+|-----------------------|-------------------------------|----------------------|
+| &lt;code&gt;192.168.1.103:43893&lt;/code&gt; | 运动主机 UDP 控制接收端口，开发机向机器狗发指令时使用 | 固定                   |
+| &lt;code&gt;local_port = 43893&lt;/code&gt;  | 运动主机本地 UDP 端口，不是开发机录制程序要绑定的端口 | 通常不修改                |
+| &lt;code&gt;ips = [...]&lt;/code&gt;         | 状态上报的目标设备 IP 列表               | &lt;code&gt;192.168.1.50&lt;/code&gt;       |
+| &lt;code&gt;ports = [...]&lt;/code&gt;       | 与 &lt;code&gt;ips&lt;/code&gt; 一一对应的目标接收端口           | &lt;code&gt;45000&lt;/code&gt;              |
+| &lt;code&gt;--bind-port&lt;/code&gt;         | 开发机程序在本机绑定的 UDP 接收端口          | 必须等于 &lt;code&gt;ports&lt;/code&gt; 中开发机对应项 |&lt;/p&gt;
+&lt;p&gt;示例：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ips   = [&amp;quot;192.168.1.105&amp;quot;, &amp;quot;192.168.1.106&amp;quot;, &amp;quot;192.168.1.50&amp;quot;]
+ports = [43897,           43897,           45000]
+
+&lt;span class="gh"&gt;#&lt;/span&gt; 开发机是第三个 IP，所以录制程序使用第三个端口
+python3 x30_manual_action_recorder.py --bind-port 45000
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="34-python"&gt;3.4 Python 环境&lt;/h3&gt;
+&lt;p&gt;基础动作脚本只依赖 Python 3 标准库；FastMCP 语音服务需要额外安装 &lt;code&gt;fastmcp&lt;/code&gt;。进入文档目录：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cd 机器狗开发资料/二次开发API文档
+python3 --version
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2 id="4"&gt;4开机并进入力控站立&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;开机：&lt;/strong&gt; 按产品手册正常开启机器人电源和智能控制器，等待系统启动完成。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;连接手柄：&lt;/strong&gt; 开启手柄并确认与机器人连接，电量显示正常。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;起立：&lt;/strong&gt; 在安全场地按手柄“起立”按钮，使机器人从趴下进入初始站立。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;切入力控：&lt;/strong&gt; 按手柄“力控”按钮，使机器人进入力控站立状态。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;确认状态：&lt;/strong&gt; 官方 App/手柄界面应显示力控状态。只有确认处于力控站立后，才能运行本文档命令。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;关键状态判断&lt;/strong&gt; 姿态动作要求机器人处于 &lt;strong&gt;力控站立&lt;/strong&gt; （遥测 &lt;code&gt;basic_state=3&lt;/code&gt;）。如果机器人处于踏步状态，尤其是身体高度指令 &lt;code&gt;0x31010130&lt;/code&gt; 会变成前进/后退速度指令，严禁运行身体高度脚本。
+&lt;strong&gt;为什么不自动起立？&lt;/strong&gt; 自动发送起立/力控命令可能因为当前状态不同而触发意外的状态切换。姿态动作脚本刻意只做“轴指令”，把状态准备交给操作人员或官方控制程序。&lt;/p&gt;
+&lt;h2 id="5ssh"&gt;5SSH 登录与重启运动程序&lt;/h2&gt;
+&lt;h3 id="51"&gt;5.1 各主机访问方式&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;主机&lt;/th&gt;
+&lt;th&gt;地址&lt;/th&gt;
+&lt;th&gt;资料中的访问方式&lt;/th&gt;
+&lt;th&gt;默认凭据&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;运动主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.103&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;SSH&lt;/td&gt;
+&lt;td&gt;用户 &lt;code&gt;ysc&lt;/code&gt;，密码 &lt;code&gt;'&lt;/code&gt;（英文单引号）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;导航主机/智能控制器&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.106&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;VNC&lt;/td&gt;
+&lt;td&gt;密码 &lt;code&gt;123456&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;感知主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.105&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;资料未提供 SSH 登录方式&lt;/td&gt;
+&lt;td&gt;未提供；主要使用 UDP/ROS 接口&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;仅资料明确给出的默认值&lt;/strong&gt; 以上是应用手册中的出厂/默认信息，实际项目可能已由集成商修改。尤其是 &lt;code&gt;192.168.1.105&lt;/code&gt;，资料只列出了地形图、感知、充电和 ROS 服务，没有给出 SSH 用户名和密码，不能根据其他主机推断。&lt;/p&gt;
+&lt;h3 id="52"&gt;5.2 登录运动主机&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;ssh&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;ysc&lt;/span&gt;&lt;span class="mf"&gt;@192.168.1.103&lt;/span&gt;
+&lt;span class="cp"&gt;# 提示密码时输入一个英文单引号：&lt;/span&gt;
+&lt;span class="err"&gt;&amp;#39;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="53"&gt;5.3 重启运动程序&lt;/h3&gt;
+&lt;p&gt;运动程序脚本位于 &lt;code&gt;/home/ysc/jy_exe/scripts&lt;/code&gt;。修改 &lt;code&gt;motion.toml&lt;/code&gt;、&lt;code&gt;network.toml&lt;/code&gt; 等配置后，需要重启运动程序才能生效。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;ssh&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;ysc&lt;/span&gt;&lt;span class="mf"&gt;@192.168.1.103&lt;/span&gt;
+&lt;span class="n"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;~/&lt;/span&gt;&lt;span class="n"&gt;jy_exe&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;scripts&lt;/span&gt;
+&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;restart&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;sh&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;如果提示权限不足，可以执行：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;bash restart.sh
+# 或
+chmod +x restart.sh &amp;amp;&amp;amp; ./restart.sh
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="54"&gt;5.4 相关维护脚本&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;脚本&lt;/th&gt;
+&lt;th&gt;作用&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;restart.sh&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;重启运动程序&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;stop.sh&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;停止运动程序&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;show_log.sh&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;查看运动程序实时事件日志&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cd ~/jy_exe/scripts
+./show_log.sh
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;重启前确认&lt;/strong&gt; 机器人应处于安全、稳定状态，不要正在行走、踏步或执行导航任务。重启期间控制链路可能暂时中断，手柄或外部控制程序可能提示连接断开。不要在故障未排查时反复重启。&lt;/p&gt;
+&lt;h2 id="6"&gt;6连接开发机与试运行&lt;/h2&gt;
+&lt;p&gt;所有脚本都支持 &lt;code&gt;--dry-run&lt;/code&gt;。它不会连接机器人，只打印将发送的动作序列，用于检查参数、方向和动作节奏。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cd 机器狗开发资料/二次开发API文档
+
+&lt;span class="gh"&gt;#&lt;/span&gt; 不连接机器人，检查肩部动作
+python3 force_stand_shoulder_alternating.py --dry-run --side alternate --cycles 2
+
+&lt;span class="gh"&gt;#&lt;/span&gt; 检查 Yaw 动作
+python3 force_stand_yaw_motion.py --dry-run --direction alternate --cycles 2
+
+&lt;span class="gh"&gt;#&lt;/span&gt; 检查身体高度动作
+python3 force_stand_body_height_motion.py --dry-run --direction alternate --cycles 2
+
+&lt;span class="gh"&gt;#&lt;/span&gt; 检查 Pitch 动作
+python3 force_stand_pitch_motion.py --dry-run --direction alternate --cycles 2
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;推荐首次真机顺序&lt;/strong&gt; 先测试肩部 Roll → Yaw → 身体高度 → Pitch → 最后健康操组合动作。每个动作先用 &lt;code&gt;--amplitude 1500~2000&lt;/code&gt;，每次只运行 1~2 轮。&lt;/p&gt;
+&lt;h2 id="7"&gt;7单动作操作&lt;/h2&gt;
+&lt;h3 id="71-roll"&gt;7.1 肩部耸起 / Roll&lt;/h3&gt;
+&lt;p&gt;控制接口：左摇杆 X 轴 &lt;code&gt;0x31010131&lt;/code&gt;。正值左肩耸起，负值右肩耸起。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="gh"&gt;#&lt;/span&gt; 左右交替，先小幅度
+python3 force_stand_shoulder_alternating.py \
+  --side alternate \
+  --amplitude 2000 \
+  --hold 0.8 \
+  --neutral 0.3 \
+  --cycles 2
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;code&gt;--side&lt;/code&gt; 支持 &lt;code&gt;left&lt;/code&gt;、&lt;code&gt;right&lt;/code&gt;、&lt;code&gt;alternate&lt;/code&gt;，也支持“左/右/交替”。&lt;/p&gt;
+&lt;h3 id="72-yaw"&gt;7.2 Yaw 左右扭头&lt;/h3&gt;
+&lt;p&gt;控制接口：右摇杆 X 轴 &lt;code&gt;0x31010135&lt;/code&gt;。正值向右，负值向左。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="gh"&gt;#&lt;/span&gt; 左右交替扭头
+python3 force_stand_yaw_motion.py \
+  --side alternate \
+  --amplitude 2000 \
+  --hold 0.8 \
+  --neutral 0.3 \
+  --cycles 2
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="73"&gt;7.3 抬高 / 降低身体&lt;/h3&gt;
+&lt;p&gt;控制接口：左摇杆 Y 轴 &lt;code&gt;0x31010130&lt;/code&gt;。正值抬高，负值降低。
+&lt;strong&gt;只在力控站立下执行&lt;/strong&gt; 同一个指令码在踏步状态下表示前进/后退速度。运行命令前必须再次确认机器人没有进入踏步状态。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="gh"&gt;#&lt;/span&gt; 升降交替
+python3 force_stand_body_height_motion.py \
+  --direction alternate \
+  --amplitude 1500 \
+  --hold 0.6 \
+  --neutral 0.3 \
+  --cycles 2
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="74-pitch"&gt;7.4 Pitch 抬头 / 低头&lt;/h3&gt;
+&lt;p&gt;控制接口：右摇杆 Y 轴 &lt;code&gt;0x31010102&lt;/code&gt;。正值抬头，负值低头。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="gh"&gt;#&lt;/span&gt; 抬头/低头交替
+python3 force_stand_pitch_motion.py \
+  --direction alternate \
+  --amplitude 2000 \
+  --hold 0.8 \
+  --neutral 0.3 \
+  --cycles 2
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="75"&gt;7.5 单动作参数速查&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;参数&lt;/th&gt;
+&lt;th&gt;含义&lt;/th&gt;
+&lt;th&gt;安全建议&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--amplitude&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;轴值绝对值，范围 1~32767，满量程约 32767&lt;/td&gt;
+&lt;td&gt;首次使用 1500~2000；逐步增加&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--hold&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;每侧保持时间，秒&lt;/td&gt;
+&lt;td&gt;首次 0.5~0.8 秒&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--neutral&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;回中保持时间，秒&lt;/td&gt;
+&lt;td&gt;至少 0.2 秒，避免动作连续过猛&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--cycles&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;循环次数&lt;/td&gt;
+&lt;td&gt;首次 1~2 轮&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--rate&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;轴指令发送频率，必须 ≥2 Hz&lt;/td&gt;
+&lt;td&gt;默认 20 Hz，不建议随意降低&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="8"&gt;8多轴并发健康操&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;force_stand_dance.py&lt;/code&gt; 已改为基于 &lt;code&gt;x30_timeline.py&lt;/code&gt; 的时间轴调度器。每个控制周期同时发送 LX/LY/RX/RY 四个轴，动作之间使用缓动插值，不再是一个动作执行完才执行下一个动作。
+&lt;strong&gt;并发示例&lt;/strong&gt; 一个时间轴 step 的 &lt;code&gt;axes&lt;/code&gt; 可以同时写多个轴： &lt;code&gt;{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}&lt;/code&gt;。 播放器会在同一周期发送这四个轴，实现真正的同时动作。
+| 动作段        | 并发轴          | 说明                        |
+|------------|--------------|---------------------------|
+| 左三圈        | RX + LX      | 向左 Yaw 同时叠加侧倾，三次组合        |
+| 右三圈        | RX + LX      | 向右 Yaw 同时叠加反向侧倾           |
+| 身体扭扭       | LX + RX      | Roll 与 Yaw 同时反向扭动         |
+| 屁股扭扭       | RX + LY + RY | 左右 Yaw、身体升降和 Pitch 三轴并发   |
+| 抖抖手呀       | LX + RX      | 肩部 Roll 快速交替，叠加轻微 Yaw     |
+| 上下升降 / 抖抖脚 | LY + RY + LX | 身体高度随机升降，叠加小 Pitch 和 Roll |
+| 收尾点头       | RY           | 抬头/低头后回中                  |&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;参考手柄录制数据修正幅度&lt;/strong&gt; 原先非身高动作只有约 3000，实机几乎不可见。新版所有非身高动作轴默认在 &lt;code&gt;22000~32000&lt;/code&gt; 之间随机，身体高度 LY 也默认使用 &lt;code&gt;22000~32000&lt;/code&gt;，并增加开场四轴并发大姿态和更长的保持时间。可用 &lt;code&gt;--amplitude-min/max&lt;/code&gt; 和 &lt;code&gt;--height-min/max&lt;/code&gt; 调整范围。&lt;/p&gt;
+&lt;h3 id="81"&gt;8.1 时间轴预览&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python3 force_stand_dance.py --dry-run --seed 42
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;dry-run 会打印每个 step 的名称、目标轴值、过渡时间、保持时间和缓动方式，不连接机器人。&lt;/p&gt;
+&lt;h3 id="82"&gt;8.2 首次真机演示&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python3 force_stand_dance.py \
+  --tempo 0.9 \
+  --gap 0.8 \
+  --rate 30 \
+  --amplitude-min 22000 \
+  --amplitude-max 32000 \
+  --height-min 22000 \
+  --height-max 32000 \
+  --seed 42
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="83"&gt;8.3 正常演示参数&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python3 force_stand_dance.py \
+  --tempo 0.8 \
+  --gap 0.6 \
+  --rate 30 \
+  --amplitude-min 22000 \
+  --amplitude-max 32000 \
+  --height-min 22000 \
+  --height-max 32000
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="84"&gt;8.4 时间轴参数&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;参数&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;th&gt;建议&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--amplitude&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;可选固定非身高动作幅度；不指定时使用随机范围&lt;/td&gt;
+&lt;td&gt;通常不指定&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--amplitude-min&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;非身高动作随机幅度绝对值下限&lt;/td&gt;
+&lt;td&gt;默认 22000；安全测试可调低&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--amplitude-max&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;非身高动作随机幅度绝对值上限&lt;/td&gt;
+&lt;td&gt;默认 32000；不得超过 32767&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--tempo&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;基本节拍，单位秒&lt;/td&gt;
+&lt;td&gt;越大越慢；首次 0.9~1.2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--gap&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;动作段之间的中立间隔&lt;/td&gt;
+&lt;td&gt;首次 0.8~1.0 秒&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--rate&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;时间轴控制频率&lt;/td&gt;
+&lt;td&gt;默认 30 Hz，最小 2 Hz；建议 30~50 Hz&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--height-min&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;身高 LY 随机幅度绝对值下限&lt;/td&gt;
+&lt;td&gt;默认 22000；安全测试可调低&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--height-max&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;身高 LY 随机幅度绝对值上限&lt;/td&gt;
+&lt;td&gt;默认 32000；不得超过 32767&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--seed&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;随机种子&lt;/td&gt;
+&lt;td&gt;固定后每次生成相同身高幅度，便于复现&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;首次真机务必降级测试&lt;/strong&gt; 首次真机建议先降低所有轴的范围，例如 &lt;code&gt;--amplitude-min 4000 --amplitude-max 8000 --height-min 3000 --height-max 6000&lt;/code&gt;，确认动作方向和时序正确后，再逐步提高。整个时间轴只能在力控站立状态下运行。&lt;/p&gt;
+&lt;h2 id="9"&gt;9手柄动作录制&lt;/h2&gt;
+&lt;p&gt;当操作人员使用手柄在力控站立模式下控制机器狗时，录制程序只监听运动主机上报的 UDP 遥测，不发送运动指令，自动识别并记录动作参数。&lt;/p&gt;
+&lt;h3 id="91"&gt;9.1 数据链路&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;手柄 → 运动主机 192.168.1.103
+          │ UDP 遥测：RcsData / MotionStateData / ControllerSensorData
+          ▼
+开发机 x30_manual_action_recorder.py
+          │
+          ├─ samples.csv
+          ├─ actions.jsonl
+          ├─ state_events.jsonl
+          └─ summary.json
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="92-networktoml"&gt;9.2 配置 network.toml&lt;/h3&gt;
+&lt;p&gt;需要在运动主机的 &lt;code&gt;/home/ysc/jy_exe/conf/network.toml&lt;/code&gt; 中加入开发机 IP 和接收端口，并重启运动程序。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ip = &amp;quot;192.168.1.105&amp;quot;
+target_port = 43897
+local_port = 43893
+
+ips = [&amp;quot;192.168.1.105&amp;quot;, &amp;quot;192.168.1.106&amp;quot;, &amp;quot;192.168.1.50&amp;quot;]
+ports = [43897, 43897, 45000]
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;端口对应关系&lt;/strong&gt; 上例中开发机是 &lt;code&gt;192.168.1.50&lt;/code&gt;，对应端口是 &lt;code&gt;45000&lt;/code&gt;，因此录制程序必须使用 &lt;code&gt;--bind-port 45000&lt;/code&gt;。&lt;code&gt;local_port=43893&lt;/code&gt; 是运动主机本地端口，不是开发机要绑定的端口。详见 3.3 节。&lt;/p&gt;
+&lt;h3 id="93"&gt;9.3 启动录制&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cd 机器狗开发资料/二次开发API文档
+
+&lt;span class="gh"&gt;#&lt;/span&gt; 录制到 Ctrl-C
+python3 x30_manual_action_recorder.py   --bind-port 45000   --session-name force_stand_test
+
+&lt;span class="gh"&gt;#&lt;/span&gt; 固定录制 60 秒
+python3 x30_manual_action_recorder.py   --bind-port 45000   --duration 60
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="94"&gt;9.4 自动识别的动作参数&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;遥测轴&lt;/th&gt;
+&lt;th&gt;指令码&lt;/th&gt;
+&lt;th&gt;正值&lt;/th&gt;
+&lt;th&gt;负值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;LX&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;0x31010131&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;左肩耸起&lt;/td&gt;
+&lt;td&gt;右肩耸起&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;LY&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;0x31010130&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;抬高身体&lt;/td&gt;
+&lt;td&gt;降低身体&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;RX&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;0x31010135&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;向右扭头&lt;/td&gt;
+&lt;td&gt;向左扭头&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;RY&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;0x31010102&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;向上抬头&lt;/td&gt;
+&lt;td&gt;向下低头&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;每个动作记录包含方向、峰值/平均轴值、持续时间、起止状态，以及可直接复现的 &lt;code&gt;replay&lt;/code&gt; 参数。&lt;/p&gt;
+&lt;h3 id="95"&gt;9.5 输出文件&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;文件&lt;/th&gt;
+&lt;th&gt;内容&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;samples.csv&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;摇杆值、原始轴值、状态、IMU、里程、电量等&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;actions.jsonl&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;识别出的动作方向、峰值幅度、持续时间和 replay 参数&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;state_events.jsonl&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;basic_state&lt;/code&gt; / &lt;code&gt;gait_state&lt;/code&gt; 变化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;summary.json&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;录制统计和全部动作汇总&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;常用参数：&lt;code&gt;--threshold 0.08&lt;/code&gt; 控制启动阈值，&lt;code&gt;--min-duration 0.05&lt;/code&gt; 过滤抖动，&lt;code&gt;--sample-hz 50&lt;/code&gt; 控制采样率。&lt;/p&gt;
+&lt;h2 id="10fastmcp-llm"&gt;10FastMCP 与 LLM 语音控制&lt;/h2&gt;
+&lt;p&gt;项目已增加 &lt;code&gt;x30_mcp_server.py&lt;/code&gt;，将机器狗动作封装为 MCP Tools，供支持 MCP 的 AI / LLM / 语音助手发现和调用。&lt;/p&gt;
+&lt;h3 id="101"&gt;10.1 语音控制链路&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;用户语音
+   → ASR 语音识别
+   → LLM 理解意图并选择 MCP Tool
+   → x30_mcp_server.py
+   → UDP 192.168.1.103:43893
+   → 机器狗执行姿态动作
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="102-dry-run"&gt;10.2 安装与 dry-run&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;cd 机器狗开发资料/二次开发API文档
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+
+&lt;span class="gh"&gt;#&lt;/span&gt; 不发送真实 UDP，只验证工具调用
+X30_MCP_DRY_RUN=1 python3 x30_mcp_server.py --transport stdio
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h3 id="103-mcp"&gt;10.3 已提供的 MCP 工具&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;工具&lt;/th&gt;
+&lt;th&gt;用途&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_connection_info&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;查询连接配置&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_soft_estop&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;软急停&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_all_axes_neutral&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;四轴回中&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_shoulder_motion&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;肩部 Roll&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_yaw_motion&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Yaw 扭头&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_body_height_motion&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;连续身体高度调整&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_pitch_motion&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Pitch 抬头/低头&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_health_dance&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;健康操组合动作&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;x30_read_telemetry&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;读取一帧遥测&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="104"&gt;10.4 安全配置&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;环境变量&lt;/th&gt;
+&lt;th&gt;作用&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;X30_MCP_DRY_RUN=1&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;模拟工具调用，不发送 UDP&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;X30_MCP_MAX_AMPLITUDE=2000&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;限制动作幅度上限&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;X30_MOTION_HOST&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;运动主机 IP，默认 &lt;code&gt;192.168.1.103&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;X30_MOTION_PORT&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;运动控制端口，默认 &lt;code&gt;43893&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;语音控制风险&lt;/strong&gt; 语音识别存在延迟和误识别风险。正式使用前必须先在 &lt;code&gt;X30_MCP_DRY_RUN=1&lt;/code&gt; 下验证 LLM 选择的工具和参数。HTTP 模式默认没有访问认证，不要将控制端口暴露到公网或不可信网络。&lt;/p&gt;
+&lt;h2 id="11"&gt;11参数与安全基线&lt;/h2&gt;
+&lt;h3 id="111"&gt;11.1 轴指令范围&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;值&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;原始轴值&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;[-32767, 32767]&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;0 为中位；手柄满杆约 ±32767&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;归一化摇杆值&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;[-1.0, 1.0]&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;遥测 &lt;code&gt;joystick[0]&lt;/code&gt;；raw ≈ LX × 32767&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;轴指令发送频率&lt;/td&gt;
+&lt;td&gt;≥ 2 Hz&lt;/td&gt;
+&lt;td&gt;建议 20 Hz，避免超时停止&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;心跳频率&lt;/td&gt;
+&lt;td&gt;≥ 2 Hz&lt;/td&gt;
+&lt;td&gt;脚本默认 5 Hz&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="112"&gt;11.2 推荐首次测试基线&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;参数&lt;/th&gt;
+&lt;th&gt;首次测试值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;肩部/Yaw/Pitch 幅度&lt;/td&gt;
+&lt;td&gt;1500~2000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;身体高度幅度&lt;/td&gt;
+&lt;td&gt;1000~1500&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;保持时间&lt;/td&gt;
+&lt;td&gt;0.5~0.8 秒&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;回中时间&lt;/td&gt;
+&lt;td&gt;0.3 秒以上&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;循环次数&lt;/td&gt;
+&lt;td&gt;1~2 次&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;动作段间隔&lt;/td&gt;
+&lt;td&gt;0.8~1.0 秒&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="113"&gt;11.3 真机前检查&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;已经完成 &lt;code&gt;--dry-run&lt;/code&gt;，动作序列符合预期。&lt;/li&gt;
+&lt;li&gt;机器人已处于力控站立状态，不在踏步状态。&lt;/li&gt;
+&lt;li&gt;已确认动作方向正确，没有左右/俯仰反向。&lt;/li&gt;
+&lt;li&gt;操作人员与机器人保持安全距离。&lt;/li&gt;
+&lt;li&gt;硬急停可用，软急停操作路径明确。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="12"&gt;12紧急处理&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;现象&lt;/th&gt;
+&lt;th&gt;立即动作&lt;/th&gt;
+&lt;th&gt;后续处理&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;机器人倾斜过大、即将失去平衡&lt;/td&gt;
+&lt;td&gt;立即触发硬急停；如可用，先执行软急停&lt;/td&gt;
+&lt;td&gt;停止所有脚本，检查机器人和场地，禁止带故障继续测试&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;动作方向与预期相反&lt;/td&gt;
+&lt;td&gt;立即停止脚本或硬急停&lt;/td&gt;
+&lt;td&gt;检查 &lt;code&gt;side/direction&lt;/code&gt; 参数和轴指令映射&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;机器人开始踏步或移动&lt;/td&gt;
+&lt;td&gt;立即停止脚本，发送软急停或按硬急停&lt;/td&gt;
+&lt;td&gt;确认是否误入踏步状态，尤其检查身体高度脚本&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;网络中断或脚本无响应&lt;/td&gt;
+&lt;td&gt;使用手柄或硬急停接管&lt;/td&gt;
+&lt;td&gt;等待机器人进入超时保护，检查网络和进程&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电机/驱动器过温、异味、异响&lt;/td&gt;
+&lt;td&gt;立即停止动作并趴下/断电&lt;/td&gt;
+&lt;td&gt;联系厂家或售后，不要继续运行&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;紧急停止流程&lt;/strong&gt; 1. 优先触发硬急停；2. 停止所有控制脚本；3. 确认机器人稳定并处于安全状态；4. 检查事故原因并记录；5. 未经检查不得再次上电运行。&lt;/p&gt;
+&lt;h2 id="13"&gt;13结束操作&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;等待当前动作脚本执行完成，确认机器人已经回到中位/正常站立姿态。&lt;/li&gt;
+&lt;li&gt;停止心跳和所有控制脚本，关闭终端程序。&lt;/li&gt;
+&lt;li&gt;通过手柄或官方控制程序将机器人恢复到安全的站立或趴下状态。&lt;/li&gt;
+&lt;li&gt;确认机器人周围无人后，按产品手册正常关机。&lt;/li&gt;
+&lt;li&gt;检查日志和异常提示，记录本次测试的幅度、节拍和现象。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;不要直接拔电&lt;/strong&gt; 正常情况下应按产品手册顺序停止运动程序、退出力控/踏步状态并关机，避免异常姿态下直接断电。&lt;/p&gt;
+&lt;h2 id="14"&gt;14常见问题&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;问题&lt;/th&gt;
+&lt;th&gt;可能原因&lt;/th&gt;
+&lt;th&gt;处理方式&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;脚本运行后机器人不动&lt;/td&gt;
+&lt;td&gt;未处于力控站立；网络不通；IP/端口错误&lt;/td&gt;
+&lt;td&gt;检查力控状态；&lt;code&gt;ping 192.168.1.103&lt;/code&gt;；确认 UDP 43893&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;动作和手动摇杆幅度不一致&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;--amplitude&lt;/code&gt; 不是满量程&lt;/td&gt;
+&lt;td&gt;4000 约为 12.2%；需接近满杆可用更大值并现场标定&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;动作方向相反&lt;/td&gt;
+&lt;td&gt;方向参数或轴映射理解错误&lt;/td&gt;
+&lt;td&gt;立即停止，检查 &lt;code&gt;side/direction&lt;/code&gt; 和资料中的正负方向&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;动作一会就停&lt;/td&gt;
+&lt;td&gt;轴指令或心跳频率不足&lt;/td&gt;
+&lt;td&gt;保持 &lt;code&gt;--rate&lt;/code&gt; ≥ 2 Hz，脚本默认 20 Hz；心跳默认 5 Hz&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;身体高度动作异常&lt;/td&gt;
+&lt;td&gt;机器人处于踏步状态，同一指令码变成前后速度&lt;/td&gt;
+&lt;td&gt;立即停止，确认并回到力控站立后再测试&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;脚本报 &lt;code&gt;ModuleNotFoundError&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;不在文档目录运行或 Python 路径不对&lt;/td&gt;
+&lt;td&gt;在 &lt;code&gt;二次开发API文档&lt;/code&gt; 目录内运行脚本&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;网络时通时断&lt;/td&gt;
+&lt;td&gt;WiFi 干扰、IP 冲突、电池电量低&lt;/td&gt;
+&lt;td&gt;改用网线，检查地址冲突和电量，降低动作幅度&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="a"&gt;A附录：接口与状态速查&lt;/h2&gt;
+&lt;h3 id="a1"&gt;A.1 力控站立四轴接口&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;功能&lt;/th&gt;
+&lt;th&gt;指令码&lt;/th&gt;
+&lt;th&gt;正值&lt;/th&gt;
+&lt;th&gt;负值&lt;/th&gt;
+&lt;th&gt;回中&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;左肩/右肩 Roll&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;0x31010131&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;左肩耸起&lt;/td&gt;
+&lt;td&gt;右肩耸起&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;身体高度&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;0x31010130&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;抬高身体&lt;/td&gt;
+&lt;td&gt;降低身体&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Yaw 扭头&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;0x31010135&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;向右扭头&lt;/td&gt;
+&lt;td&gt;向左扭头&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Pitch 俯仰&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;0x31010102&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;抬头&lt;/td&gt;
+&lt;td&gt;低头&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="a2"&gt;A.2 状态值速查&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;basic_state&lt;/th&gt;
+&lt;th&gt;状态&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;趴下&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;正在起立&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;初始站立&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;力控站立（本文动作的目标状态）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;踏步&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;正在趴下&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;软急停 / 摔倒&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="a3"&gt;A.3 主机与默认服务速查&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;主机&lt;/th&gt;
+&lt;th&gt;默认地址&lt;/th&gt;
+&lt;th&gt;主要服务/接口&lt;/th&gt;
+&lt;th&gt;资料中的访问方式&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;运动主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.103&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;UDP 43893、状态遥测、日志、配置&lt;/td&gt;
+&lt;td&gt;SSH：&lt;code&gt;ysc&lt;/code&gt; / &lt;code&gt;'&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;感知主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.105&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;UDP 43899 / 60000 / 3333、ROS 话题&lt;/td&gt;
+&lt;td&gt;资料未提供 SSH 凭据&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;导航主机/智能控制器&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.106&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;ROS 导航、TCP 30000、VNC&lt;/td&gt;
+&lt;td&gt;VNC 默认密码 &lt;code&gt;123456&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="a4"&gt;A.4 智能控制器指示灯&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;灯态&lt;/th&gt;
+&lt;th&gt;含义&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;绿色常亮&lt;/td&gt;
+&lt;td&gt;智能控制器正常工作&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;绿色闪烁&lt;/td&gt;
+&lt;td&gt;机器狗正在充电&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;黄色闪烁&lt;/td&gt;
+&lt;td&gt;导航时触发停避障&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;红色闪烁&lt;/td&gt;
+&lt;td&gt;机器狗处于低电量状态&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;灯灭&lt;/td&gt;
+&lt;td&gt;智能控制器未启动&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;文档依据&lt;/strong&gt; 《绝影X30接口规格书(beta) V0.0.10》《绝影X30巡检机器人本体监控协议 V1.0.9》《绝影X30 Pro应用手册 V0.0.8》《绝影X30Pro产品手册 V1.0.7》及本项目二次开发脚本。本文档为工程化整理，正式项目请以设备随附官方文档和现场固件为准。&lt;/p&gt;</content><category term="技术文章"/><category term="机器人"/><category term="具身智能"/></entry></feed>

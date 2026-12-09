@@ -1,135 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title>ShaoHaiyang Resume</title>
-  <meta name="description" content="Description">
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-<!--
-  <link rel="stylesheet" href="//unpkg.com/docsify/lib/themes/vue.css">
--->
-<style>
-/* 修改 GitHub 图标大小 */
-.github-corner svg {
-    height: 80px; /* 调整高度 */
-    width: 80px;  /* 调整宽度 */
-}
-
-  /* 现代简约简历样式 */
-  :root {
-    --main-color: #2c3e50;
-    --accent-color: #3498db;
-    --bg-color: #f9f9f9;
-    --text-color: #333;
-    --line-height: 1.7;
-  }
-
-  body {
-    background-color: var(--bg-color);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: var(--text-color);
-    line-height: var(--line-height);
-    margin: 0;
-    padding: 0;
-  }
-
-  /* 核心容器：限制宽度并保持居中，但内部文字靠左 */
-  .markdown-section {
-    max-width: 900px;
-    margin: 40px auto !important;
-    padding: 60px 80px !important;
-    background: #fff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    border-radius: 4px;
-    text-align: left !important; /* 强制左对齐 */
-  }
-
-  /* 标题美化 */
-  h1 {
-    font-size: 2.5rem;
-    color: var(--main-color);
-    border-bottom: 2px solid var(--main-color);
-    padding-bottom: 10px;
-    margin-bottom: 30px;
-    text-align: center; /* 唯独名字/主标题可以居中 */
-  }
-
-  h2 {
-    font-size: 1.5rem;
-    color: var(--accent-color);
-    border-left: 4px solid var(--accent-color);
-    padding-left: 12px;
-    margin-top: 40px;
-    margin-bottom: 20px;
-    background: rgba(52, 152, 219, 0.05);
-  }
-
-  h3 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-top: 20px;
-  }
-
-  /* 列表与链接 */
-  ul { padding-left: 20px; }
-  li { margin-bottom: 8px; }
-  
-  a {
-    color: var(--accent-color);
-    text-decoration: none;
-    transition: all 0.3s;
-  }
-  a:hover { text-decoration: underline; }
-
-  /* 强化的左对齐规则 */
-  p, li, blockquote, table {
-    text-align: left !important;
-  }
-
-  /* 打印优化：保证导出 PDF 时也是这个样子 */
-  @media print {
-    body { background: white; }
-    .markdown-section {
-      box-shadow: none;
-      margin: 0 !important;
-      padding: 20px !important;
-      max-width: 100%;
-    }
-    .github-corner { display: none; } /* 打印时隐藏不必要元素 */
-  }
-
-  /* 移动端适配 */
-  @media (max-width: 768px) {
-    .markdown-section {
-      margin: 10px !important;
-      padding: 30px 20px !important;
-    }
-  }
-
-body.no-sidebar .sidebar,
-body.no-sidebar .sidebar-toggle {
-    display: none !important;
-}
-
-body.no-sidebar .content {
-    left: 0px !important;
-}
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>邵海杨的技术博客</title>
+  <meta name="description" content="云计算 · AI 基础设施 · 具身智能 · 工程实践">
+  <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="邵海杨的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
 </head>
-<body class="no-sidebar">
-  <div id="app"></div>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://shaohaiyang.github.io/">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>邵海杨的技术博客</strong>
+<small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+          <a href="https://shaohaiyang.github.io/">首页</a>
+          <a href="https://shaohaiyang.github.io/archives.html">文章归档</a>
+          <a href="https://shaohaiyang.github.io/tags.html">标签</a>
+          <a href="https://shaohaiyang.github.io/resume.html">个人简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+  <section class="hero">
+    <p class="eyebrow">TECH NOTES &amp; FIELD EXPERIENCE</p>
+    <h1>邵海杨的技术博客</h1>
+    <p class="hero-sub">云计算 · AI 基础设施 · 具身智能 · 工程实践</p>
+    <p class="hero-desc">把 sqlAI 中沉淀的方案、复盘、选型记录和现场经验，整理成可检索、可分享的技术文章。</p>
+  </section>
+
+  <section class="article-list">
+      <article class="article-card">
+        <div class="article-card-meta">
+          <time datetime="2026-12-01T12:00:00+08:00">2026-12-01</time>
+            <a href="https://shaohaiyang.github.io/category/ju-shen-zhi-neng.html">具身智能</a>
+        </div>
+        <h2><a href="https://shaohaiyang.github.io/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html">各机型操作快捷键速查表（配套《速查卡》v1.1）</a></h2>
+          <div class="summary"><p>用途：把每台设备的遥控器/App/语音/接口按键集中到一张表，现场可直接对照操作。 重要说明：按键因固件版本、遥控器批次、App 版本不同可能变化；下表来自各厂商官方文档/产品说明书，但最终以机身贴纸、遥控器丝印、官方 App“按键说明”和随机手册为准。首次操作须有熟练人员在场。 通用约定 --- 1. 宇树 Unitree G1（双足人形） 来源：宇树《G…</p></div>
+          <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ji-qi-ren.html">#机器人</a><a href="https://shaohaiyang.github.io/tag/ju-shen-zhi-neng.html">#具身智能</a>          </div>
+      </article>
+      <article class="article-card">
+        <div class="article-card-meta">
+          <time datetime="2026-11-30T12:00:00+08:00">2026-11-30</time>
+            <a href="https://shaohaiyang.github.io/category/ju-shen-zhi-neng.html">具身智能</a>
+        </div>
+        <h2><a href="https://shaohaiyang.github.io/articles/20261130-ji-qi-ren-she-bei-qing-dan-yu-liu-bu-cao-zuo-su-cha-qia-xiu-ding-ban-v1-1.html">机器人设备清单与“六步操作”速查卡（修订版 v1.1）</a></h2>
+          <div class="summary"><p>版本：v1.1（核实修订版） 修订日期：2026-11-30 适用对象：现场操作员、活动执行、日常运维 重要说明：不同批次、固件版本、App 版本的按键/菜单可能不同。本文把动作统一为“开机→激活/连接→切换状态→趴下→休息→关机”六步；涉及具体组合键时，以机身铭牌、遥控器贴纸、官方 App 和随机手册为准。首次操作必须有供应商培训或熟练人员在场。 本次修订…</p></div>
+          <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ji-qi-ren.html">#机器人</a><a href="https://shaohaiyang.github.io/tag/ju-shen-zhi-neng.html">#具身智能</a>          </div>
+      </article>
+      <article class="article-card">
+        <div class="article-card-meta">
+          <time datetime="2026-10-27T12:00:00+08:00">2026-10-27</time>
+            <a href="https://shaohaiyang.github.io/category/ji-zhu-wen-zhang.html">技术文章</a>
+        </div>
+        <h2><a href="https://shaohaiyang.github.io/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html">绝影 X30 / X30 Pro 二次开发与实机操作说明</a></h2>
+          <div class="summary"><p>网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2. 操作总览 3. 设备、网络与端口 4.…</p></div>
+          <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ji-qi-ren.html">#机器人</a><a href="https://shaohaiyang.github.io/tag/ju-shen-zhi-neng.html">#具身智能</a>          </div>
+      </article>
+      <article class="article-card">
+        <div class="article-card-meta">
+          <time datetime="2026-10-12T12:00:00+08:00">2026-10-12</time>
+            <a href="https://shaohaiyang.github.io/category/yun-yuan-sheng-yu-ji-chu-she-shi.html">云原生与基础设施</a>
+        </div>
+        <h2><a href="https://shaohaiyang.github.io/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html">数据中心建设方案汇报摘要</a></h2>
+          <div class="summary"><p>数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提 MySQL 主从，不是分布式数据库。 不做仲裁，不引入…</p></div>
+          <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/yun-ji-suan.html">#云计算</a><a href="https://shaohaiyang.github.io/tag/ji-chu-she-shi.html">#基础设施</a><a href="https://shaohaiyang.github.io/tag/jie-jue-fang-an.html">#解决方案</a><a href="https://shaohaiyang.github.io/tag/shou-qian.html">#售前</a>          </div>
+      </article>
+  </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 邵海杨 · 用 Pelican 构建</p>
+      <p class="footer-links">
+          <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>
+      </p>
+    </div>
+  </footer>
 </body>
-
-<script>
-  window.$docsify = {
-loadNavbar: false,
-loadSidebar: false,
-coverpage: '_cover.md',
-    repo: 'shaohaiyang'
-  }
-</script>
-
-<script src="//unpkg.com/docsify/lib/docsify.min.js"></script>
-<script src="//unpkg.com/prismjs/components/prism-bash.js"></script>
 </html>

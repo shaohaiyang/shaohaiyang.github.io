@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh_cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器人设备清单与“六步操作”速查卡（修订版 v1.1） · 邵海杨的技术博客</title>
+  <meta name="description" content="版本：v1.1（核实修订版） 修订日期：2026-11-30 适用对象：现场操作员、活动执行、日常运维 重要说明：不同批次、固件版本、App 版本的按键/菜单可能不同。本文把动作统一为“开机→激活/连接→切换状态→趴下→休息→关机”六步；涉及具体组合键时，以机身铭牌、遥控器贴纸、官方 App...">
+  <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="邵海杨的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
+  
+<meta name="description" content="版本：v1.1（核实修订版） 修订日期：2026-11-30 适用对象：现场操作员、活动执行、日常运维 重要说明：不同批次、固件版本、App 版本的按键/菜单可能不同。本文把动作统一为“开机→激活/连接→切换状态→趴下→休息→关机”六步；涉及具体组合键时，以机身铭牌、遥控器贴纸、官方 App..."><meta name="keywords" content="机器人"><meta name="keywords" content="具身智能"></head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://shaohaiyang.github.io/">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>邵海杨的技术博客</strong>
+<small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+          <a href="https://shaohaiyang.github.io/">首页</a>
+          <a href="https://shaohaiyang.github.io/archives.html">文章归档</a>
+          <a href="https://shaohaiyang.github.io/tags.html">标签</a>
+          <a href="https://shaohaiyang.github.io/resume.html">个人简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+<article class="post">
+  <header class="post-header">
+    <p class="eyebrow">技术文章</p>
+    <h1>机器人设备清单与“六步操作”速查卡（修订版 v1.1）</h1>
+    <div class="post-meta">
+      <time datetime="2026-11-30T12:00:00+08:00">2026-11-30</time>
+        <span>·</span><a href="https://shaohaiyang.github.io/category/ju-shen-zhi-neng.html">具身智能</a>
+        <span>·</span><span>邵海杨</span>
+    </div>
+  </header>
+
+  <div class="post-content">
+    <blockquote>
+<p><strong>版本</strong>：v1.1（核实修订版）
+<strong>修订日期</strong>：2026-11-30
+<strong>适用对象</strong>：现场操作员、活动执行、日常运维
+<strong>重要说明</strong>：不同批次、固件版本、App 版本的按键/菜单可能不同。本文把动作统一为“开机→激活/连接→切换状态→趴下→休息→关机”六步；涉及具体组合键时，以机身铭牌、遥控器贴纸、官方 App 和随机手册为准。首次操作必须有供应商培训或熟练人员在场。
+<strong>本次修订</strong>：对照各厂商官方手册/官网/官方 FAQ 后，更正了云深处 X30 Pro 手柄键位、宇树 Go2 遥控器 L1/L2 组合、越疆 INFFNI 品牌与 App 名、启元 PrimeBOT、松延 NOETIX Run 与语音能力、高擎 Mini Pi 控制入口、宇树 As2/A2 双型号区分；并新增第 5 章“补充操作指南”。逐项更正见<strong>附录 A</strong>。配套《各机型操作快捷键速查表》含每款设备的完整按键表。</p>
+</blockquote>
+<hr>
+<h2 id="0-6">0. 先记住 6 条安全规则</h2>
+<ol>
+<li><strong>先清场</strong>：机器人周围至少 2 m 无人、无杂物；人形机器人必须有人做保护员；工业级机型（X30 Pro、A2）建议扩大到 3 m。</li>
+<li><strong>先急停</strong>：开机前确认急停未触发；任何异常（乱摆、异响、冒烟、失控）先按急停，不要先去点 App。</li>
+<li><strong>先停步再换姿态</strong>：行走/动作执行中，不切站立、趴下、阻尼、轮足模式。</li>
+<li><strong>先站后走</strong>：从趴下/阻尼/坐姿开始，先起立，再进入行走；不要从趴姿直接给速度。</li>
+<li><strong>先趴后关</strong>：关机前必须让机器人进入趴下/坐姿/低姿态并稳定，再断电源。</li>
+<li><strong>“休息”不是急停</strong>：休息 = 不断电、停止运动、保持官方坐姿/趴姿/待机；急停 = 异常时强制卸力/趴下/断电。</li>
+</ol>
+<p><strong>统一口令：一看电、二看急停、三清场；先站后走、先停后趴、先趴后关。</strong></p>
+<hr>
+<h2 id="1">1. 设备总清单</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>设备</th>
+<th>类型</th>
+<th>常用控制入口</th>
+<th>首次激活/绑定</th>
+<th>急停/断电</th>
+<th>日常关机要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>宇树 Unitree G1</td>
+<td>双足人形</td>
+<td>Unitree 官方 App + 遥控手柄</td>
+<td>App 登录、扫码/序列号绑定、固件升级、关节校准</td>
+<td>App 急停/机身急停；异常时直接断电池</td>
+<td>先坐/趴/站立锁定，再关手柄、长按机身电源、关电池</td>
+</tr>
+<tr>
+<td>2</td>
+<td>启元 Prime Q1（启元 Q1）</td>
+<td>小型双足人形（88cm/约16kg）</td>
+<td><strong>PrimeBOT / 启元机器人 App</strong> + 语音交互</td>
+<td>App 注册、蓝牙/Wi‑Fi 配网绑定、按提示完成初始化</td>
+<td>App 急停/机身急停/断电</td>
+<td>低姿态→退 App→长按电源</td>
+</tr>
+<tr>
+<td>3</td>
+<td>高擎 Mini Pi / Mini Pi plus</td>
+<td>小型双足/人形<strong>开发平台</strong></td>
+<td><strong>SDK（Python/C++）+ ROS1/ROS2 + 上位机；无通用消费 App</strong></td>
+<td>首次上电、零点标定、配置 CAN-FD 与 URDF</td>
+<td>软件释放控制权 + 物理断电；无硬件急停时先断使能</td>
+<td>停策略→释放控制权→断电</td>
+</tr>
+<tr>
+<td>4</td>
+<td>松延动力 小布米 Bumi</td>
+<td>小型双足人形（98cm/17kg）</td>
+<td><strong>NOETIX Run App</strong>（无独立遥控器）</td>
+<td>App 登录、同一 Wi‑Fi 下机身按键 4 秒自动配对</td>
+<td><strong>App 侧边急停悬浮按钮</strong>（OTA V3.0+）/机身急停/背后把手应急搬运</td>
+<td>低姿态→停动作→退 App→关机</td>
+</tr>
+<tr>
+<td>5</td>
+<td>宇树 Go2 Pro</td>
+<td>四足机器狗</td>
+<td>Unitree Go App + 遥控手柄</td>
+<td>App 登录、连机器人 Wi‑Fi、扫码激活、OTA</td>
+<td>机身急停按钮/App 急停</td>
+<td>先趴下、退 App、关手柄，再关机</td>
+</tr>
+<tr>
+<td>6</td>
+<td>越疆 <strong>INFFNI</strong> Rover X1</td>
+<td>轮足/点足四足机器狗</td>
+<td><strong>INFFNI ROVER App</strong> + 手持遥控器</td>
+<td>App 注册、蓝牙配对 + Wi‑Fi/4G（视版本）、激活/OTA</td>
+<td>App 急停/机身电源/遥控器急停（如有）</td>
+<td>先趴下/待机、退 App、长按电源</td>
+</tr>
+<tr>
+<td>7</td>
+<td>智元酷拓 D1 Pro / Edu</td>
+<td>四足机器狗</td>
+<td>手持遥控器为主；Edu 版提供 SDK</td>
+<td>遥控器对频、网络/固件按版本配置</td>
+<td>App 急停/机身急停/断电</td>
+<td>先趴下、退 App、关遥控、再关机</td>
+</tr>
+<tr>
+<td>8</td>
+<td>云深处 绝影 X30 Pro</td>
+<td>四足工业机器狗（约56kg）</td>
+<td>专用遥控手柄 + 官方 App</td>
+<td>出厂已配置；首次由厂家/集成商完成配对和参数</td>
+<td>尾部软急停、手柄 SW1+SW4、App ⑲；硬急停仅紧急</td>
+<td>必须趴下后按机身电源开关；手柄长按关机</td>
+</tr>
+<tr>
+<td>9</td>
+<td>宇树 Unitree <strong>As2 / A2</strong>（<strong>两个不同型号，见说明</strong>）</td>
+<td>As2：消费级/科研四足（约20kg）；A2：行业级“星际猎影”（约37–42kg）</td>
+<td>宇树官方 App + 遥控手柄（A2 标配 R3 手柄）</td>
+<td>App 登录、扫码绑定、OTA</td>
+<td>机身急停/App 急停</td>
+<td>先趴下、退 App、关手柄、长按电源；<strong>A2 双电池热插拔，日常无需关电池</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：第 9 项原稿写“AS2（如实际为 A2）”。经核实，宇树文档中心<strong>同时存在 As2 与 A2 两个独立型号</strong>：<strong>As2</strong> 属“消费级/科研”序列（约 20kg，AS2 EDU 标准版），<strong>A2</strong> 属“行业级”序列（2025-08 发布的“星际猎影”，约 37–42kg，双电池热插拔）。请按<strong>机身铭牌确认具体型号</strong>后使用对应手册与遥控器键位，两者键位不可混用。A2 安全距离 3 m。第 2、4、6、7 项的 App 名称以机身二维码/官方应用商店下载为准。</p>
+</blockquote>
+<hr>
+<h2 id="2">2. 六步操作速查表</h2>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>开机</th>
+<th>激活/连接</th>
+<th>切换状态</th>
+<th>趴下</th>
+<th>休息（不断电）</th>
+<th>关机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unitree G1</td>
+<td>电池开关→机身电源→手柄电源→App 连接</td>
+<td>首次 App 登录+扫码绑定+固件/校准；已激活跳过</td>
+<td>App：站立/阻尼/行走；先起立再行走</td>
+<td>停步→App“趴下”或手柄趴下键→等落地</td>
+<td>官方坐姿/蹲姿或站立待机；不要站姿切阻尼</td>
+<td>坐/趴稳→退 App→关手柄→长按电源→关电池</td>
+</tr>
+<tr>
+<td>启元 Q1</td>
+<td>电池→机身电源→PrimeBOT App/语音</td>
+<td>App 注册+蓝牙/Wi‑Fi 配网+初始化</td>
+<td>App/语音：待机→站立→行走</td>
+<td>停步→App“趴下/坐下”</td>
+<td>App“休息/坐姿/待机”</td>
+<td>低姿态→退 App→长按电源</td>
+</tr>
+<tr>
+<td>高擎 Mini Pi</td>
+<td>电池→机身电源→上位机/ROS2</td>
+<td>首次零点标定+网络配置+固件确认</td>
+<td>先 <code>/request_control</code> 取得独占控制权，再下发策略；先起立再行走</td>
+<td>停步→发送趴下/阻尼策略→等落地</td>
+<td>官方坐姿/趴姿/待机；保持支撑</td>
+<td>停策略→<code>/release_control</code>→断电</td>
+</tr>
+<tr>
+<td>松延 Bumi</td>
+<td>电池→机身电源→NOETIX Run App</td>
+<td>App 登录+同一 Wi‑Fi+机身按键 4 秒自动配对</td>
+<td>App：待机→站立→行走（<strong>不支持语音驱动行走</strong>）</td>
+<td>停步→App“趴下/坐下”</td>
+<td>App“休息/坐姿/待机”</td>
+<td>低姿态→停动作→退 App→关机</td>
+</tr>
+<tr>
+<td>Go2 Pro</td>
+<td>电池开关→手柄电源→Unitree Go 自动连接</td>
+<td>首次 App 登录+连 Wi‑Fi+扫码激活</td>
+<td>App：站立/趴下/阻尼/坐姿；手柄常用 <strong>L2+A 站立锁定、L2+B 阻尼、L2+X 摔倒恢复</strong>（以贴纸为准）</td>
+<td>松摇杆停步→趴下键/App 趴下→等腹部落地</td>
+<td>官方“坐姿”；无坐姿则趴下+阻尼，保持开机</td>
+<td>趴下→退 App→关手柄→长按电源</td>
+</tr>
+<tr>
+<td>INFFNI Rover X1</td>
+<td>电池→机身电源→INFFNI ROVER App/遥控</td>
+<td>App 注册+蓝牙配对+Wi‑Fi/4G+激活/OTA</td>
+<td>App/遥控：待机→站立→行走；轮足模式<strong>仅在静止时</strong>切换</td>
+<td>停步→App“趴下/休息”</td>
+<td>趴下/待机，轮足锁定</td>
+<td>趴下→退 App→长按电源</td>
+</tr>
+<tr>
+<td>D1 Pro</td>
+<td>电池→机身电源→遥控/App</td>
+<td>遥控器对频+网络+固件（Edu 版配 SDK）</td>
+<td>遥控/App：待机→站立→行走</td>
+<td>停步→App“趴下”</td>
+<td>趴下+保持开机/待机</td>
+<td>趴下→退 App→关遥控→关机</td>
+</tr>
+<tr>
+<td>X30 Pro</td>
+<td>放平→机身侧面电源→确认软急停灭/硬急停亮→手柄长按开机</td>
+<td>无消费者式激活；首次由厂家配对配置</td>
+<td>手柄 <strong>A/㉑ 起立趴下 → B/㉗ 力控 → 物理键4/㉘ 开始运动</strong>；模式见 App ㉒/㉓/㉔</td>
+<td>停步→A/㉑ 趴下；或软急停自动趴下</td>
+<td>趴下+保持开机+关节锁定；不要切力控</td>
+<td>必须趴下→按机身电源→灯灭→手柄长按关机</td>
+</tr>
+<tr>
+<td>宇树 As2/A2</td>
+<td>电池→手柄→宇树 App 自动连接</td>
+<td>App 登录+扫码绑定+OTA</td>
+<td>App：站立/趴下/阻尼；先起立再行走（<strong>键位按实际型号手册</strong>）</td>
+<td>停步→趴下键/App</td>
+<td>坐姿或趴下+阻尼</td>
+<td>趴下→退 App→关手柄→长按电源（A2 无需关电池）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3">3. 分设备操作卡</h2>
+<h3 id="31-unitree-g1">3.1 宇树 Unitree G1（双足人形）</h3>
+<ul>
+<li><strong>开机</strong> ①放置在平整地面/吊架保护范围内，周围 2 m 清场；②打开电池开关→机身电源，观察指示灯与故障提示；③打开手柄，手机 Unitree App 等待自动连接；④确认电量、急停状态、关节温度/故障码。</li>
+<li><strong>激活</strong> 仅首次/恢复出厂/换绑手机需要：App 登录→连接机器人 Wi‑Fi/蓝牙→扫机身二维码或输入序列号→按提示完成激活、固件升级与关节校准。已激活设备日常跳过；若提示“未激活”，不要强行进入行走。</li>
+<li><strong>切换状态</strong> App 控制页选择“站立/阻尼/行走”等；先起立再行走。手柄组合键因批次/固件不同，以贴纸与 App“按键说明”为准。任何人形机器人不要在站立状态随意切“阻尼/零力矩”，否则可能直接摔倒。</li>
+<li><strong>趴下</strong> 松开摇杆等完全停步→按 App“趴下”或手柄趴下键→等落地、关节锁定、指示灯稳定后再靠近。</li>
+<li><strong>休息</strong> 优先官方“坐姿/蹲姿/休息”动作；没有坐姿动作时保持站立锁定并安排保护员/支架。不建议用“急停”或“断使能”当休息，容易突然失力。</li>
+<li><strong>关机</strong> 坐稳/趴稳→退出 App→关闭手柄→长按机身电源至灯灭→关闭电池开关。搬运/换电时等关节完全停止后再操作。</li>
+</ul>
+<h3 id="32-prime-q1">3.2 启元 Prime Q1（小型双足人形）</h3>
+<ul>
+<li><strong>开机</strong>：电池→机身电源→PrimeBOT（启元机器人）App 或语音唤醒→等待自检与连接；确认电量与急停状态。</li>
+<li><strong>激活</strong>：首次用 PrimeBOT App 注册/登录→开启蓝牙与 Wi‑Fi→按提示一键配网绑定→完成初始化/固件更新。已激活跳过。</li>
+<li><strong>切换状态</strong>：App/语音进入“待机→站立→行走”；Q1 全身 22 个柔顺力控自由度，支持摔倒后自行爬起，但首次仍建议保护员在场；行走前清场。</li>
+<li><strong>趴下</strong>：停止行走→App“趴下/坐下”→等机身稳定落地。无对应动作时保持站立锁定并使用支架，不要强行掰关节。</li>
+<li><strong>休息</strong>：App“休息/坐姿/待机”；保持开机、保持急停可用。可用 PrimeFLOW 自定义动作，但自定义动作须先低速验证。</li>
+<li><strong>关机</strong>：低姿态→退出 App→长按机身电源至灯灭→必要时断电。</li>
+<li><strong>注意</strong>：Q1 为 88cm/约16kg 的“背包级”个人机器人，定位为陪伴与教育，不具备高位作业与重载能力；App 名称/菜单可能随版本变化，以官方应用商店下载的版本为准。</li>
+</ul>
+<h3 id="33-mini-pi-mini-pi-plus">3.3 高擎 Mini Pi / Mini Pi plus（双足/人形开发平台）</h3>
+<ul>
+<li><strong>开机</strong>：电池→机身电源→上位机/ROS2 连接→等待自检；首次使用先确认急停与支撑保护。</li>
+<li><strong>激活/配置</strong>：这是<strong>开源开发平台，没有通用消费 App</strong>。首次需完成零点标定（<code>/reset_zero</code>，须在无活动控制会话且机器人物理稳定的前提下）、网络配置、固件确认与 URDF 加载；按官方《From Scratch Doc》文档操作。</li>
+<li><strong>切换状态</strong>：<strong>必须先调用 <code>/request_control</code> 申请独占控制权</strong>，取得 uuid 后再通过 <code>/control_command</code> 下发位置/速度/力矩指令；结束后调用 <code>/release_control</code> 释放。严禁 App、上位机、多个客户端同时下发指令。先起立再行走。</li>
+<li><strong>趴下</strong>：停步→发送趴下/阻尼策略→等落地锁定。</li>
+<li><strong>休息</strong>：官方坐姿/趴姿/待机；保持支撑或保护员在位。</li>
+<li><strong>关机</strong>：停止策略→<code>/release_control</code> 释放控制权→长按电源→断电池。</li>
+<li><strong>注意</strong>：Mini Pi 为 520mm/7kg/12DOF 双足机器人，Mini Pi plus 为 650–756mm/10–15kg/22–27DOF 人形平台；两者均为科研教育开发平台，非消费级“开箱即走”产品。首次站立建议用吊架/保护绳，确认关节方向与零点无误后再落地行走。</li>
+</ul>
+<h3 id="34-bumi">3.4 松延动力 小布米 Bumi（小型双足人形）</h3>
+<ul>
+<li><strong>开机</strong>：电池→机身电源→NOETIX Run App 开机→等待连接和自检。</li>
+<li><strong>激活</strong>：App 登录→机身按键短按+长按 4 秒→同一 Wi‑Fi 下 App 自动配对（OTA V3.0 支持自动配对与断线重连）；已激活日常跳过。</li>
+<li><strong>切换状态</strong>：App“待机→站立→行走”；<strong>先站后走</strong>。可用语音唤醒词“布米布米”做唤醒与聊天互动、调音量，但<strong>不支持语音驱动行走/动作（无 VLA）</strong>。</li>
+<li><strong>趴下</strong>：停步→App“趴下/坐下”→等稳定。</li>
+<li><strong>休息</strong>：App“休息/坐姿/待机”；不要用急停代替休息。OTA V3.0+ 提供全局侧边急停悬浮按钮，仅供异常时使用。</li>
+<li><strong>关机</strong>：低姿态→停止动作→退出 App→关遥控→长按电源。</li>
+<li><strong>注意</strong>：官方明确 Bumi <strong>暂不支持自动避障、暂不支持上下楼梯</strong>，仅在平整硬质地面行走，遇到障碍物须用 App 操控绕行，避免碰撞损伤。背后把手仅用于应急场景下人工搬运/提起。支持群控的机型为 Bumi MAX/新春特别款/EDU 版，需二次开发实现。</li>
+</ul>
+<h3 id="35-go2-pro">3.5 宇树 Go2 Pro（四足机器狗）</h3>
+<ul>
+<li><strong>开机</strong> ①放平整地面，确认腹部电池开关打开；②按机身电源等待自检；③长按手柄电源，打开 Unitree Go App 等待自动连接；④确认电量、急停状态与网络。</li>
+<li><strong>激活</strong> 仅首次：App 登录→手机连机器人 Wi‑Fi→扫机身二维码/输入序列号→按提示激活并升级固件。已激活后开机自动连接。</li>
+<li><strong>切换状态</strong> App 控制页选择“站立/趴下/阻尼/坐姿”等；先起立再行走。<strong>手柄常用组合（以贴纸/App 按键说明为准）</strong>：L2+A 站立锁定（再按一次进入卧倒）、L2+B 阻尼（软急停）、L2+X 摔倒后恢复站立；START 单击唤醒/解锁、双击进入行走模式；SELECT 执行姿势指令（如坐下）。<strong>旧稿中的 L1+A/L1+B/L1+X 为跳舞等自定义动作，不能用于起立/趴下/阻尼。</strong></li>
+<li><strong>趴下</strong> 松开摇杆等停止踏步→按趴下键或 App“趴下”→等腹部落地、关节锁定后再靠近。</li>
+<li><strong>休息</strong> 优先官方“坐姿”；无坐姿时用“趴下+阻尼/待机”，保持开机与急停可用。</li>
+<li><strong>关机</strong> 先趴下稳定→退 App→关手柄→长按机身电源/关电池开关，确认指示灯灭。长期存放每 3 个月补电一次（见 5.1）。</li>
+</ul>
+<h3 id="36-inffni-rover-x1">3.6 越疆 INFFNI Rover X1（轮足/点足四足机器狗）</h3>
+<ul>
+<li><strong>开机</strong>：打开电池/机身电源→INFFNI ROVER App 或手持遥控器开机→按提示蓝牙配对并连接 Wi‑Fi/4G→等待自检。</li>
+<li><strong>激活</strong>：首次用 INFFNI ROVER App 注册→蓝牙配对→扫描机身码/序列号→连接网络→按提示激活和 OTA。已激活跳过。Air/Standard/Pro 三个版本按配置（Pro 含 8000mAh 电池与 UWB）略有差异。</li>
+<li><strong>切换状态</strong>：App/遥控器进入“待机→站立→行走”；点足与轮足为可更换脚件，<strong>轮足模式仅在静止站立时切换</strong>，不要在行走中切。首次使用只选遥控模式，自动跟随/绳控熟练后再用。</li>
+<li><strong>趴下</strong>：停步→App“趴下/休息”→等机身稳定。</li>
+<li><strong>休息</strong>：趴下/待机并锁定轮足；保持急停可用。</li>
+<li><strong>关机</strong>：趴下→退 App→长按电源→指示灯灭。</li>
+<li><strong>注意</strong>：品牌为 <strong>INFFNI</strong>（越疆 DOBOT 旗下消费品牌），App 名为 <strong>INFFNI ROVER</strong>；官方标注工作温度 5–35℃、硬平地环境，无 IP 防护等级，勿在雨天/湿滑地面使用。</li>
+</ul>
+<h3 id="37-d1-pro-edu">3.7 智元酷拓 D1 Pro / Edu（四足机器狗）</h3>
+<ul>
+<li><strong>开机</strong>：电池→机身电源→遥控器/App 开机→等待连接和自检。</li>
+<li><strong>激活</strong>：遥控器对频、网络/固件按版本配置；已配置跳过。D1 Pro/Edu 面向文娱商演与教育科研，<strong>Edu 版提供 SDK</strong>，工业级型号为 D1 Ultra（IP54）。</li>
+<li><strong>切换状态</strong>：遥控/App 进入“待机→站立→行走”；先站后走。使用 Edu SDK/上位机时，先确认控制权在谁手里。</li>
+<li><strong>趴下</strong>：停步→App/遥控“趴下”→等腹部落地。</li>
+<li><strong>休息</strong>：趴下+保持开机/待机；不要切力控或急停当休息。</li>
+<li><strong>关机</strong>：趴下→退 App→关遥控→长按机身电源。</li>
+<li><strong>注意</strong>：若加装巡检/云台/载荷，关机前先停止载荷动作并复位。D1 Pro 额定负载 5kg，勿超载。</li>
+</ul>
+<h3 id="38-x30-pro">3.8 云深处 绝影 X30 Pro（四足工业机器狗）</h3>
+<ul>
+<li><strong>开机</strong> ①放平稳地面，按官方要求收好膝关节、摆正髋关节，身体底部着地；②按机身侧面电源开关，电源开关常亮；③确认软急停灯灭、硬急停灯亮（以本机铭牌/手册定义为准），状态不对先复位急停；④长按手柄电源，打开 App 等待自动连接。</li>
+<li><strong>激活</strong> 无消费者式账号激活，出厂已配置；首次由云深处/集成商完成手柄配对、App 配置、网络与运动参数设置。</li>
+<li><strong>切换状态</strong> 正确顺序：<strong>起立 → 力控 → 开始运动</strong>。</li>
+<li><strong>物理手柄键</strong>：A（5）起立/趴下；B（6）切力控；C（7）行走步态；D（8）跑步步态；E（9）斜坡；F（10）普通楼梯；<strong>物理键（4）开始/停止运动</strong>；SW1+SW4 同时上拨=软急停。</li>
+<li><strong>App 界面按钮</strong>：㉑ 起立/趴下；㉗ 力控；㉘ 开始/停止运动；㉒ 手动 / ㉓ 辅助 / ㉔ 导航；㉕ 身体高度（正常/匍匐）；㉖ 步态选择；⑲ 紧急停止（软急停）；⑳ 自主充电。</li>
+<li><strong>旧稿更正</strong>：旧稿的“D/㉗ 开始/停止运动”“B/㉒ 力控”“㉓ 切手动/辅助/导航”均为键号错配；D 是跑步步态、㉗ 是力控、㉒/㉓/㉔ 分别是手动/辅助/导航。</li>
+<li>在导航模式出问题时，立即切回手动模式或按软急停。</li>
+<li><strong>趴下</strong> 停步→按手柄 A 或 App ㉑ 趴下；软急停会强制趴下并进入关节保护状态，解除后先卸力再排查。</li>
+<li><strong>休息</strong> 趴下+保持开机+关节锁定即可；不要把“力控”当休息。长时间休息盖防静电布，保持环境干燥。</li>
+<li><strong>关机</strong> ①务必先趴下；②按机身电源开关，所有指示灯灭；③长按手柄电源关机；④换电按官方流程，不要带电插拔。</li>
+<li><strong>急停</strong> 软急停：拍尾部软急停按钮、手柄同时上拨 SW1/SW4、或点 App ⑲；硬急停仅用于冒烟、进水、严重失控等紧急情况，触发后机器人会失去动力、可能直接下坠，解除后需重启。</li>
+</ul>
+<h3 id="39-unitree-a2">3.9 宇树 Unitree A2（星际猎影，中型工业四足）</h3>
+<ul>
+<li><strong>开机</strong>：电池→手柄→宇树 App 自动连接；按工业级机型执行 3 m 清场。</li>
+<li><strong>激活</strong>：App 登录→连接机器人 Wi‑Fi→扫码/序列号绑定→固件升级；已激活跳过。</li>
+<li><strong>切换状态</strong>：App 选择“站立/趴下/阻尼”，先起立再行走；A2 约 37–42kg、最大速度 5m/s、负载 25kg，注意保持安全距离。</li>
+<li><strong>趴下</strong>：停步→趴下键/App“趴下”→等落地。</li>
+<li><strong>休息</strong>：官方“坐姿”或“趴下+阻尼/待机”。</li>
+<li><strong>关机</strong>：趴下→退 App→关手柄→长按电源。<strong>A2 为双电池热插拔系统，日常关机无需关电池；换电按官方热插拔流程操作。</strong></li>
+<li><strong>注意</strong>：宇树<strong>同时有 As2（消费级/科研，约20kg）与 A2（行业级“星际猎影”，约37–42kg）两个独立型号</strong>，请按机身铭牌区分，遥控器键位不可混用；As2 键位以官方《As2 遥控器说明》为准。A2 标配 R3 遥控器、双电池热插拔，可选轮腿转换组件，切换轮足须在静止状态下进行。按键详见配套《各机型操作快捷键速查表》。</li>
+</ul>
+<hr>
+<h2 id="4-30">4. 开机前 30 秒检查（建议贴在设备箱上）</h2>
+<ul>
+<li>[ ] 电量 ≥ 30%，电池无异味/鼓包/破损</li>
+<li>[ ] 急停未触发，急停按钮可够到</li>
+<li>[ ] 地面平整、无油水，周围 2 m 清场（工业级 3 m）</li>
+<li>[ ] 人形机器人有保护员；机器狗牵引/吊带就位</li>
+<li>[ ] 遥控器/手机电量充足，App 已登录/已对频</li>
+<li>[ ] 当前控制权唯一（App、遥控器、上位机不要同时控制；高擎设备确认已 <code>/request_control</code>）</li>
+<li>[ ] 先起立、再行走；先停步、再趴下；先趴下、再关机</li>
+</ul>
+<hr>
+<h2 id="5">5. 补充操作指南（新增）</h2>
+<h3 id="51">5.1 电池安全与长期存放</h3>
+<ul>
+<li><strong>使用中</strong>：电量保持在 20%–80% 更利于寿命；避免过充过放，使用结束及时断电，不建议长期插着充电器。</li>
+<li><strong>异常处置</strong>：电池出现异味、发热、变色、变形、漏液，或在贮存/充电中出现异常，立即停止使用与充电，在安全前提下移出并隔离（与其他物品间隔 2 m 以上）；起火时用消防沙或大量水灭火。</li>
+<li><strong>长期存放</strong>：以 <strong>50%–70%（部分厂商 20%–50%）电量</strong>存放，置于干燥、通风、无尘、0–30℃ 环境，湿度 ≤75% RH，远离腐蚀性气体、易燃品与强电磁源，避免阳光直射；<strong>每 2–3 个月补电一次</strong>（海康建议每 3 个月充满维护后放电至 50%–60% 存放；众擎建议每 2 个月监控 SOC，低于 20% 补至 40%–50%）。</li>
+<li><strong>运输</strong>：电池以 20%–50% SOC 运输，轻拿轻放、防碰撞、防短路，严禁与酸碱等腐蚀物混放。</li>
+<li><strong>报废</strong>：达到循环寿命（通常 800–1500 次）或老化/鼓包/续航急剧下降时停用并联系售后；按当地法规送专门回收点，勿与普通垃圾混弃。</li>
+</ul>
+<h3 id="52">5.2 摔倒/失控后的恢复流程</h3>
+<ol>
+<li><strong>先保人</strong>：按下急停或切阻尼，确认机器人不再输出动力，人员撤到安全距离外。</li>
+<li><strong>再评估</strong>：观察有无冒烟/异味/漏液、关节是否变形、故障码提示；有异常则断电隔离，不要尝试扶起。</li>
+<li><strong>按机型恢复</strong>：
+   - Go2：L2+X 可尝试自动恢复站立；失败先断电再人工帮扶。
+   - 启元 Q1：官方支持摔倒后自行爬起，仍须保护员确认周边无障碍。
+   - 人形 G1/Bumi/Mini Pi：先切阻尼，人工扶起时抓机身把手/关节护罩，<strong>不要抓关节活动部位或线缆</strong>；扶起后按提示做零点/姿态校准。
+   - 工业机型（X30 Pro/A2）：机体大、关节扭矩高，<strong>禁止单人徒手扶起</strong>，使用吊带/助力设备或联系售后。</li>
+<li><strong>恢复后</strong>：低速空载验证站姿、步态与急停有效性，确认无误再恢复作业。</li>
+</ol>
+<h3 id="53-ota">5.3 OTA 升级与固件红线</h3>
+<ul>
+<li>升级前确认电量 ≥ 50%、网络连接稳定、机器人处于趴下/坐姿且静止。</li>
+<li>升级过程中<strong>严禁断电、关手柄、退出 App 或强制关机</strong>；中断可能导致固件变砖。</li>
+<li>升级完成后按提示重启，必要时重新做零点/关节校准与急停自检。</li>
+<li>多人共管设备：升级期间在设备箱挂“升级中，禁止操作”标识，避免他人误开机。</li>
+<li>首次启用新固件后，所有动作先以最低速度试跑一遍再投入正常使用。</li>
+</ul>
+<h3 id="54">5.4 控制权管理（多入口设备）</h3>
+<ul>
+<li><strong>原则</strong>：任何时刻只允许一个控制端下发运动指令（App / 遥控器 / 上位机 / SDK 四选一）。</li>
+<li><strong>高擎 Mini Pi 系列</strong>：通过 <code>/request_control</code> 申请独占会话，拿到 uuid 后才可下发 <code>/control_command</code>；结束用 <code>/release_control</code> 释放。多客户端同时请求时以中间件仲裁结果为准。</li>
+<li><strong>切换控制端</strong>：先让机器人停步、进入趴下或阻尼，再切换控制入口；不要在行走中抢控制权。</li>
+<li><strong>交接班</strong>：记录当前控制端、固件版本、已加载策略/动作，避免“上一班的 App 还连着”导致误操作。</li>
+</ul>
+<h3 id="55">5.5 常见故障速查</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先做</th>
+<th>再查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App 连不上机器人</td>
+<td>确认机身电源/手柄已开、手机连上机器人 Wi‑Fi</td>
+<td>蓝牙/Wi‑Fi 配网是否完成、App 是否最新版、是否已被其他手机绑定</td>
+</tr>
+<tr>
+<td>急停无法解除</td>
+<td>确认无异常（冒烟/异响/变形）</td>
+<td>检查软急停是否处于触发位（X30 Pro：SW1/SW4 拨回原位）；硬急停触发后须重启</td>
+</tr>
+<tr>
+<td>机器人原地踏步不停</td>
+<td>松开摇杆、按停止/开始运动键</td>
+<td>手柄是否卡键、App 是否仍处于运动模式</td>
+</tr>
+<tr>
+<td>关节报错/异响</td>
+<td>立即急停、断电</td>
+<td>关节温度/故障码、是否有异物卡滞、零点是否丢失；不要反复上电重试</td>
+</tr>
+<tr>
+<td>摔倒后无法站起</td>
+<td>切阻尼、保人</td>
+<td>按 5.2 流程；工业机型禁止徒手扶起</td>
+</tr>
+<tr>
+<td>续航骤降</td>
+<td>检查电池健康度</td>
+<td>是否长期满电存放、是否需要补电/更换</td>
+</tr>
+<tr>
+<td>轮足/点足切换失败</td>
+<td>确认静止站立</td>
+<td>是否在行走中切换、脚件是否安装到位</td>
+</tr>
+</tbody>
+</table>
+<h3 id="56">5.6 搬运、清洁与存放</h3>
+<ul>
+<li><strong>搬运</strong>：移动前完全关机断电，确认急停按钮处于弹出状态；关节可能夹伤手指、缠住衣物长发，格外注意。使用原配航空箱/运输箱；人形抓机身把手或关节护罩，工业机型用吊带/助力设备，Bumi 可用背后把手应急提起。</li>
+<li><strong>清洁</strong>：关机断电、拔充电器、急停弹出后再清洁；用柔软干布擦拭外壳与传感器（尤其摄像头）；<strong>禁止喷雾剂、酒精类溶液、水枪直接接触机器人</strong>。</li>
+<li><strong>存放</strong>：干燥、通风、无尘，原配箱内；电池按 5.1 保管；长期休息盖防静电布。</li>
+</ul>
+<h3 id="57">5.7 场地、人员与授权</h3>
+<ul>
+<li><strong>场地</strong>：平整硬地、无油水、无杂物，光照良好（视觉导航机型）；工业机型注意温湿度与 IP 等级边界（X30 Pro IP67、A2 IP56/IP67、D1 Ultra IP54；Bumi 与 Rover X1 无防护等级，避免湿滑/雨天）。</li>
+<li><strong>人员</strong>：首次操作须供应商培训或熟练人员在场；人形机器人必须设保护员；多人围观时设隔离带。</li>
+<li><strong>授权</strong>：明确当班操作员、保护员、急停负责人；未授权人员不得下发运动指令或更改固件/参数。</li>
+<li><strong>留痕</strong>：建立设备使用日志，记录开机时间、操作员、电量、异常与处理结果，便于追溯。</li>
+</ul>
+<hr>
+<h2 id="6">6. 仍需现场确认的信息</h2>
+<p>为做到“精确到按键”，请补充以下任意一项：</p>
+<ol>
+<li>每台机器人的<strong>机身铭牌照片</strong>（型号、版本、序列号）。</li>
+<li>遥控器正反面照片（按键丝印）。</li>
+<li>随机说明书/快速入门 PDF。</li>
+<li>官方 App 名称和版本号。</li>
+</ol>
+<p>尤其是：宇树 G1 的遥控器批次、高擎设备的实际控制端与固件版本、第 9 项到底是 <strong>As2 还是 A2</strong>（机身铭牌）、以及 As2 的官方遥控器键位表。</p>
+<hr>
+<h2 id="a">附录 A：本次修订对照表</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>原稿</th>
+<th>修订后</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>第 9 项“AS2（如实际为 A2）”</td>
+<td>更正：宇树<strong>同时有 As2（消费级/科研）与 A2（行业级星际猎影）两个型号</strong>，按铭牌区分、键位不可混用；补充 A2 双电池热插拔与工业级安全距离</td>
+<td>宇树文档中心型号列表；unitree.com/A2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Go2 Pro：L1+A 起立、L1+B 趴下、L1+X 阻尼</td>
+<td><strong>L2+A 站立锁定、L2+B 阻尼、L2+X 摔倒恢复</strong>；L1 组合为跳舞</td>
+<td>宇树 Go2 手柄按键表（经销商/官方资料）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>X30 Pro：B/㉒ 力控、D/㉗ 开始/停止、㉓ 切手动/辅助/导航</td>
+<td>力控=B（物理）/<strong>㉗</strong>（App）；开始/停止=物理键4/<strong>㉘</strong>；手动/辅助/导航=<strong>㉒/㉓/㉔</strong>；D=跑步步态</td>
+<td>《绝影 X30 Pro 产品手册 V1.0.0》</td>
+</tr>
+<tr>
+<td>4</td>
+<td>越疆 <strong>INNFINI</strong> Rover X1、DOBOT/INNFINI App</td>
+<td><strong>INFFNI</strong> Rover X1；App 为 <strong>INFFNI ROVER</strong>；Air/Standard/Pro 版本与 5–35℃ 环境</td>
+<td>越疆官网；INFFNI ROVER 用户指南 v1.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>启元 Q1：“启元官方 App”</td>
+<td><strong>PrimeBOT / 启元机器人 App</strong>；88cm/约16kg/22DOF，支持摔倒爬起</td>
+<td>启元官网；PrimeBOT App 商店页</td>
+</tr>
+<tr>
+<td>6</td>
+<td>松延 Bumi：“松延动力官方 App”；“关闭语音行走权限”</td>
+<td>App 为 <strong>NOETIX Run</strong>；<strong>不支持语音驱动行走/VLA、不支持自动避障与上下楼梯</strong>；语音仅唤醒/互动；OTA V3.0 侧边急停</td>
+<td>松延动力官方 FAQ 与 OTA V3.0 公告</td>
+</tr>
+<tr>
+<td>7</td>
+<td>高擎 Mini Pi：“高擎官方 App/遥控器/ROS2”</td>
+<td><strong>无通用消费 App</strong>；以 SDK（Python/C++）+ ROS1/ROS2 + 上位机控制；须 <code>/request_control</code> 取独占控制权</td>
+<td>高擎官网与 From Scratch Doc / Interfaces 文档</td>
+</tr>
+<tr>
+<td>8</td>
+<td>智元 D1 Pro：“智元/酷拓官方 App”；“工业/商用版本由集成商预配置”</td>
+<td>以遥控器为主；<strong>Edu 版提供 SDK</strong>；工业级型号为 D1 Ultra（IP54）</td>
+<td>智元官网 D1 Pro/Edu 产品页</td>
+</tr>
+<tr>
+<td>9</td>
+<td>仅 Go2 一条“长期存放每 3 个月补电”</td>
+<td>新增 5.1 电池安全专章（SOC 20%–80%、存放 50%–70%、每 2–3 个月补电、异常隔离、运输与报废）</td>
+<td>优必选/众擎/海康机器人电池维护文档</td>
+</tr>
+<tr>
+<td>10</td>
+<td>无摔倒恢复、OTA、控制权、故障速查、搬运、场地章节</td>
+<td>新增第 5 章共 7 节补充操作指南</td>
+<td>各厂商用户手册与现场安全实践</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b">附录 B：参考来源</h2>
+<ol>
+<li>宇树 Unitree A2 产品页：https://unitree.com/A2；宇树 A2 遥控器说明：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/a2_remote_control；宇树文档中心（As2/A2 型号列表）：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/as2_remote_control</li>
+<li>宇树 Go2 手柄按键表（3DMart）：https://3dmart.com.tw/shop/unitree-go2</li>
+<li>《绝影 X30 Pro 产品手册 V1.0.0》：https://content.gitbook.com/content/kEc7qoKy3KbMgmzFTTQ9/blobs/t7uKscm9N2Qd87eRpIla/绝影X30%20Pro产品手册.pdf</li>
+<li>云深处 绝影 X30 产品页：https://deeprobotics.cn/products/detail/6.html</li>
+<li>越疆官网（Rover X1）：https://cn.dobot.cc/?p=1163</li>
+<li>INFFNI Rover X1 资料（MERA Robotics）：https://merarobotics.com/blog/quadrupeds/dobot-rover-x1</li>
+<li>PrimeBOT App（脚本之家）：https://www.jb51.net/softs/1032764.html</li>
+<li>启元 Q1 资料（RobotHub）：https://www.robothub.app/zh/robots/swancor-q1</li>
+<li>高擎 Mini Pi 产品页：https://www.hightorque.cn/pi</li>
+<li>高擎 Mini Pi plus Interfaces 文档：https://www.hightorque.cn/pi-plus-from-scratch/reference/interfaces/</li>
+<li>松延动力 Bumi FAQ：http://web.noetixrobotics.com/docs/其他使用文档/小布米常见问题FAQ</li>
+<li>松延动力 Bumi 产品页：https://noetixrobotics.com/detail/Bumi</li>
+<li>智元 D1 Pro/Edu 产品页：https://zhiyuan-robot.com/products/D1_Pro</li>
+<li>优必选 日常维护与管理：https://docs.ubtrobot.com/walker-tienkung/docs/V2.0.4.x/user-guide/10</li>
+<li>众擎 T800 电池维护：https://engineai.com.cn/open/docs/t800/05/08</li>
+<li>海康机器人 保修承诺（电池存储）：https://www.hikrobotics.com/cn/mobilerobot/service/aftersale/guarantee</li>
+</ol>
+<blockquote>
+<p>免责声明：本修订稿基于公开资料核对，不能替代厂商随机手册与现场培训。按键、菜单与参数以设备实物及官方最新文档为准；作业安全由现场负责人最终确认。</p>
+</blockquote>
+  </div>
+
+  <footer class="post-footer">
+      <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ji-qi-ren.html">#机器人</a><a href="https://shaohaiyang.github.io/tag/ju-shen-zhi-neng.html">#具身智能</a>      </div>
+    <p><a href="https://shaohaiyang.github.io/">← 返回文章列表</a></p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 邵海杨 · 用 Pelican 构建</p>
+      <p class="footer-links">
+          <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

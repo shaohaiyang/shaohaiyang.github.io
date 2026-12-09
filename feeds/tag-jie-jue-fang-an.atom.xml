@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>邵海杨的技术博客 - 解决方案</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-jie-jue-fang-an.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-01T18:07:09.174016+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>数据中心建设方案汇报摘要</title><link href="https://shaohaiyang.github.io/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html" rel="alternate"/><published>2026-10-12T12:00:00+08:00</published><updated>2026-12-01T18:07:09.174016+08:00</updated><author><name>邵海杨</name></author><id>tag:shaohaiyang.github.io,2026-10-12:/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html</id><summary type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提 MySQL 主从，不是分布式数据库。 不做仲裁，不引入…&lt;/p&gt;</summary><content type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划
+20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS&lt;/p&gt;
+&lt;h2 id="_1"&gt;一、需求前提&lt;/h2&gt;
+&lt;h3 id="1"&gt;1. 服务器总量&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;类别&lt;/th&gt;
+&lt;th&gt;数量&lt;/th&gt;
+&lt;th&gt;配置&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;MySQL 主/从&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;16C64G&lt;/td&gt;
+&lt;td&gt;可挂大容量 ESSD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ES&lt;/td&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;8C32G + 400G&lt;/td&gt;
+&lt;td&gt;搜索、日志、元数据检索&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;StarRocks&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;8C32G + 400G&lt;/td&gt;
+&lt;td&gt;OLAP、BI、报表&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;业务服务器&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;8C32G + 400G&lt;/td&gt;
+&lt;td&gt;应用、API、任务&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Redis / MQ&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;8C32G + 400G&lt;/td&gt;
+&lt;td&gt;缓存、消息队列&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;其它服务器&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;8C32G + 400G&lt;/td&gt;
+&lt;td&gt;网关、监控、调度、备份等&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;合计&lt;/td&gt;
+&lt;td&gt;20&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;数据库 2 台，非数据库 18 台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;资源总量：
+| 项目       | 数值                  |
+|----------|---------------------|
+| CPU      | 约 176C              |
+| 内存       | 约 704GB             |
+| 非数据库 ECS | 18 台 × 8C32G + 400G |
+| 数据库机器    | 2 台，可挂大容量 ESSD      |&lt;/p&gt;
+&lt;h3 id="2"&gt;2. 图片数据前提&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;数值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;图片存量&lt;/td&gt;
+&lt;td&gt;40TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;图片日增&lt;/td&gt;
+&lt;td&gt;20GB/天&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3 年新增&lt;/td&gt;
+&lt;td&gt;约 21.9TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3 年总量&lt;/td&gt;
+&lt;td&gt;约 61.9TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5 年新增&lt;/td&gt;
+&lt;td&gt;约 36.5TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5 年总量&lt;/td&gt;
+&lt;td&gt;约 76.5TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3 年对象存储逻辑容量&lt;/td&gt;
+&lt;td&gt;75TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5 年对象存储逻辑容量&lt;/td&gt;
+&lt;td&gt;92TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;图片本体存储&lt;/td&gt;
+&lt;td&gt;对象存储 / Ceph，不进入数据库和分析集群&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;元数据存储&lt;/td&gt;
+&lt;td&gt;MySQL / ES / StarRocks 只存元数据和图片 URL&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="3"&gt;3. 数据库与同步前提&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;MySQL 主从，不是分布式数据库。&lt;/li&gt;
+&lt;li&gt;不做仲裁，不引入 MGR / 自动切换。&lt;/li&gt;
+&lt;li&gt;主库只负责交易写入。&lt;/li&gt;
+&lt;li&gt;从库负责复制、备份、CDC 源。&lt;/li&gt;
+&lt;li&gt;人工切换，暂不设置 RPO/RTO。&lt;/li&gt;
+&lt;li&gt;从库开启 &lt;code&gt;log_replica_updates=ON&lt;/code&gt;，binlog 格式为 ROW。&lt;/li&gt;
+&lt;li&gt;同步链路：MySQL 从库 → Maxwell → Kafka → ES / StarRocks。&lt;/li&gt;
+&lt;li&gt;ES / StarRocks 只做分析、搜索、报表，都是派生数据，可从 MySQL 重建。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="4"&gt;4. 查询与访问前提&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;数值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;查询峰值&lt;/td&gt;
+&lt;td&gt;10k req/s&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Redis / 本地缓存&lt;/td&gt;
+&lt;td&gt;60% · 6,000 QPS&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ES&lt;/td&gt;
+&lt;td&gt;30% · 3,000 QPS&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;StarRocks&lt;/td&gt;
+&lt;td&gt;10% · 1,000 QPS&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;查询内容&lt;/td&gt;
+&lt;td&gt;主要是元数据查询，不是图片二进制&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;图片下载&lt;/td&gt;
+&lt;td&gt;走 CDN / 对象存储，不直接压 ES / StarRocks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ES 文档大小&lt;/td&gt;
+&lt;td&gt;建议控制在 0.5KB/条左右&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="_2"&gt;二、总体方案&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;用户 → CDN/WAF → SLB → 业务服务器
+                          │
+                          ├── Redis / MQ
+                          ├── MySQL 主从
+                          │      │
+                          │      └── Maxwell → Kafka → ES / StarRocks
+                          │
+                          └── 图片对象存储 / Ceph
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;核心原则：
+  * 图片本体只存对象存储，不进入 MySQL / ES / StarRocks。
+  * MySQL / ES / StarRocks 只存元数据和图片 URL。
+  * MySQL 主从人工切换，不做仲裁。
+  * Redis 承接 60% 查询，ES 30%，StarRocks 10%。
+  * 图片下载走 CDN / 缓存层。&lt;/p&gt;
+&lt;h2 id="_3"&gt;三、容量结论&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;3 年&lt;/th&gt;
+&lt;th&gt;5 年&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;图片总数据量&lt;/td&gt;
+&lt;td&gt;61.9TB&lt;/td&gt;
+&lt;td&gt;76.5TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;对象存储逻辑容量&lt;/td&gt;
+&lt;td&gt;75TB&lt;/td&gt;
+&lt;td&gt;92TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MySQL 元数据&lt;/td&gt;
+&lt;td&gt;0.1～0.6TB&lt;/td&gt;
+&lt;td&gt;0.2～0.8TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ES 容量&lt;/td&gt;
+&lt;td&gt;约 0.1～0.6TB&lt;/td&gt;
+&lt;td&gt;约 0.1～0.7TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;StarRocks 容量&lt;/td&gt;
+&lt;td&gt;约 0.03～0.4TB&lt;/td&gt;
+&lt;td&gt;约 0.04～0.48TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;说明：
+  * MySQL / ES / StarRocks 不存图片本体。
+  * ES 文档控制在 0.5KB/条左右。
+  * StarRocks 存全量元数据，2 副本。
+  * 对象存储使用标准 + 低频 + 归档生命周期。&lt;/p&gt;
+&lt;h2 id="10k-qps"&gt;四、10k QPS 设计&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;层级&lt;/th&gt;
+&lt;th&gt;比例&lt;/th&gt;
+&lt;th&gt;流量&lt;/th&gt;
+&lt;th&gt;组件&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Redis / 本地缓存&lt;/td&gt;
+&lt;td&gt;60%&lt;/td&gt;
+&lt;td&gt;6,000 QPS&lt;/td&gt;
+&lt;td&gt;Redis&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ES&lt;/td&gt;
+&lt;td&gt;30%&lt;/td&gt;
+&lt;td&gt;3,000 QPS&lt;/td&gt;
+&lt;td&gt;ES 6 台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;StarRocks&lt;/td&gt;
+&lt;td&gt;10%&lt;/td&gt;
+&lt;td&gt;1,000 QPS&lt;/td&gt;
+&lt;td&gt;StarRocks 3 台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;结论：
+  * 有 Redis 分流，10k QPS 可支撑。
+  * Redis / MQ 只有 2 台，建议做主从；如果要自动切换，需要额外仲裁节点。
+  * 业务服务器只有 3 台，必须无状态、多副本、负载均衡。
+  * 图片下载必须走 CDN / 缓存层。&lt;/p&gt;
+&lt;h2 id="5"&gt;五、自建 5 台物理服务器方案&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;建议&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;服务器数量&lt;/td&gt;
+&lt;td&gt;5 台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;机型&lt;/td&gt;
+&lt;td&gt;2U12 盘位&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CPU&lt;/td&gt;
+&lt;td&gt;单颗 AMD EPYC 96C + 超线程&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;内存&lt;/td&gt;
+&lt;td&gt;256GB / 台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;网络&lt;/td&gt;
+&lt;td&gt;25G × 2，双交换机&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;对象存储&lt;/td&gt;
+&lt;td&gt;Ceph RGW，EC 3+2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;HDD&lt;/td&gt;
+&lt;td&gt;每台 8 × 6TB，或 10 × 6TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SSD&lt;/td&gt;
+&lt;td&gt;每台 4 × 3.84TB NVMe 起步&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;图片存储&lt;/td&gt;
+&lt;td&gt;Ceph HDD，EC 3+2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DB / ES / StarRocks&lt;/td&gt;
+&lt;td&gt;使用 NVMe SSD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;计算与内存：
+| 项目  | 5 台总量       | 故障 1 台后     | 需求    |
+|-----|-------------|-------------|-------|
+| CPU | 480C / 960T | 384C / 768T | 176C  |
+| 内存  | 1280GB      | 1024GB      | 704GB |&lt;/p&gt;
+&lt;p&gt;结论：CPU、内存均满足；内存故障一台后余量不算大，建议不做内存超分。
+Ceph EC 3+2 容量：
+| 规划  | 逻辑容量 | EC 3+2 裸容量 | 加 Ceph 开销 15% 后建议 |
+|-----|------|------------|-------------------|
+| 3 年 | 75TB | 125TB      | 145～150TB         |
+| 5 年 | 92TB | 153.3TB    | 180TB             |&lt;/p&gt;
+&lt;p&gt;推荐硬盘配置：
+| 方案          | HDD  | 裸容量   | EC 3+2 可用 | 故障 1 台后可用 | 是否满足 5 年 92TB |
+|-------------|------|-------|-----------|-----------|---------------|
+| 每台 10 × 4TB | 50 块 | 200TB | 120TB     | 81.6TB    | 满足，但故障后偏紧     |
+| 每台 8 × 6TB  | 40 块 | 240TB | 144TB     | 97.9TB    | 满足，推荐         |
+| 每台 10 × 6TB | 50 块 | 300TB | 180TB     | 122.4TB   | 很充足           |&lt;/p&gt;
+&lt;p&gt;推荐：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="mf"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;台&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;×&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="n"&gt;U12&lt;/span&gt;
+&lt;span class="n"&gt;单颗&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;EPYC&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;96&lt;/span&gt;&lt;span class="n"&gt;C&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;超线程&lt;/span&gt;
+&lt;span class="mf"&gt;256&lt;/span&gt;&lt;span class="n"&gt;GB&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;内存&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;台&lt;/span&gt;
+&lt;span class="n"&gt;每台&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;8&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;×&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;6&lt;/span&gt;&lt;span class="n"&gt;TB&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;HDD&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;4&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;×&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;3.84&lt;/span&gt;&lt;span class="n"&gt;TB&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;NVMe&lt;/span&gt;
+&lt;span class="n"&gt;Ceph&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;EC&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;3&lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2 id="_4"&gt;六、实施计划&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;阶段&lt;/th&gt;
+&lt;th&gt;内容&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;第 1 年&lt;/td&gt;
+&lt;td&gt;打基础：MySQL、ES、StarRocks、Maxwell、Kafka、Redis、Ceph、业务容器化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;第 2～3 年&lt;/td&gt;
+&lt;td&gt;稳定运行：优化生命周期与查询缓存，按需扩 MySQL 数据盘&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;第 4～5 年&lt;/td&gt;
+&lt;td&gt;按需扩展：Ceph 扩到约 92TB，按监控指标决定是否增加节点&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="_5"&gt;七、不做清单&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;不引入 MySQL MGR / 自动切换。&lt;/li&gt;
+&lt;li&gt;不做跨城双活。&lt;/li&gt;
+&lt;li&gt;不做全量向量检索。&lt;/li&gt;
+&lt;li&gt;不提前扩 MySQL / ES / StarRocks。&lt;/li&gt;
+&lt;li&gt;不把图片本体存入 MySQL / ES / StarRocks。&lt;/li&gt;
+&lt;li&gt;不在 400G ECS 本地盘上硬扛 40TB 以上图片。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="_6"&gt;八、结论&lt;/h2&gt;
+&lt;p&gt;图片存 Ceph / 对象存储，元数据存 MySQL / ES / StarRocks；MySQL 主从 + Maxwell + Kafka 同步；10k QPS 靠 Redis + ES + StarRocks 分流；自建 5 台 2U12、单路 EPYC 96C + 超线程、256GB 内存、25G×2，配合每台 8 × 6TB HDD + 4 × 3.84TB NVMe，Ceph EC 3+2 可满足 3 年 75TB、5 年 92TB 图片存储需求。&lt;/p&gt;</content><category term="云原生与基础设施"/><category term="云计算"/><category term="基础设施"/><category term="解决方案"/><category term="售前"/></entry></feed>
