@@ -40,34 +40,34 @@
   </header>
 
   <div class="post-content">
-    <p>EMBODIED AI HARDWARE SELECTION</p>
+    <p><strong>EMBODIED AI HARDWARE SELECTION</strong></p>
 <h1 id="_1">机器狗智慧大脑</h1>
-<p>硬件选型报告
-面向语音交互、本地小模型、ROS2 与 Python 编程的端侧计算平台对比。覆盖 RDK X5、RK3576 Mini、RV1126B 与 Raspberry Pi 5，并重点评估 Qwen3.5-4B 量化模型的本地部署可行性。
-✓ 6 TOPS 门槛筛选 ✓ 麦克风 / 扬声器接口 ⚠ 4B 模型需实机验证 ROS2 · Python · 机器人控制</p>
+<p>硬件选型报告</p>
+<p>面向语音交互、本地小模型、ROS2 与 Python 编程的端侧计算平台对比。覆盖 RDK X5、RK3576 Mini、RV1126B 与 Raspberry Pi 5，并重点评估 Qwen3.5-4B 量化模型的本地部署可行性。</p>
+<p><strong>✓ 6 TOPS 门槛筛选</strong> <strong>✓ 麦克风 / 扬声器接口</strong> <strong>⚠ 4B 模型需实机验证</strong> <strong>ROS2 · Python · 机器人控制</strong></p>
 <h3 id="quick-verdict">Quick Verdict</h3>
-<p>满足 AI ≥ 6 TOPS<strong>RDK X5 / RK3576</strong>
-机器人集成首选<strong>RDK X5</strong>
-4B 本地推理最有望<strong>RK3576 16GB</strong>
-Python / ROS 最稳<strong>Raspberry Pi 5</strong>
-01 · Executive Summary</p>
+<p>满足 AI ≥ 6 TOPS<strong>RDK X5 / RK3576</strong></p>
+<p>机器人集成首选<strong>RDK X5</strong></p>
+<p>4B 本地推理最有望<strong>RK3576 16GB</strong></p>
+<p>Python / ROS 最稳<strong>Raspberry Pi 5</strong></p>
+<p>01 · Executive Summary</p>
 <h2 id="_2">先看结论：算力达标 ≠ 模型能跑</h2>
-<p>AI TOPS 是 NPU 的峰值算力指标，不等于大语言模型的实际 tokens/s。对于 Qwen3.5-4B 这类新架构模型，厂商工具链的模型支持程度往往比 TOPS 数字更关键。
-严格阈值
-≥ 6 TOPS
-RDK X5 与 RK3576 达标；RV1126B 与 Pi 5 不达标
-最强机器人生态
-RDK X5
-10 TOPS · 音频 I/O · CAN FD · Ubuntu 22.04
-4B 最有望
-RK3576
-6 TOPS · 可上 16GB · RKLLM 工具链
-软件最稳
-Pi 5 16GB
-ROS2 / Python 最佳，但无 NPU，4B 推理偏慢</p>
+<p>AI TOPS 是 NPU 的峰值算力指标，不等于大语言模型的实际 tokens/s。对于 Qwen3.5-4B 这类新架构模型，厂商工具链的模型支持程度往往比 TOPS 数字更关键。</p>
+<p>严格阈值</p>
+<p>≥ 6 TOPS</p>
+<p>RDK X5 与 RK3576 达标；RV1126B 与 Pi 5 不达标</p>
+<p>最强机器人生态</p>
+<p>RDK X5</p>
+<p>10 TOPS · 音频 I/O · CAN FD · Ubuntu 22.04</p>
+<p>4B 最有望</p>
+<p>RK3576</p>
+<p>6 TOPS · 可上 16GB · RKLLM 工具链</p>
+<p>软件最稳</p>
+<p>Pi 5 16GB</p>
+<p>ROS2 / Python 最佳，但无 NPU，4B 推理偏慢</p>
 <h3 id="_3">关键提醒</h3>
-<p>四块板卡中，没有一块可以无条件保证「Qwen3.5-4B + NPU 加速 + ROS2 + 实时语音」全部流畅运行。若 4B 是硬指标，请把“卖家能否提供实机部署数据”作为第一筛选条件。
-02 · Specification Matrix</p>
+<p>四块板卡中，没有一块可以无条件保证「Qwen3.5-4B + NPU 加速 + ROS2 + 实时语音」全部流畅运行。若 4B 是硬指标，请把“卖家能否提供实机部署数据”作为第一筛选条件。</p>
+<p>02 · Specification Matrix</p>
 <h2 id="_4">四块板卡核心参数对比</h2>
 <p>“RK3576 Mini”是板卡泛称，不同厂商在内存、音频接口、USB 数量和供电设计上差异较大，下表以 SoC 能力与典型板卡形态整理。</p>
 <table>
@@ -213,21 +213,21 @@ ROS2 / Python 最佳，但无 NPU，4B 推理偏慢</p>
 <h2 id="_5">逐板分析：优势、短板与适用场景</h2>
 <p>评分仅用于快速比较，不代表绝对性能。最终以具体板卡、散热、供电、驱动和模型转换实测为准。</p>
 <h3 id="rdk-x5">RDK X5</h3>
-<p>机器人集成最均衡 · 10 TOPS
-AI 达标
-AI 算力
- __
-<strong>9.2</strong>
-音频扩展
- __
-<strong>9.0</strong>
-ROS / 机器人
- __
-<strong>8.8</strong>
-4B 模型
- __
-<strong>5.2</strong>
-8 核 A55、10 TOPS BPU、原生 3.5mm 音频输入输出、4 个 USB 3.0、CAN FD、Ubuntu 22.04，几乎是为机器人开发准备的接口组合。对麦克风阵列、USB 音箱和机器狗控制器都很友好。</p>
+<p>机器人集成最均衡 · 10 TOPS</p>
+<p>AI 达标</p>
+<p>AI 算力</p>
+<p>**</p>
+<p><strong>9.2</strong></p>
+<p>音频扩展</p>
+<p>**</p>
+<p><strong>9.0</strong></p>
+<p>ROS / 机器人</p>
+<p>**</p>
+<p><strong>8.8</strong></p>
+<p>4B 模型</p>
+<p>**</p>
+<p><strong>5.2</strong></p>
+<p>8 核 A55、10 TOPS BPU、原生 3.5mm 音频输入输出、4 个 USB 3.0、CAN FD、Ubuntu 22.04，几乎是为机器人开发准备的接口组合。对麦克风阵列、USB 音箱和机器狗控制器都很友好。</p>
 <h4 id="_6">优势</h4>
 <ul>
 <li>10 TOPS，纸面算力最高</li>
@@ -244,21 +244,21 @@ ROS / 机器人
 </ul>
 <p><strong>结论：</strong> 如果核心目标是机器狗语音交互与 ROS 控制，且模型可接受 0.8B～2B，RDK X5 是四块中最均衡的选择。</p>
 <h3 id="rk3576-mini">RK3576 Mini</h3>
-<p>6 TOPS + 16GB · 4B 最有希望
-条件推荐
-AI 算力
- __
-<strong>7.2</strong>
-音频扩展
- __
-<strong>7.8</strong>
-ROS / 机器人
- __
-<strong>6.4</strong>
-4B 模型
- __
-<strong>8.2</strong>
-4×A72 + 4×A53 的 CPU 组合比 RDK X5 更适合通用计算，6 TOPS NPU 可配合 RKLLM 部署大模型。若板卡提供 16GB 内存，是四块中运行 Qwen3.5-4B 文本模型最有希望的平台。</p>
+<p>6 TOPS + 16GB · 4B 最有希望</p>
+<p>条件推荐</p>
+<p>AI 算力</p>
+<p>**</p>
+<p><strong>7.2</strong></p>
+<p>音频扩展</p>
+<p>**</p>
+<p><strong>7.8</strong></p>
+<p>ROS / 机器人</p>
+<p>**</p>
+<p><strong>6.4</strong></p>
+<p>4B 模型</p>
+<p>**</p>
+<p><strong>8.2</strong></p>
+<p>4×A72 + 4×A53 的 CPU 组合比 RDK X5 更适合通用计算，6 TOPS NPU 可配合 RKLLM 部署大模型。若板卡提供 16GB 内存，是四块中运行 Qwen3.5-4B 文本模型最有希望的平台。</p>
 <h4 id="_8">优势</h4>
 <ul>
 <li>满足 6 TOPS 指标</li>
@@ -275,21 +275,21 @@ ROS / 机器人
 </ul>
 <p><strong>结论：</strong> 若 Qwen3.5-4B 是硬指标，应优先考察 RK3576 16GB 版；但必须要求卖家提供 RKLLM 跑通 Qwen3.5-4B 的实测视频与性能数据。</p>
 <h3 id="rv1126b">RV1126B</h3>
-<p>AI 视觉芯片 · 3 TOPS
-不推荐主脑
-AI 算力
- __
-<strong>3.8</strong>
-音频扩展
- __
-<strong>6.0</strong>
-ROS / 机器人
- __
-<strong>2.8</strong>
-4B 模型
- __
-<strong>1.8</strong>
-RV1126B 的定位是 4K AI 视觉处理器：4×A53 + MCU、3 TOPS NPU、集成 2×ADC + 1×DAC 音频 codec、双 CAN。它适合摄像头、视觉识别和低功耗前端，但官方明确面向 2B 以内模型。</p>
+<p>AI 视觉芯片 · 3 TOPS</p>
+<p>不推荐主脑</p>
+<p>AI 算力</p>
+<p>**</p>
+<p><strong>3.8</strong></p>
+<p>音频扩展</p>
+<p>**</p>
+<p><strong>6.0</strong></p>
+<p>ROS / 机器人</p>
+<p>**</p>
+<p><strong>2.8</strong></p>
+<p>4B 模型</p>
+<p>**</p>
+<p><strong>1.8</strong></p>
+<p>RV1126B 的定位是 4K AI 视觉处理器：4×A53 + MCU、3 TOPS NPU、集成 2×ADC + 1×DAC 音频 codec、双 CAN。它适合摄像头、视觉识别和低功耗前端，但官方明确面向 2B 以内模型。</p>
 <h4 id="_10">优势</h4>
 <ul>
 <li>低功耗视觉方案</li>
@@ -306,21 +306,21 @@ RV1126B 的定位是 4K AI 视觉处理器：4×A53 + MCU、3 TOPS NPU、集成 
 </ul>
 <p><strong>结论：</strong> 可作为机器狗的视觉协处理器或音频采集前端，但不适合作为运行 Qwen3.5-4B、ROS2 与完整 Python 环境的主脑。</p>
 <h3 id="raspberry-pi-5">Raspberry Pi 5</h3>
-<p>软件生态最成熟 · 无 NPU
-软件优先
-AI 算力
- __
-<strong>4.2</strong>
-音频扩展
- __
-<strong>8.4</strong>
-ROS / 机器人
- __
-<strong>9.6</strong>
-4B 模型
- __
-<strong>4.8</strong>
-树莓派 5 的 4×A76 CPU 是四块中单核性能最强的，16GB 内存可运行 Qwen3.5-4B Q4 文本模型，Python、Ubuntu、ROS2、USB 音频外设兼容性最好。代价是没有 NPU，推理只能走 CPU。</p>
+<p>软件生态最成熟 · 无 NPU</p>
+<p>软件优先</p>
+<p>AI 算力</p>
+<p>**</p>
+<p><strong>4.2</strong></p>
+<p>音频扩展</p>
+<p>**</p>
+<p><strong>8.4</strong></p>
+<p>ROS / 机器人</p>
+<p>**</p>
+<p><strong>9.6</strong></p>
+<p>4B 模型</p>
+<p>**</p>
+<p><strong>4.8</strong></p>
+<p>树莓派 5 的 4×A76 CPU 是四块中单核性能最强的，16GB 内存可运行 Qwen3.5-4B Q4 文本模型，Python、Ubuntu、ROS2、USB 音频外设兼容性最好。代价是没有 NPU，推理只能走 CPU。</p>
 <h4 id="_12">优势</h4>
 <ul>
 <li>16GB 内存版本</li>
@@ -335,77 +335,77 @@ ROS / 机器人
 <li>无 3.5mm 模拟音频</li>
 <li>不适合流畅多轮对话</li>
 </ul>
-<p><strong>结论：</strong> 适合快速做原型和 ROS2 软件验证。能跑 4B，但更推荐用于 ASR/TTS/控制逻辑，把大模型推理交给更强的算力平台或云端。
-04 · Model Feasibility</p>
+<p><strong>结论：</strong> 适合快速做原型和 ROS2 软件验证。能跑 4B，但更推荐用于 ASR/TTS/控制逻辑，把大模型推理交给更强的算力平台或云端。</p>
+<p>04 · Model Feasibility</p>
 <h2 id="qwen35-4b">Qwen3.5-4B 量化模型资源评估</h2>
 <p>Qwen3.5-4B 是带视觉编码器的新一代小模型，对端侧部署来说，内存、上下文长度与工具链支持比单纯的 TOPS 更关键。</p>
 <h3 id="_14">量化文件大小参考</h3>
-<p>Q3_K_M<strong>约 2.14 GiB</strong>
-Q4_K_M<strong>约 2.55 GiB</strong>
-Q5_K_M<strong>约 2.93 GiB</strong>
-Q8_0<strong>约 4.17 GiB</strong>
-视觉投影 mmproj<strong>另加约 0.63 GiB</strong>
-以上为文本侧权重参考；实际内存还要叠加运行时、KV cache、ASR/TTS、ROS2、Python 和系统占用。</p>
+<p>Q3_K_M<strong>约 2.14 GiB</strong></p>
+<p>Q4_K_M<strong>约 2.55 GiB</strong></p>
+<p>Q5_K_M<strong>约 2.93 GiB</strong></p>
+<p>Q8_0<strong>约 4.17 GiB</strong></p>
+<p>视觉投影 mmproj<strong>另加约 0.63 GiB</strong></p>
+<p>以上为文本侧权重参考；实际内存还要叠加运行时、KV cache、ASR/TTS、ROS2、Python 和系统占用。</p>
 <h3 id="_15">内存与上下文建议</h3>
-<p>8GB 内存<strong>可跑文本 Q4，但偏紧</strong>
-16GB 内存<strong>推荐，余量更充足</strong>
-视觉多模态<strong>8GB 很紧，建议 16GB+</strong>
-默认 262K 上下文<strong>端侧不现实</strong>
-建议上下文<strong>2K～8K</strong></p>
+<p>8GB 内存<strong>可跑文本 Q4，但偏紧</strong></p>
+<p>16GB 内存<strong>推荐，余量更充足</strong></p>
+<p>视觉多模态<strong>8GB 很紧，建议 16GB+</strong></p>
+<p>默认 262K 上下文<strong>端侧不现实</strong></p>
+<p>建议上下文<strong>2K～8K</strong></p>
 <h3 id="4b">语音指令不需要 4B</h3>
 <p>“前进 / 往前 / 向前走”属于意图分类，0.8B～2B 模型即可胜任。4B 更适合开放式对话或复杂任务规划。</p>
 <h3 id="_16">部署方式建议</h3>
-<p><strong>RK3576：</strong> 优先验证 RKLLM 转换与 NPU 推理。<strong>RDK X5：</strong> 确认 BPU 工具链是否支持 Qwen3.5 架构；否则使用 CPU + llama.cpp 回退。<strong>树莓派 5：</strong> 使用 llama.cpp / Ollama 的 GGUF 文本模型，限制上下文并做量化。<strong>RV1126B：</strong> 不纳入 4B 方案。
-05 · Decision Guide</p>
+<p><strong>RK3576：</strong> 优先验证 RKLLM 转换与 NPU 推理。<strong>RDK X5：</strong> 确认 BPU 工具链是否支持 Qwen3.5 架构；否则使用 CPU + llama.cpp 回退。<strong>树莓派 5：</strong> 使用 llama.cpp / Ollama 的 GGUF 文本模型，限制上下文并做量化。<strong>RV1126B：</strong> 不纳入 4B 方案。</p>
+<p>05 · Decision Guide</p>
 <h2 id="tops">按需求选，不要只按 TOPS 选</h2>
-<p>先确定模型规模、实时性要求和开发优先级，再决定硬件。对语音机器人而言，音频链路与软件生态往往比峰值算力更影响体验。
-1</p>
+<p>先确定模型规模、实时性要求和开发优先级，再决定硬件。对语音机器人而言，音频链路与软件生态往往比峰值算力更影响体验。</p>
+<p>1</p>
 <h3 id="qwen35-4b_1">Qwen3.5-4B 是硬指标？</h3>
-<p>是 → 考察 RK3576 16GB，要求实机 RKLLM 数据。否 → 继续下一步。
-2</p>
+<p>是 → 考察 RK3576 16GB，要求实机 RKLLM 数据。否 → 继续下一步。</p>
+<p>2</p>
 <h3 id="ros">机器人接口与 ROS 优先？</h3>
-<p>是 → RDK X5：10 TOPS、音频 I/O、CAN FD、Ubuntu 22.04。
-3</p>
+<p>是 → RDK X5：10 TOPS、音频 I/O、CAN FD、Ubuntu 22.04。</p>
+<p>3</p>
 <h3 id="python-ros2">Python / ROS2 稳定优先？</h3>
-<p>是 → 树莓派 5 16GB：生态最成熟，接受 CPU 4B 推理较慢。
-4</p>
+<p>是 → 树莓派 5 16GB：生态最成熟，接受 CPU 4B 推理较慢。</p>
+<p>4</p>
 <h3 id="_17">只需视觉前端？</h3>
 <p>是 → RV1126B 可作为协处理器；不要作为语音主脑。</p>
 <h3 id="_18">最终推荐组合</h3>
-<p>机器人语音主控 + 2B 模型<strong>RDK X5 8GB</strong>
-4B 文本模型 + 16GB<strong>RK3576 Mini 16GB（需实测）</strong>
-Python / ROS2 原型验证<strong>Raspberry Pi 5 16GB</strong>
-视觉协处理<strong>RV1126B</strong>
-音频外设<strong>USB 麦克风阵列 + USB 音箱</strong>
-无论选哪块板，都建议优先使用带硬件 AEC 的 USB 麦克风阵列，并通过 USB 音频接口连接扬声器。机器人行走噪声大时，机械减振与麦克风位置比单纯提高算力更重要。</p>
+<p>机器人语音主控 + 2B 模型<strong>RDK X5 8GB</strong></p>
+<p>4B 文本模型 + 16GB<strong>RK3576 Mini 16GB（需实测）</strong></p>
+<p>Python / ROS2 原型验证<strong>Raspberry Pi 5 16GB</strong></p>
+<p>视觉协处理<strong>RV1126B</strong></p>
+<p>音频外设<strong>USB 麦克风阵列 + USB 音箱</strong></p>
+<p>无论选哪块板，都建议优先使用带硬件 AEC 的 USB 麦克风阵列，并通过 USB 音频接口连接扬声器。机器人行走噪声大时，机械减振与麦克风位置比单纯提高算力更重要。</p>
 <h3 id="buyers-rule">Buyer's Rule</h3>
-<p>不要只看“10 TOPS”或“6 TOPS”的标称值。对 LLM 端侧部署，真正要问的是：
-模型是否已适配？<strong>必须实测</strong>
-量化格式？<strong>Q4 / W4A16</strong>
-tokens/s？<strong>看真实数据</strong>
-内存占用？<strong>含 KV cache</strong>
-音频驱动？<strong>ALSA / USB UAC</strong>
-ROS2 镜像？<strong>板厂支持</strong>
-06 · Pre-purchase Checklist</p>
+<p>不要只看“10 TOPS”或“6 TOPS”的标称值。对 LLM 端侧部署，真正要问的是：</p>
+<p>模型是否已适配？<strong>必须实测</strong></p>
+<p>量化格式？<strong>Q4 / W4A16</strong></p>
+<p>tokens/s？<strong>看真实数据</strong></p>
+<p>内存占用？<strong>含 KV cache</strong></p>
+<p>音频驱动？<strong>ALSA / USB UAC</strong></p>
+<p>ROS2 镜像？<strong>板厂支持</strong></p>
+<p>06 · Pre-purchase Checklist</p>
 <h2 id="_19">购买前验证清单</h2>
-<p>建议把下表直接发给板卡卖家，要求逐项提供实测结果或文档链接。
-<strong>内存版本</strong> 是否为 16GB？8GB 版跑 4B 是否内存紧张？
-<strong>模型支持</strong> RKLLM / BPU 工具链是否支持 Qwen3.5-4B？
-<strong>实测性能</strong> Q4 量化下的 tokens/s、首 token 延迟、内存峰值。
-<strong>上下文长度</strong> 2K / 4K / 8K 上下文下的显存或内存占用。
-<strong>音频驱动</strong> USB 麦克风阵列能否被 ALSA 识别？是否支持 16kHz 采集？
-<strong>扬声器输出</strong> USB 声卡或 I2S 功放是否可用？是否有底噪/爆音？
-<strong>ROS2 支持</strong> 是否有可用 Ubuntu 镜像？ROS2 版本与安装文档。
-<strong>机器人接口</strong> CAN FD / UART / GPIO 是否引出？是否隔离？
-<strong>供电与散热</strong> 输入电压范围、峰值电流、满载温度与风扇方案。
-<strong>长期供应</strong> 板卡生命周期、Ubuntu 镜像维护、售后与社区活跃度。</p>
+<p>建议把下表直接发给板卡卖家，要求逐项提供实测结果或文档链接。</p>
+<p><strong>内存版本</strong> 是否为 16GB？8GB 版跑 4B 是否内存紧张？</p>
+<p><strong>模型支持</strong> RKLLM / BPU 工具链是否支持 Qwen3.5-4B？</p>
+<p><strong>实测性能</strong> Q4 量化下的 tokens/s、首 token 延迟、内存峰值。</p>
+<p><strong>上下文长度</strong> 2K / 4K / 8K 上下文下的显存或内存占用。</p>
+<p><strong>音频驱动</strong> USB 麦克风阵列能否被 ALSA 识别？是否支持 16kHz 采集？</p>
+<p><strong>扬声器输出</strong> USB 声卡或 I2S 功放是否可用？是否有底噪/爆音？</p>
+<p><strong>ROS2 支持</strong> 是否有可用 Ubuntu 镜像？ROS2 版本与安装文档。</p>
+<p><strong>机器人接口</strong> CAN FD / UART / GPIO 是否引出？是否隔离？</p>
+<p><strong>供电与散热</strong> 输入电压范围、峰值电流、满载温度与风扇方案。</p>
+<p><strong>长期供应</strong> 板卡生命周期、Ubuntu 镜像维护、售后与社区活跃度。</p>
 <h3 id="_20">文档口径说明</h3>
-<p>本报告依据公开资料与常见板卡形态整理，用于硬件选型初筛。RK3576 Mini 并非统一标准型号，实际参数以具体板卡为准；Qwen3.5-4B 的部署可行性以厂商工具链和实机测试为准。AI TOPS 为峰值算力指标，不等同于大模型 tokens/s。
-<strong>机器狗智慧大脑硬件选型报告</strong>
-语音交互 · 本地小模型 · ROS2 · Python · 端侧部署
-RDK X5RK3576RV1126BRaspberry Pi 5Qwen3.5-4B
-建议：先验证模型与音频链路，再确定算力平台。
-Generated for robot hardware selection · v1.0</p>
+<p>本报告依据公开资料与常见板卡形态整理，用于硬件选型初筛。RK3576 Mini 并非统一标准型号，实际参数以具体板卡为准；Qwen3.5-4B 的部署可行性以厂商工具链和实机测试为准。AI TOPS 为峰值算力指标，不等同于大模型 tokens/s。</p>
+<p><strong>机器狗智慧大脑硬件选型报告</strong></p>
+<p>语音交互 · 本地小模型 · ROS2 · Python · 端侧部署</p>
+<p><strong>RDK X5</strong><strong>RK3576</strong><strong>RV1126B</strong><strong>Raspberry Pi 5</strong><strong>Qwen3.5-4B</strong></p>
+<p>建议：先验证模型与音频链路，再确定算力平台。</p>
+<p>Generated for robot hardware selection · v1.0</p>
   </div>
 
   <footer class="post-footer">

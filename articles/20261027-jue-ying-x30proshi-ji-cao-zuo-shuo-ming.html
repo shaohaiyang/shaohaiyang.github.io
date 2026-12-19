@@ -40,16 +40,16 @@
   </header>
 
   <div class="post-content">
-    <p>网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理
-适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28</p>
+    <p>网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理</p>
+<p><strong>适用：X30 / X30 Pro</strong> <strong>控制方式：运动主机 UDP</strong> <strong>默认地址：192.168.1.103:43893</strong> <strong>FastMCP / LLM Tools</strong> <strong>更新：2026-10-28</strong></p>
 <h2 id="_1">目录</h2>
 <p>1. 安全须知 2. 操作总览 3. 设备、网络与端口 4. 开机并进入力控站立 5. SSH 登录与重启运动程序 6. 连接开发机与试运行 7. 单动作操作 8. 健康操组合动作 9. 手柄动作录制 10. FastMCP 与语音控制 11. 参数与安全基线 12. 紧急处理 13. 结束操作 14. 常见问题 附录：接口与状态速查</p>
 <h2 id="_2">!安全须知</h2>
-<p><strong>先安全，后动作</strong> 机器狗在力控站立状态下会主动改变身体姿态。任何动作测试都必须确保周围空旷、地面平整、人员远离，并且操作人员可以立即触发硬急停。软急停不能替代硬急停。
-🛑</p>
+<p><strong>先安全，后动作</strong> 机器狗在力控站立状态下会主动改变身体姿态。任何动作测试都必须确保周围空旷、地面平整、人员远离，并且操作人员可以立即触发硬急停。软急停不能替代硬急停。</p>
+<p>🛑</p>
 <h4 id="_3">必须做到</h4>
-<p>操作前确认硬急停可用；测试时保持至少 3 米安全距离；先小幅度、低速度、短时间验证。
-🚫</p>
+<p>操作前确认硬急停可用；测试时保持至少 3 米安全距离；先小幅度、低速度、短时间验证。</p>
+<p>🚫</p>
 <h4 id="_4">禁止场景</h4>
 <p>不要在楼梯、斜坡、湿滑地面、狭窄通道、人员密集区或负载参数未配置时运行姿态动作。</p>
 <h3 id="_5">动作风险等级</h3>
@@ -64,27 +64,27 @@
 <tbody>
 <tr>
 <td>肩部 Roll</td>
-<td>中</td>
+<td><strong>中</strong></td>
 <td>身体左右倾斜，幅度过大或节奏过快可能影响平衡。</td>
 </tr>
 <tr>
 <td>Yaw 扭头</td>
-<td>中</td>
+<td><strong>中</strong></td>
 <td>身体转动会改变重心和周围空间占用。</td>
 </tr>
 <tr>
 <td>身体高度升降</td>
-<td>较高</td>
+<td><strong>较高</strong></td>
 <td>轴指令码与踏步前进/后退共用，状态错误时非常危险。</td>
 </tr>
 <tr>
 <td>Pitch 抬头/低头</td>
-<td>中</td>
+<td><strong>中</strong></td>
 <td>前后重心变化，需防止俯仰过大。</td>
 </tr>
 <tr>
 <td>健康操组合动作</td>
-<td>高</td>
+<td><strong>高</strong></td>
 <td>连续多段动作，必须在单动作全部验证后再执行。</td>
 </tr>
 </tbody>
@@ -92,26 +92,26 @@
 <h2 id="2">2操作总览</h2>
 <p>1️⃣</p>
 <h4 id="_6">准备现场</h4>
-<p>空旷平整地面、硬急停、网络连通、电量充足。
-2️⃣</p>
+<p>空旷平整地面、硬急停、网络连通、电量充足。</p>
+<p>2️⃣</p>
 <h4 id="_7">进入力控站立</h4>
-<p>通过手柄或官方控制程序起立并切入力控模式。
-3️⃣</p>
+<p>通过手柄或官方控制程序起立并切入力控模式。</p>
+<p>3️⃣</p>
 <h4 id="_8">先试运行</h4>
-<p>所有脚本先执行 <code>--dry-run</code>，再小幅度真机测试。
-4️⃣</p>
+<p>所有脚本先执行 <code>--dry-run</code>，再小幅度真机测试。</p>
+<p>4️⃣</p>
 <h4 id="_9">再组合演出</h4>
-<p>单动作稳定后，再运行健康操组合动作。
-5️⃣</p>
+<p>单动作稳定后，再运行健康操组合动作。</p>
+<p>5️⃣</p>
 <h4 id="_10">远程维护</h4>
-<p>SSH 登录运动主机，使用 <code>restart.sh</code> 重启运动程序。
-6️⃣</p>
+<p>SSH 登录运动主机，使用 <code>restart.sh</code> 重启运动程序。</p>
+<p>6️⃣</p>
 <h4 id="_11">录制动作</h4>
-<p>用 <code>x30_manual_action_recorder.py</code> 记录手柄动作参数和 replay 数据。
-7️⃣</p>
+<p>用 <code>x30_manual_action_recorder.py</code> 记录手柄动作参数和 replay 数据。</p>
+<p>7️⃣</p>
 <h4 id="_12">语音控制</h4>
-<p>通过 FastMCP 将动作封装为 LLM / 语音助手可调用的 Tools。
-<strong>相关脚本与文档</strong> <code>force_stand_shoulder_alternating.py</code>、<code>force_stand_yaw_motion.py</code>、<code>force_stand_body_height_motion.py</code>、<code>force_stand_pitch_motion.py</code>、<code>force_stand_dance.py</code>、<code>x30_manual_action_recorder.py</code>、<code>x30_mcp_server.py</code>。</p>
+<p>通过 FastMCP 将动作封装为 LLM / 语音助手可调用的 Tools。</p>
+<p><strong>相关脚本与文档</strong> <code>force_stand_shoulder_alternating.py</code>、<code>force_stand_yaw_motion.py</code>、<code>force_stand_body_height_motion.py</code>、<code>force_stand_pitch_motion.py</code>、<code>force_stand_dance.py</code>、<code>x30_manual_action_recorder.py</code>、<code>x30_mcp_server.py</code>。</p>
 <h2 id="3">3设备、网络与端口</h2>
 <h3 id="31">3.1 现场准备</h3>
 <ul>
@@ -196,6 +196,7 @@
 ports = [43897,           43897,           45000]
 
 <span class="gh">#</span> 开发机是第三个 IP，所以录制程序使用第三个端口
+
 python3 x30_manual_action_recorder.py --bind-port 45000
 </code></pre></div>
 
@@ -213,8 +214,8 @@ python3 --version
 <li><strong>切入力控：</strong> 按手柄“力控”按钮，使机器人进入力控站立状态。</li>
 <li><strong>确认状态：</strong> 官方 App/手柄界面应显示力控状态。只有确认处于力控站立后，才能运行本文档命令。</li>
 </ol>
-<p><strong>关键状态判断</strong> 姿态动作要求机器人处于 <strong>力控站立</strong> （遥测 <code>basic_state=3</code>）。如果机器人处于踏步状态，尤其是身体高度指令 <code>0x31010130</code> 会变成前进/后退速度指令，严禁运行身体高度脚本。
-<strong>为什么不自动起立？</strong> 自动发送起立/力控命令可能因为当前状态不同而触发意外的状态切换。姿态动作脚本刻意只做“轴指令”，把状态准备交给操作人员或官方控制程序。</p>
+<p><strong>关键状态判断</strong> 姿态动作要求机器人处于 <strong>力控站立</strong> （遥测 <code>basic_state=3</code>）。如果机器人处于踏步状态，尤其是身体高度指令 <code>0x31010130</code> 会变成前进/后退速度指令，严禁运行身体高度脚本。</p>
+<p><strong>为什么不自动起立？</strong> 自动发送起立/力控命令可能因为当前状态不同而触发意外的状态切换。姿态动作脚本刻意只做“轴指令”，把状态准备交给操作人员或官方控制程序。</p>
 <h2 id="5ssh">5SSH 登录与重启运动程序</h2>
 <h3 id="51">5.1 各主机访问方式</h3>
 <table>
@@ -250,7 +251,9 @@ python3 --version
 <p><strong>仅资料明确给出的默认值</strong> 以上是应用手册中的出厂/默认信息，实际项目可能已由集成商修改。尤其是 <code>192.168.1.105</code>，资料只列出了地形图、感知、充电和 ROS 服务，没有给出 SSH 用户名和密码，不能根据其他主机推断。</p>
 <h3 id="52">5.2 登录运动主机</h3>
 <div class="highlight"><pre><span></span><code><span class="n">ssh</span><span class="w"> </span><span class="n">ysc</span><span class="mf">@192.168.1.103</span>
+
 <span class="cp"># 提示密码时输入一个英文单引号：</span>
+
 <span class="err">&#39;</span>
 </code></pre></div>
 
@@ -263,7 +266,9 @@ python3 --version
 
 <p>如果提示权限不足，可以执行：</p>
 <div class="highlight"><pre><span></span><code>bash restart.sh
+
 # 或
+
 chmod +x restart.sh &amp;&amp; ./restart.sh
 </code></pre></div>
 
@@ -300,15 +305,19 @@ chmod +x restart.sh &amp;&amp; ./restart.sh
 <div class="highlight"><pre><span></span><code>cd 机器狗开发资料/二次开发API文档
 
 <span class="gh">#</span> 不连接机器人，检查肩部动作
+
 python3 force_stand_shoulder_alternating.py --dry-run --side alternate --cycles 2
 
 <span class="gh">#</span> 检查 Yaw 动作
+
 python3 force_stand_yaw_motion.py --dry-run --direction alternate --cycles 2
 
 <span class="gh">#</span> 检查身体高度动作
+
 python3 force_stand_body_height_motion.py --dry-run --direction alternate --cycles 2
 
 <span class="gh">#</span> 检查 Pitch 动作
+
 python3 force_stand_pitch_motion.py --dry-run --direction alternate --cycles 2
 </code></pre></div>
 
@@ -317,6 +326,7 @@ python3 force_stand_pitch_motion.py --dry-run --direction alternate --cycles 2
 <h3 id="71-roll">7.1 肩部耸起 / Roll</h3>
 <p>控制接口：左摇杆 X 轴 <code>0x31010131</code>。正值左肩耸起，负值右肩耸起。</p>
 <div class="highlight"><pre><span></span><code><span class="gh">#</span> 左右交替，先小幅度
+
 python3 force_stand_shoulder_alternating.py \
   --side alternate \
   --amplitude 2000 \
@@ -329,6 +339,7 @@ python3 force_stand_shoulder_alternating.py \
 <h3 id="72-yaw">7.2 Yaw 左右扭头</h3>
 <p>控制接口：右摇杆 X 轴 <code>0x31010135</code>。正值向右，负值向左。</p>
 <div class="highlight"><pre><span></span><code><span class="gh">#</span> 左右交替扭头
+
 python3 force_stand_yaw_motion.py \
   --side alternate \
   --amplitude 2000 \
@@ -338,9 +349,10 @@ python3 force_stand_yaw_motion.py \
 </code></pre></div>
 
 <h3 id="73">7.3 抬高 / 降低身体</h3>
-<p>控制接口：左摇杆 Y 轴 <code>0x31010130</code>。正值抬高，负值降低。
-<strong>只在力控站立下执行</strong> 同一个指令码在踏步状态下表示前进/后退速度。运行命令前必须再次确认机器人没有进入踏步状态。</p>
+<p>控制接口：左摇杆 Y 轴 <code>0x31010130</code>。正值抬高，负值降低。</p>
+<p><strong>只在力控站立下执行</strong> 同一个指令码在踏步状态下表示前进/后退速度。运行命令前必须再次确认机器人没有进入踏步状态。</p>
 <div class="highlight"><pre><span></span><code><span class="gh">#</span> 升降交替
+
 python3 force_stand_body_height_motion.py \
   --direction alternate \
   --amplitude 1500 \
@@ -352,6 +364,7 @@ python3 force_stand_body_height_motion.py \
 <h3 id="74-pitch">7.4 Pitch 抬头 / 低头</h3>
 <p>控制接口：右摇杆 Y 轴 <code>0x31010102</code>。正值抬头，负值低头。</p>
 <div class="highlight"><pre><span></span><code><span class="gh">#</span> 抬头/低头交替
+
 python3 force_stand_pitch_motion.py \
   --direction alternate \
   --amplitude 2000 \
@@ -398,8 +411,8 @@ python3 force_stand_pitch_motion.py \
 </tbody>
 </table>
 <h2 id="8">8多轴并发健康操</h2>
-<p><code>force_stand_dance.py</code> 已改为基于 <code>x30_timeline.py</code> 的时间轴调度器。每个控制周期同时发送 LX/LY/RX/RY 四个轴，动作之间使用缓动插值，不再是一个动作执行完才执行下一个动作。
-<strong>并发示例</strong> 一个时间轴 step 的 <code>axes</code> 可以同时写多个轴： <code>{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}</code>。 播放器会在同一周期发送这四个轴，实现真正的同时动作。</p>
+<p><code>force_stand_dance.py</code> 已改为基于 <code>x30_timeline.py</code> 的时间轴调度器。每个控制周期同时发送 LX/LY/RX/RY 四个轴，动作之间使用缓动插值，不再是一个动作执行完才执行下一个动作。</p>
+<p><strong>并发示例</strong> 一个时间轴 step 的 <code>axes</code> 可以同时写多个轴： <code>{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}</code>。 播放器会在同一周期发送这四个轴，实现真正的同时动作。</p>
 <table>
 <thead>
 <tr>
@@ -562,9 +575,11 @@ ports = [43897, 43897, 45000]
 <div class="highlight"><pre><span></span><code>cd 机器狗开发资料/二次开发API文档
 
 <span class="gh">#</span> 录制到 Ctrl-C
+
 python3 x30_manual_action_recorder.py   --bind-port 45000   --session-name force_stand_test
 
 <span class="gh">#</span> 固定录制 60 秒
+
 python3 x30_manual_action_recorder.py   --bind-port 45000   --duration 60
 </code></pre></div>
 
@@ -652,6 +667,7 @@ source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 
 <span class="gh">#</span> 不发送真实 UDP，只验证工具调用
+
 X30_MCP_DRY_RUN=1 python3 x30_mcp_server.py --transport stdio
 </code></pre></div>
 

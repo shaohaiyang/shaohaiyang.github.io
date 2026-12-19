@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - AI</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-ai.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:44:51.953589+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title><link href="https://shaohaiyang.github.io/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html" rel="alternate"/><published>2026-12-04T12:00:00+08:00</published><updated>2026-12-19T09:44:51.953589+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-04:/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html</id><summary type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。 3 层 语音入口 / 桥接控制 / 机器人本体…&lt;/p&gt;</summary><content type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - AI</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-ai.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T10:13:39.962562+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title><link href="https://shaohaiyang.github.io/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html" rel="alternate"/><published>2026-12-04T12:00:00+08:00</published><updated>2026-12-19T10:13:39.962562+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-04:/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html</id><summary type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。 3 层 语音入口 / 桥接控制 / 机器人本体…&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;strong&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI&lt;/strong&gt;&lt;/p&gt;
 &lt;h1 id="go2-air"&gt;Go2 Air 语音控制&lt;/h1&gt;
-&lt;p&gt;架构与网络拓扑
-不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 &lt;code&gt;unitree_webrtc_connect&lt;/code&gt;，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。
-&lt;strong&gt;3 层&lt;/strong&gt; 语音入口 / 桥接控制 / 机器人本体
-&lt;strong&gt;2 套&lt;/strong&gt; LocalSTA 与 LocalAP 网络拓扑
-&lt;strong&gt;1 个&lt;/strong&gt; 统一 RobotService 与安全状态机
-&lt;strong&gt;0 改造&lt;/strong&gt; 本体外部安装，物理急停兜底
-总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地
-01 · OVERVIEW&lt;/p&gt;
+&lt;p&gt;架构与网络拓扑&lt;/p&gt;
+&lt;p&gt;不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 &lt;code&gt;unitree_webrtc_connect&lt;/code&gt;，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3 层&lt;/strong&gt; 语音入口 / 桥接控制 / 机器人本体&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2 套&lt;/strong&gt; LocalSTA 与 LocalAP 网络拓扑&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;1 个&lt;/strong&gt; 统一 RobotService 与安全状态机&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;0 改造&lt;/strong&gt; 本体外部安装，物理急停兜底&lt;/p&gt;
+&lt;p&gt;总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地&lt;/p&gt;
+&lt;p&gt;01 · OVERVIEW&lt;/p&gt;
 &lt;h2 id="esp32"&gt;先记住一句话：ESP32 负责“听和说”，桥接主机负责“控制机器人”&lt;/h2&gt;
-&lt;p&gt;ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。
-关键边界
-!
-&lt;strong&gt;不要把大模型输出直接映射成任意 api_id。&lt;/strong&gt; 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。
-1&lt;/p&gt;
+&lt;p&gt;ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键边界&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;!&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;不要把大模型输出直接映射成任意 api_id。&lt;/strong&gt; 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。&lt;/p&gt;
+&lt;p&gt;1&lt;/p&gt;
 &lt;h3 id="esp32-s3"&gt;ESP32-S3 小智终端&lt;/h3&gt;
-&lt;p&gt;唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。
-2&lt;/p&gt;
+&lt;p&gt;唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。&lt;/p&gt;
+&lt;p&gt;2&lt;/p&gt;
 &lt;h3 id="_1"&gt;桥接主机&lt;/h3&gt;
-&lt;p&gt;运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。
-3&lt;/p&gt;
+&lt;p&gt;运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。&lt;/p&gt;
+&lt;p&gt;3&lt;/p&gt;
 &lt;h3 id="go2-air_1"&gt;Go2 Air 本体&lt;/h3&gt;
-&lt;p&gt;保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。
-02 · SYSTEM ARCHITECTURE&lt;/p&gt;
+&lt;p&gt;保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。&lt;/p&gt;
+&lt;p&gt;02 · SYSTEM ARCHITECTURE&lt;/p&gt;
 &lt;h2 id="_2"&gt;系统逻辑架构&lt;/h2&gt;
-&lt;p&gt;从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。
-逻辑视图
-读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路
-&lt;strong&gt;桥接主机是核心：&lt;/strong&gt; 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束&lt;/p&gt;
+&lt;p&gt;从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;逻辑视图&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;桥接主机是核心：&lt;/strong&gt; 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束&lt;/p&gt;
 &lt;h3 id="_3"&gt;桥接主机内部必须有的模块&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;接入服务：&lt;/strong&gt; HTTP / WebSocket / MQTT，把 ESP32 的 JSON 意图转换成内部调用。&lt;/li&gt;
@@ -45,10 +45,10 @@
 &lt;/ul&gt;
 &lt;p&gt;03 · NETWORK TOPOLOGY A&lt;/p&gt;
 &lt;h2 id="alocalsta"&gt;方案 A：LocalSTA 同一局域网&lt;/h2&gt;
-&lt;p&gt;推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。
-推荐
-图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口
-&lt;strong&gt;推荐原因：&lt;/strong&gt; 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改&lt;/p&gt;
+&lt;p&gt;推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;推荐&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;推荐原因：&lt;/strong&gt; 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -97,10 +97,10 @@
 &lt;/table&gt;
 &lt;p&gt;04 · NETWORK TOPOLOGY B&lt;/p&gt;
 &lt;h2 id="blocalap"&gt;方案 B：LocalAP 双网卡 / 桥接热点&lt;/h2&gt;
-&lt;p&gt;回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。
-回退方案
-重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧
-&lt;strong&gt;关键约束：&lt;/strong&gt; Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi&lt;/p&gt;
+&lt;p&gt;回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;回退方案&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键约束：&lt;/strong&gt; Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi&lt;/p&gt;
 &lt;h3 id="localap"&gt;LocalAP 的推荐网络布局&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;桥接主机 &lt;code&gt;wlan0&lt;/code&gt; 连接 Go2 AP：&lt;code&gt;192.168.12.10/24&lt;/code&gt;。&lt;/li&gt;
@@ -117,31 +117,31 @@
 &lt;/ul&gt;
 &lt;p&gt;05 · COMMAND SEQUENCE&lt;/p&gt;
 &lt;h2 id="_6"&gt;一次语音控制的完整链路&lt;/h2&gt;
-&lt;p&gt;从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。
-安全优先
-1&lt;/p&gt;
+&lt;p&gt;从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;安全优先&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;1&lt;/p&gt;
 &lt;h3 id="_7"&gt;用户说话&lt;/h3&gt;
-&lt;p&gt;“向前走一点” → 唤醒词、VAD、麦克风采集。
-2&lt;/p&gt;
+&lt;p&gt;“向前走一点” → 唤醒词、VAD、麦克风采集。&lt;/p&gt;
+&lt;p&gt;2&lt;/p&gt;
 &lt;h3 id="_8"&gt;小智理解&lt;/h3&gt;
-&lt;p&gt;音频送小智云，ASR → LLM → Function Call。
-3&lt;/p&gt;
+&lt;p&gt;音频送小智云，ASR → LLM → Function Call。&lt;/p&gt;
+&lt;p&gt;3&lt;/p&gt;
 &lt;h3 id="_9"&gt;结构化意图&lt;/h3&gt;
-&lt;p&gt;&lt;code&gt;{"action":"move","vx":0.2,"duration_ms":800}&lt;/code&gt;
-4&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;{"action":"move","vx":0.2,"duration_ms":800}&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;4&lt;/p&gt;
 &lt;h3 id="_10"&gt;桥接安全校验&lt;/h3&gt;
-&lt;p&gt;白名单、限速、连接状态、急停标志、状态新鲜度。
-5&lt;/p&gt;
+&lt;p&gt;白名单、限速、连接状态、急停标志、状态新鲜度。&lt;/p&gt;
+&lt;p&gt;5&lt;/p&gt;
 &lt;h3 id="webrtc"&gt;WebRTC 下发&lt;/h3&gt;
-&lt;p&gt;DataChannel 请求：&lt;code&gt;SPORT_MOD&lt;/code&gt; + &lt;code&gt;api_id=Move&lt;/code&gt;。
-6&lt;/p&gt;
+&lt;p&gt;DataChannel 请求：&lt;code&gt;SPORT_MOD&lt;/code&gt; + &lt;code&gt;api_id=Move&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;6&lt;/p&gt;
 &lt;h3 id="_11"&gt;执行与反馈&lt;/h3&gt;
-&lt;p&gt;校验 &lt;code&gt;status.code=0&lt;/code&gt;；800ms 后自动 StopMove；TTS 播报。
-安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。
-06 · PROTOCOL &amp;amp; PORTS&lt;/p&gt;
+&lt;p&gt;校验 &lt;code&gt;status.code=0&lt;/code&gt;；800ms 后自动 StopMove；TTS 播报。&lt;/p&gt;
+&lt;p&gt;安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。&lt;/p&gt;
+&lt;p&gt;06 · PROTOCOL &amp;amp; PORTS&lt;/p&gt;
 &lt;h2 id="_12"&gt;协议与端口速查&lt;/h2&gt;
-&lt;p&gt;现场部署时按这张表检查网络放行、服务监听和机器人连接参数。
-部署检查&lt;/p&gt;
+&lt;p&gt;现场部署时按这张表检查网络放行、服务监听和机器人连接参数。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;部署检查&lt;/strong&gt;&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -190,8 +190,8 @@
 &lt;/table&gt;
 &lt;p&gt;07 · SAFETY &amp;amp; DELIVERY&lt;/p&gt;
 &lt;h2 id="_13"&gt;安全与落地清单&lt;/h2&gt;
-&lt;p&gt;这是“可演示”与“可交付”之间必须补齐的部分。
-上线前检查&lt;/p&gt;
+&lt;p&gt;这是“可演示”与“可交付”之间必须补齐的部分。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;上线前检查&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 id="_14"&gt;软件安全&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;大模型只能调用白名单动作，不能直接生成任意 &lt;code&gt;api_id&lt;/code&gt;。&lt;/li&gt;
@@ -209,58 +209,42 @@
 &lt;li&gt;放行 TCP 9991/8081、1883/8765/8080 和 WebRTC 动态 UDP。&lt;/li&gt;
 &lt;li&gt;先做“停下 / 站立 / 打招呼 / 前进 0.5 秒”四个动作的真机回归。&lt;/li&gt;
 &lt;li&gt;在空旷场地测试，并保留物理急停或独立断电手段。&lt;/li&gt;
-&lt;/ul&gt;</content><category term="AI 基础设施"/><category term="机器人"/><category term="具身智能"/><category term="AI"/><category term="算力"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>AI 算力市场快速演变下的硬件、生态与投资策略</title><link href="https://shaohaiyang.github.io/articles/20261015-aisuan-li-shi-chang-fen-xi-hui-bao-cai-liao.html" rel="alternate"/><published>2026-10-15T12:00:00+08:00</published><updated>2026-12-19T09:33:29.967625+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-15:/articles/20261015-aisuan-li-shi-chang-fen-xi-hui-bao-cai-liao.html</id><summary type="html">&lt;p&gt;内部汇报材料 · AI INFRA 硬件格局、生态护城河、投资策略与 GPU 资源选型 版本：v1.0 生成日期：2026-10-15 重点：AI 算力市场变化极快 目录 0. 汇报摘要 1. 市场第一性原理：变化极快 1.1 三个周期错配(错误的时间-对的事) 1.2 算力资产的四类贬值 1.3 核心指标切换 2. 硬件格局对比 2.1 阵营对比 2…&lt;/p&gt;</summary><content type="html">&lt;p&gt;内部汇报材料 · AI INFRA
-硬件格局、生态护城河、投资策略与 GPU 资源选型
-版本：v1.0 生成日期：2026-10-15 重点：AI 算力市场变化极快&lt;/p&gt;
+&lt;/ul&gt;</content><category term="AI 基础设施"/><category term="机器人"/><category term="具身智能"/><category term="AI"/><category term="算力"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>AI 算力市场快速演变下的硬件、生态与投资策略</title><link href="https://shaohaiyang.github.io/articles/20261015-aisuan-li-shi-chang-fen-xi-hui-bao-cai-liao.html" rel="alternate"/><published>2026-10-15T12:00:00+08:00</published><updated>2026-12-19T10:13:39.698568+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-15:/articles/20261015-aisuan-li-shi-chang-fen-xi-hui-bao-cai-liao.html</id><summary type="html">&lt;p&gt;内部汇报材料 · AI INFRA 硬件格局、生态护城河、投资策略与 GPU 资源选型 版本：v1.0 生成日期：2026-10-15 重点：AI 算力市场变化极快 目录 0. 汇报摘要 1. 市场第一性原理：变化极快 1.1 三个周期错配(错误的时间-对的事) 1.2 算力资产的四类贬值 1.3 核心指标切换 2. 硬件格局对比 2.1 阵营对比 2…&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;strong&gt;内部汇报材料 · AI INFRA&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;硬件格局、生态护城河、投资策略与 GPU 资源选型&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;版本：v1.0 生成日期：2026-10-15 重点：AI 算力市场变化极快&lt;/p&gt;
 &lt;h2 id="_1"&gt;目录&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;0. 汇报摘要&lt;/li&gt;
-&lt;li&gt;1. 市场第一性原理：变化极快&lt;ul&gt;
+&lt;li&gt;1. 市场第一性原理：变化极快&lt;/li&gt;
 &lt;li&gt;1.1 三个周期错配(错误的时间-对的事)&lt;/li&gt;
 &lt;li&gt;1.2 算力资产的四类贬值&lt;/li&gt;
 &lt;li&gt;1.3 核心指标切换&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;2. 硬件格局对比&lt;ul&gt;
+&lt;li&gt;2. 硬件格局对比&lt;/li&gt;
 &lt;li&gt;2.1 阵营对比&lt;/li&gt;
 &lt;li&gt;2.2 分维度判断&lt;/li&gt;
 &lt;li&gt;2.3 硬件结论&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;3. NVIDIA 生态护城河与价格武器&lt;ul&gt;
+&lt;li&gt;3. NVIDIA 生态护城河与价格武器&lt;/li&gt;
 &lt;li&gt;3.1 生态地图&lt;/li&gt;
 &lt;li&gt;3.2 护城河拆解&lt;/li&gt;
 &lt;li&gt;3.3 价格与 TCO 逻辑&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;4. 近期投资决策框架&lt;ul&gt;
+&lt;li&gt;4. 近期投资决策框架&lt;/li&gt;
 &lt;li&gt;4.1 四道闸门&lt;/li&gt;
 &lt;li&gt;4.2 租 vs 买&lt;/li&gt;
 &lt;li&gt;4.3 投资建议&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;5. GPU 资源选型建议&lt;ul&gt;
+&lt;li&gt;5. GPU 资源选型建议&lt;/li&gt;
 &lt;li&gt;5.1 中小企业垂直领域 GPU 选型补充&lt;/li&gt;
 &lt;li&gt;明确不建议&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;6. 采购与租赁策略&lt;ul&gt;
+&lt;li&gt;6. 采购与租赁策略&lt;/li&gt;
 &lt;li&gt;6.1 租买组合&lt;/li&gt;
 &lt;li&gt;6.2 合同与供应链&lt;/li&gt;
 &lt;li&gt;6.3 基建预留&lt;/li&gt;
 &lt;li&gt;6.4 决策节奏&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;7. 风险与监测指标&lt;ul&gt;
+&lt;li&gt;7. 风险与监测指标&lt;/li&gt;
 &lt;li&gt;7.1 主要风险&lt;/li&gt;
 &lt;li&gt;7.2 持续监测&lt;/li&gt;
 &lt;li&gt;7.3 相对触发条件&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;8. 汇报结论&lt;ul&gt;
+&lt;li&gt;8. 汇报结论&lt;/li&gt;
 &lt;li&gt;一句话总结&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
 &lt;li&gt;附录 A：关键指标定义&lt;/li&gt;
 &lt;li&gt;附录 B：待补充信息&lt;/li&gt;
 &lt;/ul&gt;
@@ -315,18 +299,22 @@
 &lt;li&gt;&lt;strong&gt;需求性贬值&lt;/strong&gt; ：训练需求转向推理，或模型架构变化，使原有配置不再匹配。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id="13"&gt;1.3 核心指标切换&lt;/h3&gt;
-&lt;p&gt;不要只看：
-  * TFLOPS
-  * 显存容量
-  * 单卡价格&lt;/p&gt;
-&lt;p&gt;更要看：
-  * 每有效 PFLOPS·月成本
-  * 每百万 token 推理成本
-  * 集群规模的有效率 / MFU (跑车走国道)
-  * 故障率和恢复时间
-  * 软件迁移和调优成本
-  * 二手残值和退出流动性
-  * 电力和液冷成本&lt;/p&gt;
+&lt;p&gt;不要只看：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;TFLOPS&lt;/li&gt;
+&lt;li&gt;显存容量&lt;/li&gt;
+&lt;li&gt;单卡价格&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;更要看：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;每有效 PFLOPS·月成本&lt;/li&gt;
+&lt;li&gt;每百万 token 推理成本&lt;/li&gt;
+&lt;li&gt;集群规模的有效率 / MFU (跑车走国道)&lt;/li&gt;
+&lt;li&gt;故障率和恢复时间&lt;/li&gt;
+&lt;li&gt;软件迁移和调优成本&lt;/li&gt;
+&lt;li&gt;二手残值和退出流动性&lt;/li&gt;
+&lt;li&gt;电力和液冷成本&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;结论：只看峰值算力会快速贬值，真正场景化的有效算力和现金流才是王道。&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id="2"&gt;2. 硬件格局对比&lt;/h2&gt;
@@ -625,12 +613,14 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h3 id="51-gpu"&gt;5.1 中小企业垂直领域 GPU 选型补充&lt;/h3&gt;
-&lt;p&gt;对于中小企业的垂直领域模型训练与私有化部署，RTX 5090、RTX PRO 5000、RTX PRO 6000 这类工作站级或高端消费级 GPU 有明显性价比优势，尤其适合以下场景：
-  * 7B–32B 垂直模型的 LoRA / QLoRA 微调；
-  * 70B 级模型的量化推理或轻量微调；
-  * RAG、Agent、知识库问答、代码助手、行业客服等私有化部署；
-  * 小规模多卡单机训练、模型蒸馏和算法验证；
-  * 预算有限、机房条件一般、但需要数据不出域的中小企业。&lt;/p&gt;
+&lt;p&gt;对于中小企业的垂直领域模型训练与私有化部署，RTX 5090、RTX PRO 5000、RTX PRO 6000 这类工作站级或高端消费级 GPU 有明显性价比优势，尤其适合以下场景：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;7B–32B 垂直模型的 LoRA / QLoRA 微调；&lt;/li&gt;
+&lt;li&gt;70B 级模型的量化推理或轻量微调；&lt;/li&gt;
+&lt;li&gt;RAG、Agent、知识库问答、代码助手、行业客服等私有化部署；&lt;/li&gt;
+&lt;li&gt;小规模多卡单机训练、模型蒸馏和算法验证；&lt;/li&gt;
+&lt;li&gt;预算有限、机房条件一般、但需要数据不出域的中小企业。&lt;/li&gt;
+&lt;/ul&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -687,11 +677,13 @@
 &lt;li&gt;只买流动性好、市场认可度高的型号。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id="63"&gt;6.3 基建预留&lt;/h3&gt;
-&lt;p&gt;因为下一代 GPU 功率密度和互连需求继续上升：
-  * 电力容量留冗余。
-  * 机柜功率和液冷提前设计。
-  * 网络支持 InfiniBand 和高速以太网。
-  * 存储和 CPU 不要成为瓶颈。&lt;/p&gt;
+&lt;p&gt;因为下一代 GPU 功率密度和互连需求继续上升：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;电力容量留冗余。&lt;/li&gt;
+&lt;li&gt;机柜功率和液冷提前设计。&lt;/li&gt;
+&lt;li&gt;网络支持 InfiniBand 和高速以太网。&lt;/li&gt;
+&lt;li&gt;存储和 CPU 不要成为瓶颈。&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;很多人不是被 GPU 卡死，而是被电力、散热和网络卡死。英伟达正以机柜级系统重新定义数据中心基础设施&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 id="64"&gt;6.4 决策节奏&lt;/h3&gt;
 &lt;ul&gt;

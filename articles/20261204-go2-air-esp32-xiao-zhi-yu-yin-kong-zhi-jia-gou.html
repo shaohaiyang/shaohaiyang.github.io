@@ -40,36 +40,36 @@
   </header>
 
   <div class="post-content">
-    <p>UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI</p>
+    <p><strong>UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI</strong></p>
 <h1 id="go2-air">Go2 Air 语音控制</h1>
-<p>架构与网络拓扑
-不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 <code>unitree_webrtc_connect</code>，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。
-<strong>3 层</strong> 语音入口 / 桥接控制 / 机器人本体
-<strong>2 套</strong> LocalSTA 与 LocalAP 网络拓扑
-<strong>1 个</strong> 统一 RobotService 与安全状态机
-<strong>0 改造</strong> 本体外部安装，物理急停兜底
-总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地
-01 · OVERVIEW</p>
+<p>架构与网络拓扑</p>
+<p>不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 <code>unitree_webrtc_connect</code>，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。</p>
+<p><strong>3 层</strong> 语音入口 / 桥接控制 / 机器人本体</p>
+<p><strong>2 套</strong> LocalSTA 与 LocalAP 网络拓扑</p>
+<p><strong>1 个</strong> 统一 RobotService 与安全状态机</p>
+<p><strong>0 改造</strong> 本体外部安装，物理急停兜底</p>
+<p>总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地</p>
+<p>01 · OVERVIEW</p>
 <h2 id="esp32">先记住一句话：ESP32 负责“听和说”，桥接主机负责“控制机器人”</h2>
-<p>ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。
-关键边界
-!
-<strong>不要把大模型输出直接映射成任意 api_id。</strong> 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。
-1</p>
+<p>ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。</p>
+<p><strong>关键边界</strong></p>
+<p>!</p>
+<p><strong>不要把大模型输出直接映射成任意 api_id。</strong> 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。</p>
+<p>1</p>
 <h3 id="esp32-s3">ESP32-S3 小智终端</h3>
-<p>唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。
-2</p>
+<p>唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。</p>
+<p>2</p>
 <h3 id="_1">桥接主机</h3>
-<p>运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。
-3</p>
+<p>运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。</p>
+<p>3</p>
 <h3 id="go2-air_1">Go2 Air 本体</h3>
-<p>保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。
-02 · SYSTEM ARCHITECTURE</p>
+<p>保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。</p>
+<p>02 · SYSTEM ARCHITECTURE</p>
 <h2 id="_2">系统逻辑架构</h2>
-<p>从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。
-逻辑视图
-读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路
-<strong>桥接主机是核心：</strong> 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束</p>
+<p>从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。</p>
+<p><strong>逻辑视图</strong></p>
+<p>读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路</p>
+<p><strong>桥接主机是核心：</strong> 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束</p>
 <h3 id="_3">桥接主机内部必须有的模块</h3>
 <ul>
 <li><strong>接入服务：</strong> HTTP / WebSocket / MQTT，把 ESP32 的 JSON 意图转换成内部调用。</li>
@@ -86,10 +86,10 @@
 </ul>
 <p>03 · NETWORK TOPOLOGY A</p>
 <h2 id="alocalsta">方案 A：LocalSTA 同一局域网</h2>
-<p>推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。
-推荐
-图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口
-<strong>推荐原因：</strong> 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改</p>
+<p>推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。</p>
+<p><strong>推荐</strong></p>
+<p>图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口</p>
+<p><strong>推荐原因：</strong> 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改</p>
 <table>
 <thead>
 <tr>
@@ -138,10 +138,10 @@
 </table>
 <p>04 · NETWORK TOPOLOGY B</p>
 <h2 id="blocalap">方案 B：LocalAP 双网卡 / 桥接热点</h2>
-<p>回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。
-回退方案
-重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧
-<strong>关键约束：</strong> Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi</p>
+<p>回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。</p>
+<p><strong>回退方案</strong></p>
+<p>重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧</p>
+<p><strong>关键约束：</strong> Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi</p>
 <h3 id="localap">LocalAP 的推荐网络布局</h3>
 <ul>
 <li>桥接主机 <code>wlan0</code> 连接 Go2 AP：<code>192.168.12.10/24</code>。</li>
@@ -158,31 +158,31 @@
 </ul>
 <p>05 · COMMAND SEQUENCE</p>
 <h2 id="_6">一次语音控制的完整链路</h2>
-<p>从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。
-安全优先
-1</p>
+<p>从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。</p>
+<p><strong>安全优先</strong></p>
+<p>1</p>
 <h3 id="_7">用户说话</h3>
-<p>“向前走一点” → 唤醒词、VAD、麦克风采集。
-2</p>
+<p>“向前走一点” → 唤醒词、VAD、麦克风采集。</p>
+<p>2</p>
 <h3 id="_8">小智理解</h3>
-<p>音频送小智云，ASR → LLM → Function Call。
-3</p>
+<p>音频送小智云，ASR → LLM → Function Call。</p>
+<p>3</p>
 <h3 id="_9">结构化意图</h3>
-<p><code>{"action":"move","vx":0.2,"duration_ms":800}</code>
-4</p>
+<p><code>{"action":"move","vx":0.2,"duration_ms":800}</code></p>
+<p>4</p>
 <h3 id="_10">桥接安全校验</h3>
-<p>白名单、限速、连接状态、急停标志、状态新鲜度。
-5</p>
+<p>白名单、限速、连接状态、急停标志、状态新鲜度。</p>
+<p>5</p>
 <h3 id="webrtc">WebRTC 下发</h3>
-<p>DataChannel 请求：<code>SPORT_MOD</code> + <code>api_id=Move</code>。
-6</p>
+<p>DataChannel 请求：<code>SPORT_MOD</code> + <code>api_id=Move</code>。</p>
+<p>6</p>
 <h3 id="_11">执行与反馈</h3>
-<p>校验 <code>status.code=0</code>；800ms 后自动 StopMove；TTS 播报。
-安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。
-06 · PROTOCOL &amp; PORTS</p>
+<p>校验 <code>status.code=0</code>；800ms 后自动 StopMove；TTS 播报。</p>
+<p>安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。</p>
+<p>06 · PROTOCOL &amp; PORTS</p>
 <h2 id="_12">协议与端口速查</h2>
-<p>现场部署时按这张表检查网络放行、服务监听和机器人连接参数。
-部署检查</p>
+<p>现场部署时按这张表检查网络放行、服务监听和机器人连接参数。</p>
+<p><strong>部署检查</strong></p>
 <table>
 <thead>
 <tr>
@@ -231,8 +231,8 @@
 </table>
 <p>07 · SAFETY &amp; DELIVERY</p>
 <h2 id="_13">安全与落地清单</h2>
-<p>这是“可演示”与“可交付”之间必须补齐的部分。
-上线前检查</p>
+<p>这是“可演示”与“可交付”之间必须补齐的部分。</p>
+<p><strong>上线前检查</strong></p>
 <h3 id="_14">软件安全</h3>
 <ul>
 <li>大模型只能调用白名单动作，不能直接生成任意 <code>api_id</code>。</li>

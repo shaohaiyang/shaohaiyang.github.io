@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 云计算</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-yun-ji-suan.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:44:51.953589+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title><link href="https://shaohaiyang.github.io/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html" rel="alternate"/><published>2026-12-04T12:00:00+08:00</published><updated>2026-12-19T09:44:51.953589+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-04:/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html</id><summary type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。 3 层 语音入口 / 桥接控制 / 机器人本体…&lt;/p&gt;</summary><content type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 云计算</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-yun-ji-suan.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T10:13:39.962562+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title><link href="https://shaohaiyang.github.io/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html" rel="alternate"/><published>2026-12-04T12:00:00+08:00</published><updated>2026-12-19T10:13:39.962562+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-04:/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html</id><summary type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。 3 层 语音入口 / 桥接控制 / 机器人本体…&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;strong&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI&lt;/strong&gt;&lt;/p&gt;
 &lt;h1 id="go2-air"&gt;Go2 Air 语音控制&lt;/h1&gt;
-&lt;p&gt;架构与网络拓扑
-不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 &lt;code&gt;unitree_webrtc_connect&lt;/code&gt;，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。
-&lt;strong&gt;3 层&lt;/strong&gt; 语音入口 / 桥接控制 / 机器人本体
-&lt;strong&gt;2 套&lt;/strong&gt; LocalSTA 与 LocalAP 网络拓扑
-&lt;strong&gt;1 个&lt;/strong&gt; 统一 RobotService 与安全状态机
-&lt;strong&gt;0 改造&lt;/strong&gt; 本体外部安装，物理急停兜底
-总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地
-01 · OVERVIEW&lt;/p&gt;
+&lt;p&gt;架构与网络拓扑&lt;/p&gt;
+&lt;p&gt;不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 &lt;code&gt;unitree_webrtc_connect&lt;/code&gt;，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3 层&lt;/strong&gt; 语音入口 / 桥接控制 / 机器人本体&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2 套&lt;/strong&gt; LocalSTA 与 LocalAP 网络拓扑&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;1 个&lt;/strong&gt; 统一 RobotService 与安全状态机&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;0 改造&lt;/strong&gt; 本体外部安装，物理急停兜底&lt;/p&gt;
+&lt;p&gt;总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地&lt;/p&gt;
+&lt;p&gt;01 · OVERVIEW&lt;/p&gt;
 &lt;h2 id="esp32"&gt;先记住一句话：ESP32 负责“听和说”，桥接主机负责“控制机器人”&lt;/h2&gt;
-&lt;p&gt;ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。
-关键边界
-!
-&lt;strong&gt;不要把大模型输出直接映射成任意 api_id。&lt;/strong&gt; 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。
-1&lt;/p&gt;
+&lt;p&gt;ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键边界&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;!&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;不要把大模型输出直接映射成任意 api_id。&lt;/strong&gt; 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。&lt;/p&gt;
+&lt;p&gt;1&lt;/p&gt;
 &lt;h3 id="esp32-s3"&gt;ESP32-S3 小智终端&lt;/h3&gt;
-&lt;p&gt;唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。
-2&lt;/p&gt;
+&lt;p&gt;唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。&lt;/p&gt;
+&lt;p&gt;2&lt;/p&gt;
 &lt;h3 id="_1"&gt;桥接主机&lt;/h3&gt;
-&lt;p&gt;运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。
-3&lt;/p&gt;
+&lt;p&gt;运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。&lt;/p&gt;
+&lt;p&gt;3&lt;/p&gt;
 &lt;h3 id="go2-air_1"&gt;Go2 Air 本体&lt;/h3&gt;
-&lt;p&gt;保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。
-02 · SYSTEM ARCHITECTURE&lt;/p&gt;
+&lt;p&gt;保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。&lt;/p&gt;
+&lt;p&gt;02 · SYSTEM ARCHITECTURE&lt;/p&gt;
 &lt;h2 id="_2"&gt;系统逻辑架构&lt;/h2&gt;
-&lt;p&gt;从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。
-逻辑视图
-读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路
-&lt;strong&gt;桥接主机是核心：&lt;/strong&gt; 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束&lt;/p&gt;
+&lt;p&gt;从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;逻辑视图&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;桥接主机是核心：&lt;/strong&gt; 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束&lt;/p&gt;
 &lt;h3 id="_3"&gt;桥接主机内部必须有的模块&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;接入服务：&lt;/strong&gt; HTTP / WebSocket / MQTT，把 ESP32 的 JSON 意图转换成内部调用。&lt;/li&gt;
@@ -45,10 +45,10 @@
 &lt;/ul&gt;
 &lt;p&gt;03 · NETWORK TOPOLOGY A&lt;/p&gt;
 &lt;h2 id="alocalsta"&gt;方案 A：LocalSTA 同一局域网&lt;/h2&gt;
-&lt;p&gt;推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。
-推荐
-图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口
-&lt;strong&gt;推荐原因：&lt;/strong&gt; 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改&lt;/p&gt;
+&lt;p&gt;推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;推荐&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;推荐原因：&lt;/strong&gt; 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -97,10 +97,10 @@
 &lt;/table&gt;
 &lt;p&gt;04 · NETWORK TOPOLOGY B&lt;/p&gt;
 &lt;h2 id="blocalap"&gt;方案 B：LocalAP 双网卡 / 桥接热点&lt;/h2&gt;
-&lt;p&gt;回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。
-回退方案
-重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧
-&lt;strong&gt;关键约束：&lt;/strong&gt; Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi&lt;/p&gt;
+&lt;p&gt;回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;回退方案&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键约束：&lt;/strong&gt; Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi&lt;/p&gt;
 &lt;h3 id="localap"&gt;LocalAP 的推荐网络布局&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;桥接主机 &lt;code&gt;wlan0&lt;/code&gt; 连接 Go2 AP：&lt;code&gt;192.168.12.10/24&lt;/code&gt;。&lt;/li&gt;
@@ -117,31 +117,31 @@
 &lt;/ul&gt;
 &lt;p&gt;05 · COMMAND SEQUENCE&lt;/p&gt;
 &lt;h2 id="_6"&gt;一次语音控制的完整链路&lt;/h2&gt;
-&lt;p&gt;从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。
-安全优先
-1&lt;/p&gt;
+&lt;p&gt;从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;安全优先&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;1&lt;/p&gt;
 &lt;h3 id="_7"&gt;用户说话&lt;/h3&gt;
-&lt;p&gt;“向前走一点” → 唤醒词、VAD、麦克风采集。
-2&lt;/p&gt;
+&lt;p&gt;“向前走一点” → 唤醒词、VAD、麦克风采集。&lt;/p&gt;
+&lt;p&gt;2&lt;/p&gt;
 &lt;h3 id="_8"&gt;小智理解&lt;/h3&gt;
-&lt;p&gt;音频送小智云，ASR → LLM → Function Call。
-3&lt;/p&gt;
+&lt;p&gt;音频送小智云，ASR → LLM → Function Call。&lt;/p&gt;
+&lt;p&gt;3&lt;/p&gt;
 &lt;h3 id="_9"&gt;结构化意图&lt;/h3&gt;
-&lt;p&gt;&lt;code&gt;{"action":"move","vx":0.2,"duration_ms":800}&lt;/code&gt;
-4&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;{"action":"move","vx":0.2,"duration_ms":800}&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;4&lt;/p&gt;
 &lt;h3 id="_10"&gt;桥接安全校验&lt;/h3&gt;
-&lt;p&gt;白名单、限速、连接状态、急停标志、状态新鲜度。
-5&lt;/p&gt;
+&lt;p&gt;白名单、限速、连接状态、急停标志、状态新鲜度。&lt;/p&gt;
+&lt;p&gt;5&lt;/p&gt;
 &lt;h3 id="webrtc"&gt;WebRTC 下发&lt;/h3&gt;
-&lt;p&gt;DataChannel 请求：&lt;code&gt;SPORT_MOD&lt;/code&gt; + &lt;code&gt;api_id=Move&lt;/code&gt;。
-6&lt;/p&gt;
+&lt;p&gt;DataChannel 请求：&lt;code&gt;SPORT_MOD&lt;/code&gt; + &lt;code&gt;api_id=Move&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;6&lt;/p&gt;
 &lt;h3 id="_11"&gt;执行与反馈&lt;/h3&gt;
-&lt;p&gt;校验 &lt;code&gt;status.code=0&lt;/code&gt;；800ms 后自动 StopMove；TTS 播报。
-安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。
-06 · PROTOCOL &amp;amp; PORTS&lt;/p&gt;
+&lt;p&gt;校验 &lt;code&gt;status.code=0&lt;/code&gt;；800ms 后自动 StopMove；TTS 播报。&lt;/p&gt;
+&lt;p&gt;安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。&lt;/p&gt;
+&lt;p&gt;06 · PROTOCOL &amp;amp; PORTS&lt;/p&gt;
 &lt;h2 id="_12"&gt;协议与端口速查&lt;/h2&gt;
-&lt;p&gt;现场部署时按这张表检查网络放行、服务监听和机器人连接参数。
-部署检查&lt;/p&gt;
+&lt;p&gt;现场部署时按这张表检查网络放行、服务监听和机器人连接参数。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;部署检查&lt;/strong&gt;&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -190,8 +190,8 @@
 &lt;/table&gt;
 &lt;p&gt;07 · SAFETY &amp;amp; DELIVERY&lt;/p&gt;
 &lt;h2 id="_13"&gt;安全与落地清单&lt;/h2&gt;
-&lt;p&gt;这是“可演示”与“可交付”之间必须补齐的部分。
-上线前检查&lt;/p&gt;
+&lt;p&gt;这是“可演示”与“可交付”之间必须补齐的部分。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;上线前检查&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 id="_14"&gt;软件安全&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;大模型只能调用白名单动作，不能直接生成任意 &lt;code&gt;api_id&lt;/code&gt;。&lt;/li&gt;
@@ -209,23 +209,23 @@
 &lt;li&gt;放行 TCP 9991/8081、1883/8765/8080 和 WebRTC 动态 UDP。&lt;/li&gt;
 &lt;li&gt;先做“停下 / 站立 / 打招呼 / 前进 0.5 秒”四个动作的真机回归。&lt;/li&gt;
 &lt;li&gt;在空旷场地测试，并保留物理急停或独立断电手段。&lt;/li&gt;
-&lt;/ul&gt;</content><category term="AI 基础设施"/><category term="机器人"/><category term="具身智能"/><category term="AI"/><category term="算力"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>5 台超融合服务器 + FW/LB 与网络设备选型清单</title><link href="https://shaohaiyang.github.io/articles/20261014-5tai-fu-wu-qi-xuan-xing-qing-dan.html" rel="alternate"/><published>2026-10-14T12:00:00+08:00</published><updated>2026-12-19T09:33:29.931627+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-14:/articles/20261014-5tai-fu-wu-qi-xuan-xing-qing-dan.html</id><summary type="html">&lt;p&gt;用途：替换现有 20 台服务器 （2 台数据库 + 18 台业务相关服务器）｜ 架构：5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机 ｜ 图片存量：34TB ｜图片日增：20GB/天 ｜机房月租：5,500 元/月 ｜ 版本：V1.4 服务器总数 7台（5 超融合 + 2 FW/LB 网关） 单机 CPU 96T约 48C/96T 单机内存…&lt;/p&gt;</summary><content type="html">&lt;p&gt;用途：替换现有 &lt;strong&gt;20 台服务器&lt;/strong&gt; （2 台数据库 + 18 台业务相关服务器）｜ 架构：&lt;strong&gt;5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机&lt;/strong&gt; ｜ 图片存量：&lt;strong&gt;34TB&lt;/strong&gt; ｜图片日增：&lt;strong&gt;20GB/天&lt;/strong&gt; ｜机房月租：&lt;strong&gt;5,500 元/月&lt;/strong&gt; ｜ 版本：V1.4
-服务器总数
-7台（5 超融合 + 2 FW/LB 网关）
-单机 CPU
-96T约 48C/96T
-单机内存
-192GBECC RDIMM
-SATA 冷数据盘
-22TB×1/台
-NVMe 热数据盘
-3.84TB×1/台
-网络
-2×25GSFP28 建议
-⚠ 关键风险提醒：N+1 余量很紧
-192GB 内存和 96T CPU 在“正常态”满足原 20 台需求，但故障 1 台后的 N+1 余量很紧，生产环境不建议内存超分。
-按 5 台超融合基线：故障 1 台后，内存为 4×192GB = 768GB，对应原需求 704GB，仅余约 64GB；CPU 为 4×96T = 384T，若按 48C/96T 计算仅剩约 16C 余量。若要求严格 N+1、全部业务不降级，建议升级内存或采用 9 台超融合方案。
-&lt;strong&gt;采购边界：&lt;/strong&gt; 5 台超融合服务器为最小采购单位；5 台冷池采用 EC 3+2，预算充足时建议购买 9 台并采用 EC 6+2 冷池，以提升容量、计算余量和故障容忍度。&lt;/p&gt;
+&lt;/ul&gt;</content><category term="AI 基础设施"/><category term="机器人"/><category term="具身智能"/><category term="AI"/><category term="算力"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>5 台超融合服务器 + FW/LB 与网络设备选型清单</title><link href="https://shaohaiyang.github.io/articles/20261014-5tai-fu-wu-qi-xuan-xing-qing-dan.html" rel="alternate"/><published>2026-10-14T12:00:00+08:00</published><updated>2026-12-19T10:13:39.658569+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-14:/articles/20261014-5tai-fu-wu-qi-xuan-xing-qing-dan.html</id><summary type="html">&lt;p&gt;用途：替换现有20 台服务器 （2 台数据库 + 18 台业务相关服务器）｜ 架构：5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机 ｜ 图片存量：34TB ｜图片日增：20GB/天 ｜机房月租：5,500 元/月 ｜ 版本：V1.4 服务器总数 7台（5 超融合 + 2 FW/LB 网关） 单机 CPU 96T约 48C/96T 单机内存…&lt;/p&gt;</summary><content type="html">&lt;p&gt;*用途：替换现有&lt;strong&gt;20 台服务器&lt;/strong&gt; （2 台数据库 + 18 台业务相关服务器）｜ 架构：&lt;strong&gt;5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机&lt;/strong&gt; ｜ 图片存量：&lt;strong&gt;34TB&lt;/strong&gt; ｜图片日增：&lt;strong&gt;20GB/天&lt;/strong&gt; ｜机房月租：&lt;strong&gt;5,500 元/月&lt;/strong&gt; ｜ 版本：V1.4 *&lt;/p&gt;
+&lt;p&gt;服务器总数&lt;/p&gt;
+&lt;p&gt;7台（5 超融合 + 2 FW/LB 网关）&lt;/p&gt;
+&lt;p&gt;单机 CPU&lt;/p&gt;
+&lt;p&gt;96T约 48C/96T&lt;/p&gt;
+&lt;p&gt;单机内存&lt;/p&gt;
+&lt;p&gt;192GBECC RDIMM&lt;/p&gt;
+&lt;p&gt;SATA 冷数据盘&lt;/p&gt;
+&lt;p&gt;22TB×1/台&lt;/p&gt;
+&lt;p&gt;NVMe 热数据盘&lt;/p&gt;
+&lt;p&gt;3.84TB×1/台&lt;/p&gt;
+&lt;p&gt;网络&lt;/p&gt;
+&lt;p&gt;2×25GSFP28 建议&lt;/p&gt;
+&lt;p&gt;⚠ 关键风险提醒：N+1 余量很紧&lt;/p&gt;
+&lt;p&gt;192GB 内存和 96T CPU 在“正常态”满足原 20 台需求，但故障 1 台后的 N+1 余量很紧，生产环境不建议内存超分。&lt;/p&gt;
+&lt;p&gt;按 5 台超融合基线：故障 1 台后，内存为 4×192GB = 768GB，对应原需求 704GB，仅余约 64GB；CPU 为 4×96T = 384T，若按 48C/96T 计算仅剩约 16C 余量。若要求严格 N+1、全部业务不降级，建议升级内存或采用 9 台超融合方案。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;采购边界：&lt;/strong&gt; 5 台超融合服务器为最小采购单位；5 台冷池采用 EC 3+2，预算充足时建议购买 9 台并采用 EC 6+2 冷池，以提升容量、计算余量和故障容忍度。&lt;/p&gt;
 &lt;h2 id="_1"&gt;一、选型结论&lt;/h2&gt;
 &lt;p&gt;5 台同规格 2U 机架式服务器，计算与 Ceph 存储合一，替换现有 20 台服务器。&lt;/p&gt;
 &lt;table&gt;
@@ -278,10 +278,10 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;strong&gt;核心定位：&lt;/strong&gt; 5 台服务器同时承载原数据库、ES、StarRocks、业务应用、Redis/MQ、网关监控等职责，并用 Ceph 提供冷热两级存储。
-&lt;strong&gt;扩容设计：&lt;/strong&gt; 首批每台只配 1×22TB SATA，后续通过热插拔按需加盘。建议达到 70%～75% 水位后，每台加 1 块 22TB，形成 5 台 × 2×22TB。
-&lt;strong&gt;重要提醒：&lt;/strong&gt; 192GB 内存和 96T CPU 在“正常态”满足原 20 台需求，但故障 1 台后的 N+1 余量很紧，生产环境不建议内存超分。
-&lt;strong&gt;质保统一口径：&lt;/strong&gt; 超融合服务器、FW/LB 服务器、交换机等整机统一质保 &lt;strong&gt;1 年&lt;/strong&gt; ；硬盘、内存、网卡、HBA、光模块、线缆等配件质保 &lt;strong&gt;3 年&lt;/strong&gt; 。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;核心定位：&lt;/strong&gt; 5 台服务器同时承载原数据库、ES、StarRocks、业务应用、Redis/MQ、网关监控等职责，并用 Ceph 提供冷热两级存储。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;扩容设计：&lt;/strong&gt; 首批每台只配 1×22TB SATA，后续通过热插拔按需加盘。建议达到 70%～75% 水位后，每台加 1 块 22TB，形成 5 台 × 2×22TB。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;重要提醒：&lt;/strong&gt; 192GB 内存和 96T CPU 在“正常态”满足原 20 台需求，但故障 1 台后的 N+1 余量很紧，生产环境不建议内存超分。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;质保统一口径：&lt;/strong&gt; 超融合服务器、FW/LB 服务器、交换机等整机统一质保 &lt;strong&gt;1 年&lt;/strong&gt; ；硬盘、内存、网卡、HBA、光模块、线缆等配件质保 &lt;strong&gt;3 年&lt;/strong&gt; 。&lt;/p&gt;
 &lt;h2 id="5"&gt;二、详细采购清单（单台配置 × 5 台）&lt;/h2&gt;
 &lt;p&gt;下表为单台配置，采购数量 = 单台数量 × 5。价格为待询价项，本清单不填写虚价。&lt;/p&gt;
 &lt;table&gt;
@@ -415,7 +415,7 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;保护方式&lt;/td&gt;
-&lt;td&gt;EC 3+2（5 台）/ EC 6+2（9 台）&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;EC 3+2（5 台）/ EC 6+2（9 台）&lt;/strong&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;适用数据&lt;/td&gt;
@@ -455,7 +455,7 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;保护方式&lt;/td&gt;
-&lt;td&gt;2 副本&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;2 副本&lt;/strong&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;适用数据&lt;/td&gt;
@@ -477,16 +477,16 @@ NVMe 热数据盘
 &lt;/table&gt;
 &lt;p&gt;&lt;strong&gt;2 副本参数建议：&lt;/strong&gt; 热数据池可设置 size=2；如果最关注数据安全，设置 min_size=2，降级时写入会阻塞；如果更关注业务不中断，设置 min_size=1，但降级期间只有一份副本，二次故障可能丢数据。&lt;/p&gt;
 &lt;h2 id="_4"&gt;四、容量与扩容时间点&lt;/h2&gt;
-&lt;p&gt;基于 34TB 图片存量、20GB/天增量测算；5 台冷池用 EC 3+2，9 台冷池用 EC 6+2。
-3 年数据总量
-55.9TB
-34TB + 21.9TB
-3 年建议容量
-67.1TB
-含 20% 冗余
-5 年建议容量
-84.6TB
-5 年总量 70.5TB + 20%&lt;/p&gt;
+&lt;p&gt;基于 34TB 图片存量、20GB/天增量测算；5 台冷池用 EC 3+2，9 台冷池用 EC 6+2。&lt;/p&gt;
+&lt;p&gt;3 年数据总量&lt;/p&gt;
+&lt;p&gt;55.9TB&lt;/p&gt;
+&lt;p&gt;34TB + 21.9TB&lt;/p&gt;
+&lt;p&gt;3 年建议容量&lt;/p&gt;
+&lt;p&gt;67.1TB&lt;/p&gt;
+&lt;p&gt;含 20% 冗余&lt;/p&gt;
+&lt;p&gt;5 年建议容量&lt;/p&gt;
+&lt;p&gt;84.6TB&lt;/p&gt;
+&lt;p&gt;5 年总量 70.5TB + 20%&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -502,21 +502,21 @@ NVMe 热数据盘
 &lt;td&gt;首批&lt;/td&gt;
 &lt;td&gt;5 台 × 1×22TB SATA&lt;/td&gt;
 &lt;td&gt;约 56TB&lt;/td&gt;
-&lt;td&gt;3 年偏紧，5 年不足&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;3 年偏紧，5 年不足&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;70%～75% 水位触发扩容&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;第一次扩容&lt;/td&gt;
 &lt;td&gt;每台加 1×22TB，共 5 块&lt;/td&gt;
 &lt;td&gt;约 112TB&lt;/td&gt;
-&lt;td&gt;满足 5 年 84.6TB 目标&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;满足 5 年 84.6TB 目标&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;5 台扩至 2×22TB，按 EC 3+2 计算&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;后续&lt;/td&gt;
 &lt;td&gt;继续按 5 块一批热插拔&lt;/td&gt;
 &lt;td&gt;按盘位和 CRUSH 规则扩展&lt;/td&gt;
-&lt;td&gt;按监控扩容&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;按监控扩容&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;保持每台盘数均衡，避免 CRUSH 分布倾斜&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
@@ -833,12 +833,12 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;strong&gt;端口规划：&lt;/strong&gt; 5 台超融合服务器每台 2×25G，共 10 个 25G 接入端口；2 台 FW/LB 服务器每台 2×10G，共 4 个 10G 接入端口；两台交换机各承担一半接入，并通过 2×100G 互联。24 口交换机端口数量足够，并预留上联、管理和后续扩容端口。
-&lt;strong&gt;机柜影响：&lt;/strong&gt; 按 5 台超融合基线，加上 2 台 FW/LB 服务器和 2 台交换机，共 &lt;strong&gt;9 台设备&lt;/strong&gt; ；可按 1 个 5kW 机柜核算。若采用 9 台超融合方案，总设备数为 &lt;strong&gt;13 台&lt;/strong&gt; （9 台超融合 + 2 台 FW/LB + 2 台交换机），需重新核算功率和 U 位，可能需要 2 个 5kW 机柜或更高功率机柜。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;端口规划：&lt;/strong&gt; 5 台超融合服务器每台 2×25G，共 10 个 25G 接入端口；2 台 FW/LB 服务器每台 2×10G，共 4 个 10G 接入端口；两台交换机各承担一半接入，并通过 2×100G 互联。24 口交换机端口数量足够，并预留上联、管理和后续扩容端口。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;机柜影响：&lt;/strong&gt; 按 5 台超融合基线，加上 2 台 FW/LB 服务器和 2 台交换机，共 &lt;strong&gt;9 台设备&lt;/strong&gt; ；可按 1 个 5kW 机柜核算。若采用 9 台超融合方案，总设备数为 &lt;strong&gt;13 台&lt;/strong&gt; （9 台超融合 + 2 台 FW/LB + 2 台交换机），需重新核算功率和 U 位，可能需要 2 个 5kW 机柜或更高功率机柜。&lt;/p&gt;
 &lt;h2 id="_7"&gt;八、整体拓扑与费用标注&lt;/h2&gt;
-&lt;p&gt;拓扑按“互联网 → 双 FW/LB 网关 → 双全光交换机 → 5 台超融合服务器”绘制；费用标注以 1 个 5kW 机柜、20Mb 混合带宽（含 1 个公网 IP）为口径。
-&lt;strong&gt;拓扑说明：&lt;/strong&gt; 互联网和 1 个公网 IP 进入双 FW/LB/Gateway；两台设备可为防火墙双机互备或负载均衡主备/双活，并通过 VRRP 提供 VIP；FW/LB 双上联到两台 25G 全光交换机；5 台超融合服务器每台双 25G 分别接入两台交换机，避免单点。5 台冷池使用 EC 3+2，预算充足时可扩展为 9 台并使用 EC 6+2。
-&lt;strong&gt;费用标注说明：&lt;/strong&gt; 5kW 机柜按 1,000 元/kW/月计价：5kW × 1,000 元/kW/月 = 5,000 元/月；若机房实际报价不同，直接替换该数字即可。服务器采购、交换机采购、FW/LB 采购等属于 CapEx，未计入月租。&lt;/p&gt;
+&lt;p&gt;拓扑按“互联网 → 双 FW/LB 网关 → 双全光交换机 → 5 台超融合服务器”绘制；费用标注以 1 个 5kW 机柜、20Mb 混合带宽（含 1 个公网 IP）为口径。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;拓扑说明：&lt;/strong&gt; 互联网和 1 个公网 IP 进入双 FW/LB/Gateway；两台设备可为防火墙双机互备或负载均衡主备/双活，并通过 VRRP 提供 VIP；FW/LB 双上联到两台 25G 全光交换机；5 台超融合服务器每台双 25G 分别接入两台交换机，避免单点。5 台冷池使用 EC 3+2，预算充足时可扩展为 9 台并使用 EC 6+2。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;费用标注说明：&lt;/strong&gt; 5kW 机柜按 1,000 元/kW/月计价：5kW × 1,000 元/kW/月 = 5,000 元/月；若机房实际报价不同，直接替换该数字即可。服务器采购、交换机采购、FW/LB 采购等属于 CapEx，未计入月租。&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -881,16 +881,16 @@ NVMe 热数据盘
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 id="opex"&gt;九、机房与网络月租费用（OpEx）&lt;/h2&gt;
-&lt;p&gt;按 1 个 5kW 机柜、1 条 20Mb 混合带宽（含 1 个公网 IP）计算；机柜按 1,000 元/kW/月计价，5kW × 1,000 元/kW/月 = 5,000 元/月；不含服务器采购 CapEx。
-5kW 机柜
-5,000 元/月
-按 1 个 5kW 机柜计
-20Mb 混合带宽
-500 元/月
-按 1 条计
-公网 IP ×1
-0 元/月
-已包含在带宽费用内&lt;/p&gt;
+&lt;p&gt;按 1 个 5kW 机柜、1 条 20Mb 混合带宽（含 1 个公网 IP）计算；机柜按 1,000 元/kW/月计价，5kW × 1,000 元/kW/月 = 5,000 元/月；不含服务器采购 CapEx。&lt;/p&gt;
+&lt;p&gt;5kW 机柜&lt;/p&gt;
+&lt;p&gt;5,000 元/月&lt;/p&gt;
+&lt;p&gt;按 1 个 5kW 机柜计&lt;/p&gt;
+&lt;p&gt;20Mb 混合带宽&lt;/p&gt;
+&lt;p&gt;500 元/月&lt;/p&gt;
+&lt;p&gt;按 1 条计&lt;/p&gt;
+&lt;p&gt;公网 IP ×1&lt;/p&gt;
+&lt;p&gt;0 元/月&lt;/p&gt;
+&lt;p&gt;已包含在带宽费用内&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -942,8 +942,8 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;strong&gt;折算：&lt;/strong&gt; 月租合计 &lt;strong&gt;5,500 元/月&lt;/strong&gt; ，年租 &lt;strong&gt;66,000 元/年&lt;/strong&gt; ；按 7 台服务器分摊约 &lt;strong&gt;786 元/台/月&lt;/strong&gt; 。上述费用为经常性 OpEx，与服务器采购 CapEx 分开核算。
-&lt;strong&gt;5kW 机柜功率提醒：&lt;/strong&gt; 当前共 9 台设备（5 台超融合 + 2 台 FW/LB + 2 台交换机），按 1 个 5kW 机柜、持续负载控制在 80% 以内估算，可用功率约 4kW。该容量比 4kW 机柜更稳妥，但仍建议按实际配置做功率计算和压测；若后续扩容导致总功耗继续上升，再评估第二机柜或更高功率机柜。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;折算：&lt;/strong&gt; 月租合计 &lt;strong&gt;5,500 元/月&lt;/strong&gt; ，年租 &lt;strong&gt;66,000 元/年&lt;/strong&gt; ；按 7 台服务器分摊约 &lt;strong&gt;786 元/台/月&lt;/strong&gt; 。上述费用为经常性 OpEx，与服务器采购 CapEx 分开核算。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;5kW 机柜功率提醒：&lt;/strong&gt; 当前共 9 台设备（5 台超融合 + 2 台 FW/LB + 2 台交换机），按 1 个 5kW 机柜、持续负载控制在 80% 以内估算，可用功率约 4kW。该容量比 4kW 机柜更稳妥，但仍建议按实际配置做功率计算和压测；若后续扩容导致总功耗继续上升，再评估第二机柜或更高功率机柜。&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -971,8 +971,8 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;strong&gt;口径说明：&lt;/strong&gt; 以上未包含机柜电费、超功率费用、跨楼/跨机房专线、额外带宽、额外公网 IP、运维人力及服务器采购费用。5kW 机柜按 1,000 元/kW/月计价，5kW × 1,000 元/kW/月 = 5,000 元/月，最终以机房实际报价为准；若机柜费不含电费，需另行确认电费单价并计入。&lt;/p&gt;</content><category term="技术文章"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>数据中心建设方案汇报摘要</title><link href="https://shaohaiyang.github.io/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html" rel="alternate"/><published>2026-10-12T12:00:00+08:00</published><updated>2026-12-19T09:26:23.882670+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-12:/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html</id><summary type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提 MySQL 主从，不是分布式数据库。 不做仲裁，不引入…&lt;/p&gt;</summary><content type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划
-20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;口径说明：&lt;/strong&gt; 以上未包含机柜电费、超功率费用、跨楼/跨机房专线、额外带宽、额外公网 IP、运维人力及服务器采购费用。5kW 机柜按 1,000 元/kW/月计价，5kW × 1,000 元/kW/月 = 5,000 元/月，最终以机房实际报价为准；若机柜费不含电费，需另行确认电费单价并计入。&lt;/p&gt;</content><category term="技术文章"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>数据中心建设方案汇报摘要</title><link href="https://shaohaiyang.github.io/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html" rel="alternate"/><published>2026-10-12T12:00:00+08:00</published><updated>2026-12-19T10:13:39.590570+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-12:/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html</id><summary type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提 MySQL 主从，不是分布式数据库。 不做仲裁，不引入…&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;strong&gt;数据中心建设方案 · 3 年 / 5 年规划&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id="_1"&gt;一、需求前提&lt;/h2&gt;
 &lt;h3 id="1"&gt;1. 服务器总量&lt;/h3&gt;
 &lt;table&gt;
@@ -1168,12 +1168,14 @@ NVMe 热数据盘
                           └── 图片对象存储 / Ceph
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-&lt;p&gt;核心原则：
-  * 图片本体只存对象存储，不进入 MySQL / ES / StarRocks。
-  * MySQL / ES / StarRocks 只存元数据和图片 URL。
-  * MySQL 主从人工切换，不做仲裁。
-  * Redis 承接 60% 查询，ES 30%，StarRocks 10%。
-  * 图片下载走 CDN / 缓存层。&lt;/p&gt;
+&lt;p&gt;核心原则：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;图片本体只存对象存储，不进入 MySQL / ES / StarRocks。&lt;/li&gt;
+&lt;li&gt;MySQL / ES / StarRocks 只存元数据和图片 URL。&lt;/li&gt;
+&lt;li&gt;MySQL 主从人工切换，不做仲裁。&lt;/li&gt;
+&lt;li&gt;Redis 承接 60% 查询，ES 30%，StarRocks 10%。&lt;/li&gt;
+&lt;li&gt;图片下载走 CDN / 缓存层。&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2 id="_3"&gt;三、容量结论&lt;/h2&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -1211,11 +1213,13 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;说明：
-  * MySQL / ES / StarRocks 不存图片本体。
-  * ES 文档控制在 0.5KB/条左右。
-  * StarRocks 存全量元数据，2 副本。
-  * 对象存储使用标准 + 低频 + 归档生命周期。&lt;/p&gt;
+&lt;p&gt;说明：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;MySQL / ES / StarRocks 不存图片本体。&lt;/li&gt;
+&lt;li&gt;ES 文档控制在 0.5KB/条左右。&lt;/li&gt;
+&lt;li&gt;StarRocks 存全量元数据，2 副本。&lt;/li&gt;
+&lt;li&gt;对象存储使用标准 + 低频 + 归档生命周期。&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2 id="10k-qps"&gt;四、10k QPS 设计&lt;/h2&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -1247,11 +1251,13 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;结论：
-  * 有 Redis 分流，10k QPS 可支撑。
-  * Redis / MQ 只有 2 台，建议做主从；如果要自动切换，需要额外仲裁节点。
-  * 业务服务器只有 3 台，必须无状态、多副本、负载均衡。
-  * 图片下载必须走 CDN / 缓存层。&lt;/p&gt;
+&lt;p&gt;结论：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有 Redis 分流，10k QPS 可支撑。&lt;/li&gt;
+&lt;li&gt;Redis / MQ 只有 2 台，建议做主从；如果要自动切换，需要额外仲裁节点。&lt;/li&gt;
+&lt;li&gt;业务服务器只有 3 台，必须无状态、多副本、负载均衡。&lt;/li&gt;
+&lt;li&gt;图片下载必须走 CDN / 缓存层。&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2 id="5"&gt;五、自建 5 台物理服务器方案&lt;/h2&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -1328,8 +1334,8 @@ NVMe 热数据盘
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;结论：CPU、内存均满足；内存故障一台后余量不算大，建议不做内存超分。
-Ceph EC 3+2 容量：&lt;/p&gt;
+&lt;p&gt;结论：CPU、内存均满足；内存故障一台后余量不算大，建议不做内存超分。&lt;/p&gt;
+&lt;p&gt;Ceph EC 3+2 容量：&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;

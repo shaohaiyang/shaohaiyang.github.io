@@ -40,8 +40,8 @@
   </header>
 
   <div class="post-content">
-    <p>数据中心建设方案 · 3 年 / 5 年规划
-20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS</p>
+    <p><strong>数据中心建设方案 · 3 年 / 5 年规划</strong></p>
+<p><em>20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS</em></p>
 <h2 id="_1">一、需求前提</h2>
 <h3 id="1">1. 服务器总量</h3>
 <table>
@@ -237,12 +237,14 @@
                           └── 图片对象存储 / Ceph
 </code></pre></div>
 
-<p>核心原则：
-  * 图片本体只存对象存储，不进入 MySQL / ES / StarRocks。
-  * MySQL / ES / StarRocks 只存元数据和图片 URL。
-  * MySQL 主从人工切换，不做仲裁。
-  * Redis 承接 60% 查询，ES 30%，StarRocks 10%。
-  * 图片下载走 CDN / 缓存层。</p>
+<p>核心原则：</p>
+<ul>
+<li>图片本体只存对象存储，不进入 MySQL / ES / StarRocks。</li>
+<li>MySQL / ES / StarRocks 只存元数据和图片 URL。</li>
+<li>MySQL 主从人工切换，不做仲裁。</li>
+<li>Redis 承接 60% 查询，ES 30%，StarRocks 10%。</li>
+<li>图片下载走 CDN / 缓存层。</li>
+</ul>
 <h2 id="_3">三、容量结论</h2>
 <table>
 <thead>
@@ -280,11 +282,13 @@
 </tr>
 </tbody>
 </table>
-<p>说明：
-  * MySQL / ES / StarRocks 不存图片本体。
-  * ES 文档控制在 0.5KB/条左右。
-  * StarRocks 存全量元数据，2 副本。
-  * 对象存储使用标准 + 低频 + 归档生命周期。</p>
+<p>说明：</p>
+<ul>
+<li>MySQL / ES / StarRocks 不存图片本体。</li>
+<li>ES 文档控制在 0.5KB/条左右。</li>
+<li>StarRocks 存全量元数据，2 副本。</li>
+<li>对象存储使用标准 + 低频 + 归档生命周期。</li>
+</ul>
 <h2 id="10k-qps">四、10k QPS 设计</h2>
 <table>
 <thead>
@@ -316,11 +320,13 @@
 </tr>
 </tbody>
 </table>
-<p>结论：
-  * 有 Redis 分流，10k QPS 可支撑。
-  * Redis / MQ 只有 2 台，建议做主从；如果要自动切换，需要额外仲裁节点。
-  * 业务服务器只有 3 台，必须无状态、多副本、负载均衡。
-  * 图片下载必须走 CDN / 缓存层。</p>
+<p>结论：</p>
+<ul>
+<li>有 Redis 分流，10k QPS 可支撑。</li>
+<li>Redis / MQ 只有 2 台，建议做主从；如果要自动切换，需要额外仲裁节点。</li>
+<li>业务服务器只有 3 台，必须无状态、多副本、负载均衡。</li>
+<li>图片下载必须走 CDN / 缓存层。</li>
+</ul>
 <h2 id="5">五、自建 5 台物理服务器方案</h2>
 <table>
 <thead>
@@ -397,8 +403,8 @@
 </tr>
 </tbody>
 </table>
-<p>结论：CPU、内存均满足；内存故障一台后余量不算大，建议不做内存超分。
-Ceph EC 3+2 容量：</p>
+<p>结论：CPU、内存均满足；内存故障一台后余量不算大，建议不做内存超分。</p>
+<p>Ceph EC 3+2 容量：</p>
 <table>
 <thead>
 <tr>
