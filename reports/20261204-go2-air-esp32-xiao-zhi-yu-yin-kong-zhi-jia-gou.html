@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title>
+<style>
+:root {
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --shadow: 0 16px 50px rgba(15, 23, 42, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+}
+a { color: inherit; text-decoration: none; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(34, 211, 238, .30), transparent 28%),
+    radial-gradient(circle at 85% 10%, rgba(167, 139, 250, .38), transparent 30%),
+    linear-gradient(135deg, #071a33 0%, #0b2b4d 48%, #102a43 100%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.7), transparent 85%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 72px 32px 64px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  color: #bae6fd;
+  font-size: 12px;
+  letter-spacing: .14em;
+  font-weight: 700;
+}
+.hero h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(34px, 5.4vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+.hero h1 span { color: #7dd3fc; }
+.hero p {
+  max-width: 880px;
+  margin: 0;
+  color: #cbd5e1;
+  font-size: clamp(16px, 1.8vw, 20px);
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+.metric {
+  padding: 15px 18px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 16px;
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(10px);
+}
+.metric b { display: block; font-size: 24px; color: #fff; line-height: 1.2; }
+.metric span { color: #94a3b8; font-size: 12px; }
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(16px);
+}
+.toc-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  overflow-x: auto;
+}
+.toc a {
+  white-space: nowrap;
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+.toc a:hover { color: var(--blue); background: var(--blue-soft); }
+.print-btn {
+  margin-left: auto;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.print-btn:hover { border-color: var(--blue); color: var(--blue); }
+main { max-width: 1280px; margin: 0 auto; padding: 36px 24px 80px; }
+section { scroll-margin-top: 82px; margin-bottom: 56px; }
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+.section-kicker {
+  color: var(--blue);
+  font-size: 12px;
+  letter-spacing: .16em;
+  font-weight: 800;
+}
+.section-head h2 {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+.section-head p { max-width: 720px; margin: 8px 0 0; color: var(--muted); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.badge.green { color: #047857; background: #d1fae5; }
+.badge.blue { color: #1d4ed8; background: #dbeafe; }
+.badge.amber { color: #b45309; background: #fef3c7; }
+.badge.red { color: #b91c1c; background: #fee2e2; }
+.notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid #fde68a;
+  border-radius: 16px;
+  background: var(--amber-soft);
+  color: #92400e;
+}
+.notice .icon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #fde68a;
+  font-weight: 900;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 4px;
+}
+.card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 7px 22px rgba(15,23,42,.035);
+}
+.card .num {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--blue);
+  font-size: 13px;
+  font-weight: 900;
+}
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.card.green .num { background: var(--green); }
+.card.purple .num { background: var(--purple); }
+.card.red .num { background: var(--red); }
+.diagram-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #dbe3ee;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.diagram-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fff, #f8fafc);
+}
+.diagram-toolbar .hint { color: var(--muted); font-size: 12px; }
+.diagram-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #334155;
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.diagram-toolbar button:hover { border-color: var(--blue); color: var(--blue); }
+.diagram-scroll {
+  overflow-x: auto;
+  padding: 10px;
+  background: #fff;
+}
+.diagram-scroll .diagram-svg {
+  display: block;
+  width: 100%;
+  min-width: 1380px;
+  height: auto;
+}
+.diagram-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  background: #fbfdff;
+  color: var(--muted);
+  font-size: 13px;
+}
+.diagram-caption strong { color: var(--ink); }
+.callout {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.callout-box {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+.callout-box h3 { margin: 0 0 8px; font-size: 16px; }
+.callout-box p { margin: 0; color: var(--muted); font-size: 14px; }
+.callout-box ul { margin: 8px 0 0 18px; padding: 0; color: var(--muted); font-size: 14px; }
+.callout-box li + li { margin-top: 5px; }
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+table { width: 100%; border-collapse: collapse; min-width: 820px; }
+th, td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 14px; }
+th { color: #334155; background: #f8fafc; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: .92em;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+.step {
+  position: relative;
+  min-height: 180px;
+  padding: 18px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(15,23,42,.035);
+}
+.step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #475569;
+  font-weight: 900;
+  transform: translateY(-50%);
+}
+.step .n {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 9px;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--blue);
+  font-size: 13px;
+  font-weight: 900;
+}
+.step h3 { margin: 0 0 5px; font-size: 15px; }
+.step p { margin: 0; color: var(--muted); font-size: 12.5px; }
+.step.safe .n { background: var(--red); }
+.step.robot .n { background: var(--purple); }
+.timeline-note {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px dashed #fca5a5;
+  border-radius: 14px;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 13px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.checklist { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: #334155;
+  font-size: 14px;
+}
+.checklist li::before {
+  content: "✓";
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #047857;
+  font-size: 12px;
+  font-weight: 900;
+}
+.footer {
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer code { font-size: 12px; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(2, 6, 23, .86);
+  backdrop-filter: blur(8px);
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  position: relative;
+  width: min(1900px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+.lightbox-inner .diagram-svg {
+  display: block;
+  width: 100%;
+  min-width: 1500px;
+  height: auto;
+}
+.lightbox-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 2;
+  margin: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15,23,42,.74);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+@media (max-width: 1000px) {
+  .hero-metrics, .cards, .timeline, .grid-2, .callout { grid-template-columns: 1fr; }
+  .timeline { gap: 12px; }
+  .step:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -16px; transform: translateX(50%); }
+  .step { min-height: 0; }
+  .diagram-scroll .diagram-svg { min-width: 1180px; }
+}
+@media print {
+  .toc, .diagram-toolbar button, .print-btn, .lightbox { display: none !important; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { max-width: none; padding: 10px; }
+  .diagram-card { break-inside: avoid; box-shadow: none; }
+  .diagram-scroll { overflow: visible; }
+  .diagram-scroll .diagram-svg { min-width: 0; width: 100%; }
+  section { margin-bottom: 28px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI</div>
+    <h1>Go2 Air <span>语音控制</span><br>架构与网络拓扑</h1>
+    <p>不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 <code style="background:rgba(255,255,255,.12);color:#e0f2fe">unitree_webrtc_connect</code>，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。</p>
+    <div class="hero-metrics">
+      <div class="metric"><b>3 层</b><span>语音入口 / 桥接控制 / 机器人本体</span></div>
+      <div class="metric"><b>2 套</b><span>LocalSTA 与 LocalAP 网络拓扑</span></div>
+      <div class="metric"><b>1 个</b><span>统一 RobotService 与安全状态机</span></div>
+      <div class="metric"><b>0 改造</b><span>本体外部安装，物理急停兜底</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#overview">总体方案</a>
+    <a href="#architecture">系统架构</a>
+    <a href="#localsta">网络拓扑 A</a>
+    <a href="#localap">网络拓扑 B</a>
+    <a href="#sequence">语音控制时序</a>
+    <a href="#protocol">协议与端口</a>
+    <a href="#safety">安全与落地</a>
+    <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+</nav>
+
+<main>
+  <section id="overview">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">01 · OVERVIEW</div>
+        <h2>先记住一句话：ESP32 负责“听和说”，桥接主机负责“控制机器人”</h2>
+        <p>ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。</p>
+      </div>
+      <span class="badge amber">关键边界</span>
+    </div>
+    <div class="notice">
+      <div class="icon">!</div>
+      <div><strong>不要把大模型输出直接映射成任意 api_id。</strong> 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。</div>
+    </div>
+    <div class="cards">
+      <div class="card green">
+        <div class="num">1</div>
+        <h3>ESP32-S3 小智终端</h3>
+        <p>唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。</p>
+      </div>
+      <div class="card purple">
+        <div class="num">2</div>
+        <h3>桥接主机</h3>
+        <p>运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。</p>
+      </div>
+      <div class="card red">
+        <div class="num">3</div>
+        <h3>Go2 Air 本体</h3>
+        <p>保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">02 · SYSTEM ARCHITECTURE</div>
+        <h2>系统逻辑架构</h2>
+        <p>从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。</p>
+      </div>
+      <span class="badge blue">逻辑视图</span>
+    </div>
+    <figure class="diagram-card" data-title="系统逻辑架构">
+      <div class="diagram-toolbar">
+        <span class="hint">读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路</span>
+        <button type="button" onclick="openLightbox(this)">全屏查看</button>
+      </div>
+      <div class="diagram-scroll"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" data-original-width="2400" viewBox="0 0 2400 1350">
+<defs>
+<marker id="arch-arrow-dark" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#475569"/></marker>
+<marker id="arch-arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#DC2626"/></marker>
+<marker id="arch-arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#059669"/></marker>
+<marker id="arch-arrow-purple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#7C3AED"/></marker>
+<marker id="arch-arrow-orange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#D97706"/></marker>
+<marker id="arch-arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#2563EB"/></marker>
+</defs>
+<rect x="0" y="0" width="2400" height="1350" fill="#F8FAFC"/>
+<text x="1200.0" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1200.0" dy="0">Go2 Air + ESP32 小智：系统逻辑架构</tspan>
+</text>
+<text x="1200.0" y="90" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1200.0" dy="0">语音入口 → 桥接控制 → WebRTC 数据通道 → Go2 Air；虚线为云端/可选/配置链路</tspan>
+</text>
+<rect x="30" y="520" width="190" height="245" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.4" opacity="0.35"/>
+<text x="48" y="550" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#2563EB" opacity="1.0">
+<tspan x="48" dy="0">用户</tspan>
+</text>
+<rect x="55" y="600" width="140" height="120" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" opacity="1.0"/>
+<text x="125.0" y="628" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="125.0" dy="0">用户</tspan>
+</text>
+<text x="125.0" y="650" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="125.0" dy="0">说话 / 听觉反馈</tspan>
+<tspan x="125.0" dy="17">唤醒词</tspan>
+</text>
+<rect x="250" y="315" width="540" height="760" rx="18" fill="#ECFDF5" stroke="#059669" stroke-width="2.4" opacity="0.35"/>
+<text x="268" y="345" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#059669" opacity="1.0">
+<tspan x="268" dy="0">② ESP32-S3 小智终端</tspan>
+</text>
+<rect x="285" y="385" width="215" height="85" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" opacity="1.0"/>
+<text x="392.5" y="413" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="392.5" dy="0">唤醒 / VAD</tspan>
+</text>
+<text x="392.5" y="435" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="392.5" dy="0">离线 KWS</tspan>
+<tspan x="392.5" dy="17">本地音频前端</tspan>
+</text>
+<rect x="285" y="500" width="215" height="110" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" opacity="1.0"/>
+<text x="392.5" y="528" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="392.5" dy="0">麦克风 / 喇叭</tspan>
+</text>
+<text x="392.5" y="550" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="392.5" dy="0">采集 PCM/Opus</tspan>
+<tspan x="392.5" dy="17">TTS 播报</tspan>
+<tspan x="392.5" dy="17">回声/降噪</tspan>
+</text>
+<rect x="540" y="385" width="215" height="95" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" opacity="1.0"/>
+<text x="647.5" y="413" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="647.5" dy="0">小智 Agent</tspan>
+</text>
+<text x="647.5" y="435" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="647.5" dy="0">会话管理</tspan>
+<tspan x="647.5" dy="17">ASR / LLM / TTS</tspan>
+<tspan x="647.5" dy="17">工具编排</tspan>
+</text>
+<rect x="540" y="510" width="215" height="105" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" opacity="1.0"/>
+<text x="647.5" y="538" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="647.5" dy="0">Function Call</tspan>
+</text>
+<text x="647.5" y="560" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="647.5" dy="0">白名单意图</tspan>
+<tspan x="647.5" dy="17">生成结构化 JSON</tspan>
+<tspan x="647.5" dy="17">不直接生成 api_id</tspan>
+</text>
+<rect x="540" y="675" width="215" height="105" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" opacity="1.0"/>
+<text x="647.5" y="703" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="647.5" dy="0">Wi-Fi 客户端</tspan>
+</text>
+<text x="647.5" y="725" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="647.5" dy="0">MQTT / WebSocket</tspan>
+<tspan x="647.5" dy="17">HTTP JSON</tspan>
+<tspan x="647.5" dy="17">2.4GHz STA</tspan>
+</text>
+<polyline points="230,650 285,560" fill="none" stroke="#2563EB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-blue)" marker-end="url(#arch-arrow-blue)"/>
+<rect x="185.0" y="585.5" width="120" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="245" y="600.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#2563EB" opacity="1.0">
+<tspan x="245" dy="0">语音/播报</tspan>
+</text>
+<polyline points="392,470 392,500" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-green)"/>
+<polyline points="500,450 540,450" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-green)" marker-end="url(#arch-arrow-green)"/>
+<rect x="460.0" y="406.0" width="120" height="28" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="520" y="420.0" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#059669" opacity="1.0">
+<tspan x="520" dy="0">音频/文本</tspan>
+</text>
+<polyline points="647,480 647,510" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-green)"/>
+<polyline points="647,615 647,675" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-green)"/>
+<rect x="960" y="45" width="570" height="235" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" opacity="0.35"/>
+<text x="978" y="75" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#D97706" opacity="1.0">
+<tspan x="978" dy="0">③ 云服务（按需）</tspan>
+</text>
+<rect x="990" y="105" width="250" height="130" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0"/>
+<text x="1115.0" y="133" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1115.0" dy="0">小智云服务</tspan>
+</text>
+<text x="1115.0" y="155" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1115.0" dy="0">ASR / LLM / TTS</tspan>
+<tspan x="1115.0" dy="17">Function Call 编排</tspan>
+<tspan x="1115.0" dy="17">HTTPS / WSS :443</tspan>
+</text>
+<rect x="1260" y="105" width="240" height="130" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0"/>
+<text x="1380.0" y="133" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1380.0" dy="0">yushu 云（可选）</tspan>
+</text>
+<text x="1380.0" y="155" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1380.0" dy="0">登录 / dev.key</tspan>
+<tspan x="1380.0" dy="17">公钥 / TURN</tspan>
+<tspan x="1380.0" dy="17">webrtc-connect</tspan>
+</text>
+<polyline points="690,385 760,330 900,280 1115,235" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-start="url(#arch-arrow-orange)" marker-end="url(#arch-arrow-orange)"/>
+<rect x="674.75" y="240.5" width="290.5" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="820" y="255.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#D97706" opacity="1.0">
+<tspan x="820" dy="0">HTTPS/WSS 443
+语音流/文本/工具调用</tspan>
+</text>
+<rect x="820" y="315" width="735" height="900" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4" opacity="0.35"/>
+<text x="838" y="345" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#7C3AED" opacity="1.0">
+<tspan x="838" dy="0">④ 桥接主机（PC / 树莓派 / N100）</tspan>
+</text>
+<rect x="855" y="385" width="225" height="100" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="967.5" y="413" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="967.5" dy="0">接入服务</tspan>
+</text>
+<text x="967.5" y="435" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="967.5" dy="0">HTTP :8080</tspan>
+<tspan x="967.5" dy="16">WS :8765</tspan>
+<tspan x="967.5" dy="16">MQTT :1883/:8883</tspan>
+</text>
+<rect x="1110" y="385" width="200" height="100" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="1210.0" y="413" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1210.0" dy="0">意图解析</tspan>
+</text>
+<text x="1210.0" y="435" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1210.0" dy="0">动作白名单</tspan>
+<tspan x="1210.0" dy="16">参数校验</tspan>
+<tspan x="1210.0" dy="16">单位/范围转换</tspan>
+</text>
+<rect x="1340" y="385" width="180" height="100" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="1430.0" y="413" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1430.0" dy="0">安全状态机</tspan>
+</text>
+<text x="1430.0" y="435" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1430.0" dy="0">限速</tspan>
+<tspan x="1430.0" dy="16">超时停车</tspan>
+<tspan x="1430.0" dy="16">看门狗</tspan>
+<tspan x="1430.0" dy="16">急停</tspan>
+</text>
+<rect x="855" y="570" width="225" height="105" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="967.5" y="598" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="967.5" dy="0">RobotService</tspan>
+</text>
+<text x="967.5" y="620" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="967.5" dy="0">高层控制 API</tspan>
+<tspan x="967.5" dy="16">动作组合</tspan>
+<tspan x="967.5" dy="16">状态查询</tspan>
+</text>
+<rect x="1110" y="570" width="200" height="105" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="1210.0" y="598" font-family="Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1210.0" dy="0">yushuWebRTCConnection</tspan>
+</text>
+<text x="1210.0" y="620" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1210.0" dy="0">aiortc / aioice</tspan>
+<tspan x="1210.0" dy="16">PeerConnection</tspan>
+<tspan x="1210.0" dy="16">连接/重连</tspan>
+</text>
+<rect x="1340" y="570" width="180" height="105" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="1430.0" y="598" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1430.0" dy="0">Pub/Sub</tspan>
+</text>
+<text x="1430.0" y="620" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1430.0" dy="0">topic 订阅</tspan>
+<tspan x="1430.0" dy="16">req/res 匹配</tspan>
+<tspan x="1430.0" dy="16">FutureResolver</tspan>
+</text>
+<rect x="855" y="735" width="310" height="95" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="1010.0" y="763" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1010.0" dy="0">StateStore / 状态缓存</tspan>
+</text>
+<text x="1010.0" y="785" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1010.0" dy="0">LOW_STATE / BMS</tspan>
+<tspan x="1010.0" dy="16">sportmodestate</tspan>
+<tspan x="1010.0" dy="16">数据新鲜度检查</tspan>
+</text>
+<rect x="1195" y="735" width="325" height="95" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="1357.5" y="763" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1357.5" dy="0">媒体处理（可选）</tspan>
+</text>
+<text x="1357.5" y="785" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1357.5" dy="0">视频帧回调 / AI 推理</tspan>
+<tspan x="1357.5" dy="16">音频轨道 / TTS 回传</tspan>
+<tspan x="1357.5" dy="16">LiDAR 点云</tspan>
+</text>
+<rect x="855" y="890" width="310" height="95" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2" opacity="1.0"/>
+<text x="1010.0" y="918" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1010.0" dy="0">本地配置与密钥</tspan>
+</text>
+<text x="1010.0" y="940" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1010.0" dy="0">robot_ip / SN / device_type</tspan>
+<tspan x="1010.0" dy="16">aes_128_key</tspan>
+<tspan x="1010.0" dy="16">账号 Token（仅 Remote）</tspan>
+</text>
+<rect x="1195" y="890" width="325" height="95" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2" opacity="1.0"/>
+<text x="1357.5" y="918" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1357.5" dy="0">日志 / 指标 / 审计</tspan>
+</text>
+<text x="1357.5" y="940" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1357.5" dy="0">语音意图 → 下发命令</tspan>
+<tspan x="1357.5" dy="16">机器人回执 → 执行结果</tspan>
+<tspan x="1357.5" dy="16">故障复盘</tspan>
+</text>
+<polyline points="1080,435 1110,435" fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-purple)"/>
+<polyline points="1310,435 1340,435" fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-purple)"/>
+<polyline points="1430,485 1430,530 1000,530 1000,570" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-red)"/>
+<rect x="1155.0" y="521.0" width="120" height="28" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1215" y="535.0" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#DC2626" opacity="1.0">
+<tspan x="1215" dy="0">先校验再执行</tspan>
+</text>
+<polyline points="1080,622 1110,622" fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-purple)"/>
+<polyline points="1310,622 1340,622" fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-purple)"/>
+<polyline points="1000,675 1000,735" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-purple)" marker-end="url(#arch-arrow-purple)"/>
+<polyline points="1430,675 1430,735" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-purple)" marker-end="url(#arch-arrow-purple)"/>
+<polyline points="1165,782 1195,782" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-purple)" marker-end="url(#arch-arrow-purple)"/>
+<polyline points="1000,830 1000,890" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#arch-arrow-orange)"/>
+<polyline points="1430,830 1430,890" fill="none" stroke="#64748B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#arch-arrow-dark)"/>
+<polyline points="755,728 800,700 855,435" fill="none" stroke="#059669" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arch-arrow-green)"/>
+<rect x="644.09" y="645.5" width="311.82" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="800" y="660.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#059669" opacity="1.0">
+<tspan x="800" dy="0">JSON 意图/回执
+MQTT / WS / HTTP</tspan>
+</text>
+<polyline points="1260,570 1260,500 1380,280" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-start="url(#arch-arrow-orange)" marker-end="url(#arch-arrow-orange)"/>
+<rect x="1234.09" y="290.5" width="311.82" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1390" y="305.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#D97706" opacity="1.0">
+<tspan x="1390" dy="0">HTTPS 443
+仅 Remote/TURN/取密钥</tspan>
+</text>
+<rect x="1620" y="315" width="590" height="760" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.4" opacity="0.35"/>
+<text x="1638" y="345" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#DC2626" opacity="1.0">
+<tspan x="1638" dy="0">⑤ Go2 Air 本体（不刷机、不开壳）</tspan>
+</text>
+<rect x="1655" y="390" width="520" height="100" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="1915.0" y="418" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1915.0" dy="0">WebRTC 服务端</tspan>
+</text>
+<text x="1915.0" y="440" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1915.0" dy="0">SDP / ICE / DTLS</tspan>
+<tspan x="1915.0" dy="19">端口 9991（新）/ 8081（旧）</tspan>
+</text>
+<rect x="1655" y="525" width="520" height="115" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="1915.0" y="553" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1915.0" dy="0">DataChannel</tspan>
+</text>
+<text x="1915.0" y="575" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1915.0" dy="0">validation / heartbeat</tspan>
+<tspan x="1915.0" dy="19">topic / api_id / req-res / msg</tspan>
+<tspan x="1915.0" dy="19">二进制与 LiDAR 帧</tspan>
+</text>
+<rect x="1655" y="690" width="245" height="115" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="1777.5" y="718" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1777.5" dy="0">运动 / 姿态</tspan>
+</text>
+<text x="1777.5" y="740" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1777.5" dy="0">SPORT_MOD</tspan>
+<tspan x="1777.5" dy="17">MOTION_SWITCHER</tspan>
+<tspan x="1777.5" dy="17">预设动作 / FSM</tspan>
+</text>
+<rect x="1930" y="690" width="245" height="115" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="2052.5" y="718" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="2052.5" dy="0">传感器状态</tspan>
+</text>
+<text x="2052.5" y="740" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="2052.5" dy="0">IMU / BMS / 电机</tspan>
+<tspan x="2052.5" dy="17">足端力 / 温度</tspan>
+<tspan x="2052.5" dy="17">状态 topic 推送</tspan>
+</text>
+<rect x="1655" y="850" width="520" height="95" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="1915.0" y="878" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1915.0" dy="0">相机 / 麦克风 / 喇叭 / LiDAR</tspan>
+</text>
+<text x="1915.0" y="900" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1915.0" dy="0">按机型与固件能力开放</tspan>
+<tspan x="1915.0" dy="19">媒体经 WebRTC 轨道收发</tspan>
+</text>
+<polyline points="1915,490 1915,525" fill="none" stroke="#DC2626" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-red)" marker-end="url(#arch-arrow-red)"/>
+<polyline points="1778,640 1778,690" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-red)" marker-end="url(#arch-arrow-red)"/>
+<polyline points="2052,640 2052,690" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-red)" marker-end="url(#arch-arrow-red)"/>
+<polyline points="1915,805 1915,850" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-red)" marker-end="url(#arch-arrow-red)"/>
+<polyline points="1520,622 1560,622 1655,440" fill="none" stroke="#DC2626" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arch-arrow-red)" marker-end="url(#arch-arrow-red)"/>
+<rect x="1382.1100000000001" y="505.5" width="375.78" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1570" y="520.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#DC2626" opacity="1.0">
+<tspan x="1570" dy="0">WebRTC 控制面 + 数据面
+DTLS/SCTP + SRTP</tspan>
+</text>
+<rect x="30" y="800" width="190" height="140" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0" stroke-dasharray="8 5"/>
+<text x="46" y="826" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#92400E" opacity="1.0">
+<tspan x="46" dy="0">外挂安装：</tspan>
+<tspan x="46" dy="20">扎带 / 3D 支架</tspan>
+<tspan x="46" dy="20">独立电池 + 保险丝</tspan>
+<tspan x="46" dy="20">不挡相机/雷达/散热</tspan>
+</text>
+<rect x="760" y="1245" width="750" height="78" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" opacity="1.0"/>
+<line x1="780" y1="1275" x2="835" y2="1275" stroke="#059669" stroke-width="4"/>
+<text x="846" y="1281" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#475569" opacity="1.0">
+<tspan x="846" dy="0">ESP32 ↔ 桥接：本地 JSON 控制</tspan>
+</text>
+<line x1="1015" y1="1275" x2="1070" y2="1275" stroke="#DC2626" stroke-width="4"/>
+<text x="1081" y="1281" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#475569" opacity="1.0">
+<tspan x="1081" dy="0">桥接 ↔ Go2：WebRTC</tspan>
+</text>
+<line x1="1250" y1="1275" x2="1305" y2="1275" stroke="#D97706" stroke-width="4"/>
+<text x="1316" y="1281" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#475569" opacity="1.0">
+<tspan x="1316" dy="0">云端/可选/配置链路</tspan>
+</text>
+</svg></div>
+      <figcaption class="diagram-caption">
+        <span><strong>桥接主机是核心：</strong>接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。</span>
+        <span>不拆机 · 不刷机 · 不改线束</span>
+      </figcaption>
+    </figure>
+    <div class="callout">
+      <div class="callout-box">
+        <h3>桥接主机内部必须有的模块</h3>
+        <ul>
+          <li><strong>接入服务：</strong>HTTP / WebSocket / MQTT，把 ESP32 的 JSON 意图转换成内部调用。</li>
+          <li><strong>意图解析：</strong>动作白名单、参数范围、单位转换；拒绝“自由生成的控制指令”。</li>
+          <li><strong>安全状态机：</strong>速度限制、每条动作超时、失联看门狗、软件急停与物理急停。</li>
+          <li><strong>RobotService：</strong>把 Move / StopMove / 预设动作 / 状态查询封装成稳定高层 API。</li>
+          <li><strong>StateStore：</strong>缓存 <code>LOW_STATE</code>、<code>BMS_STATE</code>、<code>sportmodestate</code>，检查数据新鲜度。</li>
+        </ul>
+      </div>
+      <div class="callout-box">
+        <h3>两条云端链路</h3>
+        <ul>
+          <li><strong>ESP32 ↔ 小智云：</strong>ASR / LLM / TTS / Function Call，HTTPS/WSS 443。</li>
+          <li><strong>桥接 ↔ yushu 云：</strong>登录、设备列表、<code>dev.key</code>、公钥、TURN、<code>webrtc-connect</code>，HTTPS 443。</li>
+          <li><strong>本地控制：</strong>ESP32 → 桥接使用 MQTT/WS/HTTP；桥接 → Go2 使用 WebRTC。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="localsta">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">03 · NETWORK TOPOLOGY A</div>
+        <h2>方案 A：LocalSTA 同一局域网</h2>
+        <p>推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。</p>
+      </div>
+      <span class="badge green">推荐</span>
+    </div>
+    <figure class="diagram-card" data-title="方案 A：LocalSTA 同一局域网拓扑">
+      <div class="diagram-toolbar">
+        <span class="hint">图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口</span>
+        <button type="button" onclick="openLightbox(this)">全屏查看</button>
+      </div>
+      <div class="diagram-scroll"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" data-original-width="2400" viewBox="0 0 2400 1600">
+<defs>
+<marker id="sta-arrow-dark" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#475569"/></marker>
+<marker id="sta-arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#DC2626"/></marker>
+<marker id="sta-arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#059669"/></marker>
+<marker id="sta-arrow-purple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#7C3AED"/></marker>
+<marker id="sta-arrow-orange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#D97706"/></marker>
+<marker id="sta-arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#2563EB"/></marker>
+</defs>
+<rect x="0" y="0" width="2400" height="1600" fill="#F8FAFC"/>
+<text x="1200.0" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1200.0" dy="0">方案 A（推荐）：LocalSTA 同一局域网网络拓扑</tspan>
+</text>
+<text x="1200.0" y="90" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1200.0" dy="0">Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器；所有设备同一 192.168.10.0/24 网段</tspan>
+</text>
+<rect x="50" y="120" width="2300" height="275" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" opacity="0.35"/>
+<text x="68" y="150" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#D97706" opacity="1.0">
+<tspan x="68" dy="0">Internet / 云服务</tspan>
+</text>
+<rect x="450" y="185" width="470" height="165" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0"/>
+<text x="685.0" y="213" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="685.0" dy="0">小智云服务</tspan>
+</text>
+<text x="685.0" y="235" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="685.0" dy="0">ASR / LLM / TTS</tspan>
+<tspan x="685.0" dy="19">Function Call 编排</tspan>
+<tspan x="685.0" dy="19">HTTPS / WSS :443</tspan>
+</text>
+<rect x="1030" y="190" width="340" height="150" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0"/>
+<text x="1200.0" y="218" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1200.0" dy="0">Internet
+公共网络</tspan>
+</text>
+<text x="1200.0" y="240" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1200.0" dy="0">WAN / NAT</tspan>
+<tspan x="1200.0" dy="19">DNS / NTP</tspan>
+</text>
+<rect x="1480" y="185" width="470" height="165" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0"/>
+<text x="1715.0" y="213" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1715.0" dy="0">yushu 云（可选）</tspan>
+</text>
+<text x="1715.0" y="235" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1715.0" dy="0">登录 / 设备列表 / dev.key</tspan>
+<tspan x="1715.0" dy="19">公钥 / TURN</tspan>
+<tspan x="1715.0" dy="19">HTTPS :443（Remote 或取密钥）</tspan>
+</text>
+<polyline points="785,267 1030,267" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-start="url(#sta-arrow-orange)" marker-end="url(#sta-arrow-orange)"/>
+<rect x="828.71" y="225.5" width="162.57999999999998" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="910" y="240.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#D97706" opacity="1.0">
+<tspan x="910" dy="0">HTTPS/WSS 443</tspan>
+</text>
+<polyline points="1370,267 1480,267" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-start="url(#sta-arrow-orange)" marker-end="url(#sta-arrow-orange)"/>
+<rect x="1365.0" y="225.5" width="120" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1425" y="240.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#D97706" opacity="1.0">
+<tspan x="1425" dy="0">HTTPS 443</tspan>
+</text>
+<rect x="930" y="525" width="540" height="180" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" opacity="1.0"/>
+<text x="1200.0" y="553" font-family="Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1200.0" dy="0">Wi-Fi 路由器 / AP</tspan>
+</text>
+<text x="1200.0" y="575" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1200.0" dy="0">LAN: 192.168.10.1/24    WAN: DHCP / PPPoE</tspan>
+<tspan x="1200.0" dy="19">Wi-Fi 2.4GHz + 5GHz；DHCP 地址池</tspan>
+<tspan x="1200.0" dy="19">所有设备共享互联网出口，经 NAT 访问云服务</tspan>
+</text>
+<polyline points="1200,395 1200,525" fill="none" stroke="#2563EB" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#sta-arrow-blue)" marker-end="url(#sta-arrow-blue)"/>
+<rect x="1136.07" y="450.5" width="247.85999999999999" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1260" y="465.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#2563EB" opacity="1.0">
+<tspan x="1260" dy="0">WAN / NAT
+Internet 出口</tspan>
+</text>
+<rect x="50" y="790" width="2300" height="620" rx="18" fill="#ECFDF5" stroke="#059669" stroke-width="2.4" opacity="0.35"/>
+<text x="68" y="820" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#059669" opacity="1.0">
+<tspan x="68" dy="0">LAN 192.168.10.0/24：数据通道与运维网</tspan>
+</text>
+<rect x="105" y="890" width="440" height="270" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" opacity="1.0"/>
+<text x="325.0" y="918" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="325.0" dy="0">ESP32-S3 小智终端</tspan>
+</text>
+<text x="325.0" y="940" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="325.0" dy="0">IP: 192.168.10.50 / DHCP 保留</tspan>
+<tspan x="325.0" dy="19">麦克风 · 喇叭 · 唤醒词 · VAD</tspan>
+<tspan x="325.0" dy="19">Wi-Fi STA 2.4GHz</tspan>
+<tspan x="325.0" dy="19">运行小智 Agent / Function Call</tspan>
+</text>
+<rect x="650" y="840" width="720" height="505" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4" opacity="0.35"/>
+<text x="668" y="870" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#7C3AED" opacity="1.0">
+<tspan x="668" dy="0">桥接主机（PC / 树莓派 / N100）</tspan>
+</text>
+<rect x="685" y="900" width="650" height="70" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="1010.0" y="928" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1010.0" dy="0">网卡 eth0 / wlan0：192.168.10.10 / 静态 IP</tspan>
+</text>
+<rect x="685" y="990" width="300" height="100" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="835.0" y="1018" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="835.0" dy="0">接入服务</tspan>
+</text>
+<text x="835.0" y="1040" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="835.0" dy="0">HTTP :8080 / WS :8765</tspan>
+<tspan x="835.0" dy="17">MQTT :1883（可选）</tspan>
+<tspan x="835.0" dy="17">JSON 指令/回执</tspan>
+</text>
+<rect x="1010" y="990" width="325" height="100" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="1172.5" y="1018" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1172.5" dy="0">安全状态机 + RobotService</tspan>
+</text>
+<text x="1172.5" y="1040" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1172.5" dy="0">白名单 / 限速</tspan>
+<tspan x="1172.5" dy="17">超时停车 / 看门狗</tspan>
+<tspan x="1172.5" dy="17">状态新鲜度</tspan>
+</text>
+<rect x="685" y="1125" width="650" height="100" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="1010.0" y="1153" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1010.0" dy="0">yushuWebRTCConnection + DataChannel Pub/Sub</tspan>
+</text>
+<text x="1010.0" y="1175" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1010.0" dy="0">aiortc / aioice / FutureResolver / heartbeat</tspan>
+<tspan x="1010.0" dy="17">StateStore 缓存 LOW_STATE、BMS、sportmodestate</tspan>
+</text>
+<rect x="685" y="1250" width="650" height="65" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2" opacity="1.0"/>
+<text x="1010.0" y="1278" font-family="Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1010.0" dy="0">日志 / 审计：语音意图 → 命令 → 机器人回执</tspan>
+</text>
+<polyline points="835,970 835,990" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#sta-arrow-purple)"/>
+<polyline points="985,1040 1010,1040" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#sta-arrow-purple)"/>
+<polyline points="1172,1090 1172,1125" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#sta-arrow-purple)"/>
+<polyline points="835,1225 835,1250" fill="none" stroke="#64748B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#sta-arrow-dark)"/>
+<rect x="1495" y="890" width="585" height="300" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="1787.5" y="918" font-family="Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1787.5" dy="0">Go2 Air 本体</tspan>
+</text>
+<text x="1787.5" y="940" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1787.5" dy="0">IP: 192.168.10.225 / DHCP 保留</tspan>
+<tspan x="1787.5" dy="19">Wi-Fi STA 同一局域网（或 AP 模式见方案 B）</tspan>
+<tspan x="1787.5" dy="19">WebRTC 服务端口：9991（新）/ 8081（旧）</tspan>
+<tspan x="1787.5" dy="19">DataChannel：控制 + 状态；媒体：SRTP</tspan>
+</text>
+<rect x="1495" y="1220" width="585" height="95" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2" opacity="1.0" stroke-dasharray="8 5"/>
+<text x="1787.5" y="1248" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1787.5" dy="0">官方 App / 第二控制端</tspan>
+</text>
+<text x="1787.5" y="1270" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1787.5" dy="0">同一时间通常只允许一个 WebRTC 客户端</tspan>
+<tspan x="1787.5" dy="17">桥接运行时关闭官方 App，或反之</tspan>
+</text>
+<polyline points="1000,705 500,780 325,890" fill="none" stroke="#059669" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#sta-arrow-green)" marker-end="url(#sta-arrow-green)"/>
+<rect x="394.04" y="710.5" width="151.92" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="470" y="725.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#059669" opacity="1.0">
+<tspan x="470" dy="0">Wi-Fi 2.4GHz</tspan>
+</text>
+<polyline points="1120,705 1030,780 1010,840" fill="none" stroke="#7C3AED" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#sta-arrow-purple)" marker-end="url(#sta-arrow-purple)"/>
+<rect x="943.76" y="775.5" width="322.47999999999996" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1105" y="790.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#7C3AED" opacity="1.0">
+<tspan x="1105" dy="0">Wi-Fi / Ethernet
+DHCP 或静态 IP</tspan>
+</text>
+<polyline points="1360,705 1600,780 1760,890" fill="none" stroke="#DC2626" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#sta-arrow-red)" marker-end="url(#sta-arrow-red)"/>
+<rect x="1498.38" y="770.5" width="173.23999999999998" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1585" y="785.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#DC2626" opacity="1.0">
+<tspan x="1585" dy="0">Wi-Fi STA
+同一子网</tspan>
+</text>
+<polyline points="545,1020 685,1035" fill="none" stroke="#059669" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#sta-arrow-green)" marker-end="url(#sta-arrow-green)"/>
+<rect x="443.43" y="940.5" width="333.14" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="610" y="955.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#059669" opacity="1.0">
+<tspan x="610" dy="0">MQTT / WS / HTTP
+JSON 指令 + 回执</tspan>
+</text>
+<polyline points="1335,1175 1410,1110 1495,1060" fill="none" stroke="#DC2626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#sta-arrow-red)" marker-end="url(#sta-arrow-red)"/>
+<rect x="1321.73" y="875.5" width="226.54" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1435" y="890.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#DC2626" opacity="1.0">
+<tspan x="1435" dy="0">WebRTC
+控制 + 数据 + 媒体</tspan>
+</text>
+<polyline points="1787,1220 1787,1190" fill="none" stroke="#94A3B8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-start="url(#sta-arrow-dark)" marker-end="url(#sta-arrow-dark)"/>
+<rect x="1785.0" y="1191.0" width="120" height="28" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1845" y="1205.0" font-family="Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#94A3B8" opacity="1.0">
+<tspan x="1845" dy="0">互斥占用</tspan>
+</text>
+<rect x="60" y="1445" width="730" height="110" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0" stroke-dasharray="8 5"/>
+<text x="76" y="1471" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#92400E" opacity="1.0">
+<tspan x="76" dy="0">小智云端 ASR/LLM/TTS 必须能访问 Internet：</tspan>
+<tspan x="76" dy="20">ESP32 的语音流经路由器 NAT 到小智云，不能只依赖 Go2 AP。</tspan>
+<tspan x="76" dy="20">Go2 AP 模式下通常没有互联网出口，需双网卡/4G，见方案 B。</tspan>
+</text>
+<rect x="830" y="1445" width="980" height="110" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0" stroke-dasharray="8 5"/>
+<text x="846" y="1471" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#92400E" opacity="1.0">
+<tspan x="846" dy="0">端口/防火墙说明：桥接主机 → Go2：SDP TCP 9991（con_notify/con_ing）/ 8081（旧固件）；</tspan>
+<tspan x="846" dy="20">DataChannel 使用 DTLS/SCTP；媒体使用 SRTP、ICE 动态 UDP；需放行对应 UDP。</tspan>
+<tspan x="846" dy="20">ESP32 → 桥接主机：TCP 1883 / 8765 / 8080；所有设备 → 云：HTTPS/WSS 443。</tspan>
+</text>
+</svg></div>
+      <figcaption class="diagram-caption">
+        <span><strong>推荐原因：</strong>网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。</span>
+        <span>示例 IP 可按现场修改</span>
+      </figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>链路</th><th>协议 / 端口</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>ESP32 → 路由器</td><td>Wi-Fi 2.4GHz，WPA2/WPA3</td><td>接入局域网；ESP32 通常只支持 2.4GHz</td></tr>
+          <tr><td>ESP32 → 桥接主机</td><td><code>MQTT :1883</code> / <code>WS :8765</code> / <code>HTTP :8080</code></td><td>传 JSON 意图、动作参数和执行回执；端口可配置</td></tr>
+          <tr><td>桥接主机 → Go2 Air</td><td>SDP：<code>TCP 9991</code>（新）/ <code>8081</code>（旧）</td><td><code>con_notify</code> / <code>con_ing</code> 或旧版 <code>/offer</code> 信令</td></tr>
+          <tr><td>桥接主机 → Go2 Air</td><td>DataChannel：DTLS/SCTP</td><td><code>topic</code> / <code>api_id</code> 请求响应、状态订阅、心跳</td></tr>
+          <tr><td>桥接主机 → Go2 Air</td><td>媒体：SRTP / ICE 动态 UDP</td><td>视频、音频、LiDAR 等媒体流；防火墙需放行对应 UDP</td></tr>
+          <tr><td>所有设备 → 云</td><td>HTTPS / WSS <code>443</code></td><td>小智云 ASR/LLM/TTS，yushu 云账号/密钥/TURN</td></tr>
+          <tr><td>官方 App → Go2 Air</td><td>WebRTC</td><td>同一时间通常只允许一个 WebRTC 客户端，桥接运行时关闭官方 App</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="localap">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">04 · NETWORK TOPOLOGY B</div>
+        <h2>方案 B：LocalAP 双网卡 / 桥接热点</h2>
+        <p>回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。</p>
+      </div>
+      <span class="badge amber">回退方案</span>
+    </div>
+    <figure class="diagram-card" data-title="方案 B：LocalAP 双网卡 / 桥接热点拓扑">
+      <div class="diagram-toolbar">
+        <span class="hint">重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧</span>
+        <button type="button" onclick="openLightbox(this)">全屏查看</button>
+      </div>
+      <div class="diagram-scroll"><svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" data-original-width="2400" viewBox="0 0 2400 1550">
+<defs>
+<marker id="ap-arrow-dark" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#475569"/></marker>
+<marker id="ap-arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#DC2626"/></marker>
+<marker id="ap-arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#059669"/></marker>
+<marker id="ap-arrow-purple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#7C3AED"/></marker>
+<marker id="ap-arrow-orange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#D97706"/></marker>
+<marker id="ap-arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 z" fill="#2563EB"/></marker>
+</defs>
+<rect x="0" y="0" width="2400" height="1550" fill="#F8FAFC"/>
+<text x="1200.0" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1200.0" dy="0">方案 B：LocalAP 双网卡 / 桥接热点网络拓扑</tspan>
+</text>
+<text x="1200.0" y="90" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1200.0" dy="0">Go2 Air 开自带热点；桥接主机用机器人侧 Wi-Fi 连 Go2，同时用上行网卡接互联网，并为 ESP32 提供热点/路由</tspan>
+</text>
+<rect x="50" y="115" width="2300" height="250" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" opacity="0.35"/>
+<text x="68" y="145" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#D97706" opacity="1.0">
+<tspan x="68" dy="0">Internet / 云服务</tspan>
+</text>
+<rect x="370" y="175" width="480" height="155" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0"/>
+<text x="610.0" y="203" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="610.0" dy="0">小智云服务</tspan>
+</text>
+<text x="610.0" y="225" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="610.0" dy="0">ASR / LLM / TTS</tspan>
+<tspan x="610.0" dy="19">Function Call 编排</tspan>
+<tspan x="610.0" dy="19">HTTPS / WSS :443</tspan>
+</text>
+<rect x="980" y="180" width="440" height="145" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0"/>
+<text x="1200.0" y="208" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1200.0" dy="0">Internet 公共网络</tspan>
+</text>
+<text x="1200.0" y="230" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1200.0" dy="0">WAN / NAT / DNS / NTP</tspan>
+<tspan x="1200.0" dy="19">4G / 5G / 有线宽带</tspan>
+</text>
+<rect x="1550" y="175" width="480" height="155" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0"/>
+<text x="1790.0" y="203" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1790.0" dy="0">yushu 云（可选）</tspan>
+</text>
+<text x="1790.0" y="225" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1790.0" dy="0">账号登录 / dev.key</tspan>
+<tspan x="1790.0" dy="19">公钥 / TURN</tspan>
+<tspan x="1790.0" dy="19">HTTPS :443</tspan>
+</text>
+<rect x="150" y="470" width="1040" height="800" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4" opacity="0.35"/>
+<text x="168" y="500" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#7C3AED" opacity="1.0">
+<tspan x="168" dy="0">桥接主机（双网卡 / 热点方案）</tspan>
+</text>
+<rect x="190" y="535" width="420" height="115" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" opacity="1.0"/>
+<text x="400.0" y="563" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="400.0" dy="0">上行网卡</tspan>
+</text>
+<text x="400.0" y="585" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="400.0" dy="0">eth0 / USB 4G / USB tethering</tspan>
+<tspan x="400.0" dy="17">获取公网出口，默认路由</tspan>
+<tspan x="400.0" dy="17">NAT：桥接热点 → 上行网卡</tspan>
+</text>
+<rect x="190" y="690" width="420" height="115" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" opacity="1.0"/>
+<text x="400.0" y="718" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="400.0" dy="0">桥接热点 / 管理 AP</tspan>
+</text>
+<text x="400.0" y="740" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="400.0" dy="0">wlan1 / hostapd</tspan>
+<tspan x="400.0" dy="17">192.168.50.1/24</tspan>
+<tspan x="400.0" dy="17">DHCP + NAT</tspan>
+</text>
+<rect x="190" y="845" width="420" height="115" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="400.0" y="873" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="400.0" dy="0">机器人侧 Wi-Fi 客户端</tspan>
+</text>
+<text x="400.0" y="895" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="400.0" dy="0">wlan0（STA）</tspan>
+<tspan x="400.0" dy="17">192.168.12.10/24</tspan>
+<tspan x="400.0" dy="17">默认路由不指向 Go2</tspan>
+</text>
+<rect x="190" y="1000" width="420" height="120" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="400.0" y="1028" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="400.0" dy="0">桥接服务 / 安全状态机</tspan>
+</text>
+<text x="400.0" y="1050" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="400.0" dy="0">HTTP :8080 / WS :8765 / MQTT :1883</tspan>
+<tspan x="400.0" dy="17">命令白名单 / 限速 / 看门狗</tspan>
+<tspan x="400.0" dy="17">RobotService</tspan>
+</text>
+<rect x="650" y="535" width="500" height="115" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2" opacity="1.0"/>
+<text x="900.0" y="563" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="900.0" dy="0">系统路由与 NAT</tspan>
+</text>
+<text x="900.0" y="585" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="900.0" dy="0">192.168.50.0/24 → 上行网卡</tspan>
+<tspan x="900.0" dy="17">192.168.12.0/24 ←→ wlan0</tspan>
+<tspan x="900.0" dy="17">禁止把默认路由指向 Go2 AP</tspan>
+</text>
+<rect x="650" y="690" width="500" height="115" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="900.0" y="718" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="900.0" dy="0">yushuWebRTCConnection</tspan>
+</text>
+<text x="900.0" y="740" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="900.0" dy="0">aioice / aiortc</tspan>
+<tspan x="900.0" dy="17">SDP con_notify / con_ing</tspan>
+<tspan x="900.0" dy="17">DataChannel + SRTP</tspan>
+</text>
+<rect x="650" y="845" width="500" height="115" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" opacity="1.0"/>
+<text x="900.0" y="873" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="900.0" dy="0">StateStore / 媒体处理</tspan>
+</text>
+<text x="900.0" y="895" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="900.0" dy="0">LOW_STATE / BMS / 状态缓存</tspan>
+<tspan x="900.0" dy="17">视频 / 音频 / LiDAR</tspan>
+<tspan x="900.0" dy="17">日志与审计</tspan>
+</text>
+<rect x="650" y="1000" width="500" height="120" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2" opacity="1.0"/>
+<text x="900.0" y="1028" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="900.0" dy="0">配置与密钥</tspan>
+</text>
+<text x="900.0" y="1050" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="900.0" dy="0">robot_ip / SN / device_type</tspan>
+<tspan x="900.0" dy="17">aes_128_key（data2=3 固件）</tspan>
+<tspan x="900.0" dy="17">yushu 账号 Token（仅 Remote）</tspan>
+</text>
+<polyline points="610,592 650,592" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ap-arrow-purple)" marker-end="url(#ap-arrow-purple)"/>
+<polyline points="610,747 650,747" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ap-arrow-purple)" marker-end="url(#ap-arrow-purple)"/>
+<polyline points="610,902 650,902" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ap-arrow-red)" marker-end="url(#ap-arrow-red)"/>
+<polyline points="400,650 400,690" fill="none" stroke="#059669" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ap-arrow-green)"/>
+<polyline points="400,805 400,845" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ap-arrow-red)"/>
+<polyline points="400,960 400,1000" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ap-arrow-purple)"/>
+<polyline points="650,1055 610,1055" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ap-arrow-orange)"/>
+<rect x="1500" y="535" width="680" height="440" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" opacity="1.0"/>
+<text x="1840.0" y="563" font-family="Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1840.0" dy="0">Go2 Air：AP 模式</tspan>
+</text>
+<text x="1840.0" y="585" font-family="Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1840.0" dy="0">机器人自带热点：192.168.12.1/24</tspan>
+<tspan x="1840.0" dy="20">通常没有互联网出口</tspan>
+<tspan x="1840.0" dy="20">WebRTC 服务：TCP 9991 / 8081</tspan>
+<tspan x="1840.0" dy="20">DataChannel：控制 + 状态</tspan>
+<tspan x="1840.0" dy="20">媒体：SRTP / 动态 UDP</tspan>
+<tspan x="1840.0" dy="20">同时只允许一个 WebRTC 客户端</tspan>
+</text>
+<polyline points="1190,747 1260,700 1500,720" fill="none" stroke="#DC2626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ap-arrow-red)" marker-end="url(#ap-arrow-red)"/>
+<rect x="1075.0" y="634.5" width="430" height="31" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1290" y="650.0" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#DC2626" opacity="1.0">
+<tspan x="1290" dy="0">Wi-Fi 客户端
+WebRTC SDP + DataChannel + SRTP</tspan>
+</text>
+<rect x="1500" y="1060" width="680" height="250" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2" opacity="1.0"/>
+<text x="1840.0" y="1088" font-family="Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1840.0" dy="0">ESP32-S3 小智终端</tspan>
+</text>
+<text x="1840.0" y="1110" font-family="Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1840.0" dy="0">连接到桥接热点：192.168.50.50/24</tspan>
+<tspan x="1840.0" dy="20">麦克风 / 喇叭 / 唤醒词 / VAD</tspan>
+<tspan x="1840.0" dy="20">小智 Agent / Function Call → JSON 指令</tspan>
+<tspan x="1840.0" dy="20">Wi-Fi 2.4GHz STA（建议与 Go2 AP 错开信道）</tspan>
+</text>
+<polyline points="1500,1160 1180,1030 1190,950" fill="none" stroke="#059669" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ap-arrow-green)" marker-end="url(#ap-arrow-green)"/>
+<rect x="1105.0" y="1064.5" width="430" height="31" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1320" y="1080.0" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#059669" opacity="1.0">
+<tspan x="1320" dy="0">Wi-Fi / MQTT :1883 / WS :8765 / HTTP :8080
+JSON 指令 + 回执</tspan>
+</text>
+<polyline points="400,535 400,330" fill="none" stroke="#2563EB" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ap-arrow-blue)" marker-end="url(#ap-arrow-blue)"/>
+<rect x="384.42" y="415.5" width="301.15999999999997" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="535" y="430.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#2563EB" opacity="1.0">
+<tspan x="535" dy="0">上行 WAN / NAT
+HTTPS/WSS 443</tspan>
+</text>
+<polyline points="400,330 610,270" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-start="url(#ap-arrow-orange)" marker-end="url(#ap-arrow-orange)"/>
+<rect x="465.41" y="365.5" width="269.17999999999995" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="600" y="380.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#D97706" opacity="1.0">
+<tspan x="600" dy="0">ESP32 → 小智云：经桥接热点 + NAT</tspan>
+</text>
+<polyline points="900,535 900,400 1550,270" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-start="url(#ap-arrow-orange)" marker-end="url(#ap-arrow-orange)"/>
+<rect x="1088.76" y="395.5" width="322.47999999999996" height="29" rx="6" fill="#F8FAFC" opacity="0.92"/>
+<text x="1250" y="410.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#D97706" opacity="1.0">
+<tspan x="1250" dy="0">桥接 → yushu 云（可选）
+HTTPS 443</tspan>
+</text>
+<rect x="60" y="1310" width="1400" height="185" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2" opacity="1.0" stroke-dasharray="8 5"/>
+<text x="76" y="1336" font-family="Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#92400E" opacity="1.0">
+<tspan x="76" dy="0">关键实现约束：</tspan>
+<tspan x="76" dy="21">1) Go2 自建 AP 通常不提供互联网；小智云端 ASR/LLM/TTS 必须由桥接主机的上行网卡提供 Internet。</tspan>
+<tspan x="76" dy="21">2) 桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP，否则云服务不可达。</tspan>
+<tspan x="76" dy="21">3) 若单块 Wi-Fi 网卡不能同时 STA + AP：增加第二块 Wi-Fi 网卡、USB Wi-Fi 或 4G 路由器。</tspan>
+<tspan x="76" dy="21">4) Go2 热点与桥接热点建议使用不同 2.4GHz 信道（如 1 / 6 / 11），关闭自动信道或现场实测。</tspan>
+<tspan x="76" dy="21">5) 若使用官方 App，则桥接断开；同一时间只保留一个 WebRTC 客户端。</tspan>
+</text>
+<rect x="1500" y="1370" width="680" height="115" rx="12" fill="#F1F5F9" stroke="#64748B" stroke-width="2" opacity="1.0" stroke-dasharray="8 5"/>
+<text x="1840.0" y="1398" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0F172A" opacity="1.0">
+<tspan x="1840.0" dy="0">物理安装（不破坏本体）</tspan>
+</text>
+<text x="1840.0" y="1420" font-family="Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#475569" opacity="1.0">
+<tspan x="1840.0" dy="0">3D 打印支架 / 扎带固定 ESP32 与桥接主机</tspan>
+<tspan x="1840.0" dy="19">独立电池 + 保险丝 + 物理急停开关</tspan>
+<tspan x="1840.0" dy="19">不遮挡相机、LiDAR、散热口和天线</tspan>
+</text>
+</svg></div>
+      <figcaption class="diagram-caption">
+        <span><strong>关键约束：</strong>Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。</span>
+        <span>需要双网卡 / 4G / 第二块 Wi-Fi</span>
+      </figcaption>
+    </figure>
+    <div class="callout">
+      <div class="callout-box">
+        <h3>LocalAP 的推荐网络布局</h3>
+        <ul>
+          <li>桥接主机 <code>wlan0</code> 连接 Go2 AP：<code>192.168.12.10/24</code>。</li>
+          <li>桥接主机 <code>wlan1 / hostapd</code> 为 ESP32 提供热点：<code>192.168.50.1/24</code>。</li>
+          <li>ESP32 地址：<code>192.168.50.50/24</code>。</li>
+          <li>桥接主机 <code>eth0 / USB 4G</code> 提供 Internet，并给 <code>192.168.50.0/24</code> 做 NAT。</li>
+        </ul>
+      </div>
+      <div class="callout-box">
+        <h3>常见失败点</h3>
+        <ul>
+          <li>桥接主机把默认路由切到了 Go2 AP，导致小智云不可达。</li>
+          <li>一块 Wi-Fi 网卡不能同时做 STA + AP。</li>
+          <li>Go2 热点和桥接热点使用相同 2.4GHz 信道，互相干扰。</li>
+          <li>官方 App 与桥接程序同时连接，导致 <code>sdp: reject</code> 或 DataChannel 超时。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sequence">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">05 · COMMAND SEQUENCE</div>
+        <h2>一次语音控制的完整链路</h2>
+        <p>从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。</p>
+      </div>
+      <span class="badge red">安全优先</span>
+    </div>
+    <div class="timeline">
+      <div class="step"><div class="n">1</div><h3>用户说话</h3><p>“向前走一点” → 唤醒词、VAD、麦克风采集。</p></div>
+      <div class="step"><div class="n">2</div><h3>小智理解</h3><p>音频送小智云，ASR → LLM → Function Call。</p></div>
+      <div class="step"><div class="n">3</div><h3>结构化意图</h3><p><code>{"action":"move","vx":0.2,"duration_ms":800}</code></p></div>
+      <div class="step safe"><div class="n">4</div><h3>桥接安全校验</h3><p>白名单、限速、连接状态、急停标志、状态新鲜度。</p></div>
+      <div class="step robot"><div class="n">5</div><h3>WebRTC 下发</h3><p>DataChannel 请求：<code>SPORT_MOD</code> + <code>api_id=Move</code>。</p></div>
+      <div class="step"><div class="n">6</div><h3>执行与反馈</h3><p>校验 <code>status.code=0</code>；800ms 后自动 StopMove；TTS 播报。</p></div>
+    </div>
+    <div class="timeline-note">安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。</div>
+  </section>
+
+  <section id="protocol">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">06 · PROTOCOL & PORTS</div>
+        <h2>协议与端口速查</h2>
+        <p>现场部署时按这张表检查网络放行、服务监听和机器人连接参数。</p>
+      </div>
+      <span class="badge blue">部署检查</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>元素</th><th>默认 / 示例</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>Go2 本地信令</td><td><code>TCP 9991</code> / <code>TCP 8081</code></td><td>9991 为 <code>con_notify</code>/<code>con_ing</code>；8081 为旧固件 <code>/offer</code></td></tr>
+          <tr><td>Go2 DataChannel</td><td>DTLS / SCTP</td><td>承载 validation、heartbeat、topic 订阅、请求响应</td></tr>
+          <tr><td>音视频媒体</td><td>SRTP / ICE 动态 UDP</td><td>防火墙需允许桥接主机与 Go2 之间的动态 UDP 回程</td></tr>
+          <tr><td>ESP32 ↔ 桥接</td><td><code>1883</code> / <code>8765</code> / <code>8080</code></td><td>MQTT / WebSocket / HTTP，均为可配置示例端口</td></tr>
+          <tr><td>云服务</td><td>HTTPS / WSS <code>443</code></td><td>小智云 ASR/LLM/TTS；yushu 云登录、密钥、TURN</td></tr>
+          <tr><td>Go2 密钥</td><td><code>aes_128_key</code></td><td><code>data2=3</code> 固件需要；错误密钥会触发 <code>AesKeyRejectedError</code></td></tr>
+          <tr><td>官方 App</td><td>互斥</td><td>同一时间通常只允许一个 WebRTC 客户端；桥接占用时先关闭 App</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="safety">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">07 · SAFETY & DELIVERY</div>
+        <h2>安全与落地清单</h2>
+        <p>这是“可演示”与“可交付”之间必须补齐的部分。</p>
+      </div>
+      <span class="badge green">上线前检查</span>
+    </div>
+    <div class="grid-2">
+      <div class="callout-box">
+        <h3>软件安全</h3>
+        <ul class="checklist">
+          <li>大模型只能调用白名单动作，不能直接生成任意 <code>api_id</code>。</li>
+          <li>每个移动命令都有速度上限和最长持续时间，默认自动 StopMove。</li>
+          <li>ESP32 / 桥接失联看门狗触发停车。</li>
+          <li>急停命令使用独立优先级，不能被普通任务阻塞。</li>
+          <li>检查 <code>LOW_STATE</code> 状态新鲜度和电量，异常时拒绝动作。</li>
+          <li>记录语音意图、下发命令、机器人回执和错误码，便于复盘。</li>
+        </ul>
+      </div>
+      <div class="callout-box">
+        <h3>硬件与网络</h3>
+        <ul class="checklist">
+          <li>3D 打印支架或扎带固定 ESP32 / 桥接主机，不遮挡相机、LiDAR、散热口和天线。</li>
+          <li>独立电池 + 保险丝 + 物理开关；不直接从机器人内部飞线取电。</li>
+          <li>Go2、ESP32、桥接主机网络互通；云访问链路必须提前实测。</li>
+          <li>放行 TCP 9991/8081、1883/8765/8080 和 WebRTC 动态 UDP。</li>
+          <li>先做“停下 / 站立 / 打招呼 / 前进 0.5 秒”四个动作的真机回归。</li>
+          <li>在空旷场地测试，并保留物理急停或独立断电手段。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong>Go2 Air + ESP32 小智语音控制架构</strong><br>
+      配套工程：<code>unitree_webrtc_connect</code> · 生成文件：<code>Go2_Air_ESP32_小智_语音控制架构.html</code>
+    </div>
+    <div style="text-align:right">
+      图中 IP / 端口为示例，现场按实际网络修改<br>
+      PNG / SVG 源文件位于 <code>二次开发/diagrams/</code>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="关闭">×</button>
+    <div id="lightbox-content"></div>
+  </div>
+</div>
+
+<script>
+function openLightbox(button) {
+  const figure = button.closest('.diagram-card');
+  const source = figure.querySelector('.diagram-scroll').innerHTML;
+  const title = figure.dataset.title || '架构图';
+  document.getElementById('lightbox-content').innerHTML = source;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.querySelector('.lightbox-close').setAttribute('aria-label', '关闭 ' + title);
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightbox-content').innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>

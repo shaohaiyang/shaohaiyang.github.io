@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>购物车工具三分类 · 用途用法与价格</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Microsoft YaHei", serif;
+    color: #23201c;
+    background: #f6f3ee;
+    margin: 0;
+    padding: 72px 26px 46px;
+    line-height: 1.72;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { border-bottom: 2px solid #23201c; padding-bottom: 12px; margin-bottom: 20px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: 1px; }
+  .sub { font-size: 13.5px; color: #6b6459; letter-spacing: .5px; }
+  h2 {
+    font-size: 18.5px; margin: 30px 0 14px; padding-left: 13px;
+    border-left: 4px solid var(--c); letter-spacing: .5px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  h2 span.count { font-size: 12.5px; color: #8a8175; font-weight: 400; letter-spacing: 0; }
+  .sec-e { --c: #2f6fb3; }
+  .sec-m { --c: #b3642f; }
+  .sec-r { --c: #4f8a4b; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li {
+    background: #fff; border: 1px solid #e6e0d6; border-left: 3px solid var(--c);
+    border-radius: 6px; padding: 12px 16px; margin-bottom: 10px;
+    display: flex; gap: 11px; align-items: flex-start;
+    page-break-inside: avoid;
+  }
+  .num { font-size: 12.5px; color: #a39a8c; min-width: 21px; padding-top: 3px; font-variant-numeric: tabular-nums; }
+  .body { flex: 1; min-width: 0; }
+  .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 3px; }
+  .name { font-size: 15.8px; font-weight: 600; }
+  .name a { color: #23201c; text-decoration: none; }
+  .name a:hover { color: var(--c); text-decoration: underline; }
+  .name .tag {
+    display: inline-block; font-size: 11px; font-weight: 400; letter-spacing: .5px;
+    color: var(--c); border: 1px solid currentColor; border-radius: 3px;
+    padding: 0 5px; margin-left: 6px; vertical-align: 1px; opacity: .85;
+  }
+  .price { font-size: 15.8px; font-weight: 600; color: #a8442f; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .price small { font-size: 11px; font-weight: 400; color: #b0a89b; margin-left: 2px; }
+  .use { font-size: 13.8px; color: #3f3a32; margin: 4px 0 4px; }
+  .use i { font-style: normal; font-size: 11.8px; color: #23201c; background: #efe9dd;
+           border-left: 2px solid var(--c); border-radius: 2px; padding: 1px 6px; margin-right: 7px;
+           letter-spacing: .5px; font-weight: 600; }
+  .use p { margin: 1px 0; }
+  .note { font-size: 11.6px; color: #8a8175; }
+  .link { font-size: 11.2px; color: #a29a8c; word-break: break-all; font-family: Consolas, monospace; }
+  .divider {
+    font-size: 12px; letter-spacing: 1.5px; color: #8a8175;
+    margin: 20px 0 10px; padding-left: 2px;
+  }
+  .sum {
+    margin-top: 22px; border: 1px solid #d8cfbf; border-radius: 6px; background: #fff;
+    padding: 14px 18px; font-size: 14.2px;
+  }
+  .sum table { width: 100%; border-collapse: collapse; }
+  .sum td { padding: 4px 0; }
+  .sum td.r { text-align: right; font-variant-numeric: tabular-nums; }
+  .sum tr.total td { border-top: 1px solid #d8cfbf; font-weight: 600; font-size: 14.5px; padding-top: 8px; }
+  .sum .hint { font-size: 12.8px; color: #8a8175; margin-top: 9px; }
+  .tip {
+    margin-top: 18px; background: #fffdf7; border: 1px dashed #d8cfbf;
+    border-radius: 6px; padding: 15px 19px; font-size: 13.8px; color: #5c554a;
+  }
+  .tip b { color: #23201c; }
+  .tip ul { margin: 7px 0 0; padding-left: 17px; }
+  .tip li { background: none; border: none; padding: 2px 0; margin: 0; display: list-item; }
+  .fsbar {
+    position: fixed; top: 14px; right: 18px; z-index: 50;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.96);
+    border: 1px solid #ddd3c2; border-radius: 999px;
+    padding: 8px 15px; font-size: 13px; color: #5c554a;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  }
+  .fsbar b { font-weight: 600; color: #23201c; font-size: 12.5px; letter-spacing: .8px; }
+  .fsbar input[type=range] {
+    width: 150px; accent-color: #2f6fb3; cursor: pointer;
+    height: 18px; margin: 0;
+  }
+  .fsbar span { font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; font-size: 12.5px; color: #8a8175; }
+  @media print {
+    .fsbar { display: none; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    li { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="fsbar">
+  <b>字号</b>
+  <input type="range" id="fs" min="80" max="150" step="5" value="100" aria-label="整体字号">
+  <span id="fsv">100%</span>
+</div>
+<div class="wrap">
+  <header>
+    <h1>购物车工具三分类 · 用途 / 用法 / 价格</h1>
+    <div class="sub">淘宝购物车 · 前 34 件（现共 35 件）· 价格为当前券后到手价 · 2026-12-03</div>
+  </header>
+
+  <h2 class="sec-e">维修类 <span class="count">16 件 · ¥1524.98</span></h2>
+  <ol>
+    <li><div class="num">01</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=1064061177242&amp;skuId=6274778026654">UV胶固化紫外线灯 365nm 紫光灯</a></div><div class="price">¥8.71<small>原 9.9</small></div></div>
+      <div class="use"><p><i>用途</i>固化 UV 胶、无影胶，用于尾插、屏幕贴合、镜头与排线座固定。</p>
+      <p><i>用法</i>胶点好后灯头距工件 1–2cm 照射 30–60 秒；厚胶分层固化，别隔着屏幕照。</p></div>
+      <div class="link">id=1064061177242</div></div></li>
+
+    <li><div class="num">02</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=1075957949334&amp;skuId=6299822751313">杨长顺维修家 UV胶 尾插固定 透明 2 支</a></div><div class="price">¥18.00<small>原 19</small></div></div>
+      <div class="use"><p><i>用途</i>尾插、摄像头、排线座的固定与加固，3 秒表干。</p>
+      <p><i>用法</i>先清油污，牙签点极少量，摆正后照灯 30 秒；别涂到金手指和按键缝。作用:固定、保护、隔离线束</p></div>
+      <div class="link">id=1075957949334</div></div></li>
+
+    <li><div class="num">03</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=746990998177&amp;skuId=5148905428872">杨长顺维修家 焊锡丝 0.6 高纯度 50g</a></div><div class="price">¥13.96<small>原 14.1</small></div></div>
+      <div class="use"><p><i>用途</i>主板补焊、飞线、小焊盘焊接；0.6mm 适合密脚与细焊点。</p>
+      <p><i>用法</i>烙铁 320–350℃，先上助焊剂；锡丝送到焊点、由烙铁头带走，别怼烙铁头。</p></div>
+      <div class="link">id=746990998177</div></div></li>
+
+    <li><div class="num">04</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=746027499384&amp;skuId=5313504698239">杨长顺维修家 免清洗助焊剂 一支</a></div><div class="price">¥9.80<small>原 18.8</small></div></div>
+      <div class="use"><p><i>用途</i>去氧化、改善润湿，拆焊和补焊前必涂。</p>
+      <p><i>用法</i>棉签薄涂一层，宁少勿多；残胶可留，要求干净再用洗板水擦。帮助焊盘上锡</p></div>
+      <div class="link">id=746027499384</div></div></li>
+
+    <li><div class="num">05</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=745260374694&amp;skuId=5141631757487">杨长顺维修家 吸锡带 0.06 一卷</a></div><div class="price">¥7.80<small>原 8.8</small></div></div>
+      <div class="use"><p><i>用途</i>拆 IC、清焊盘余锡、把焊点拖平。</p>
+      <p><i>用法</i>上助焊剂，烙铁压住锡带单向拖；吸满一段剪掉换新。</p></div>
+      <div class="link">id=745260374694</div></div></li>
+
+    <li><div class="num">06</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=636705410383&amp;skuId=4559954060079">高精密防静电镊子 六件套（送收纳盒）</a></div><div class="price">¥25.80<small>原 28.8</small></div></div>
+      <div class="use"><p><i>用途</i>夹贴片元件、排线、屏蔽罩；防静电避免击穿芯片。</p>
+      <p><i>用法</i>弯头夹贴片、直头夹排线；BGA 与柔性排线别硬夹。</p></div>
+      <div class="link">id=636705410383</div></div></li>
+
+    <li><div class="num">07</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=881179335637&amp;skuId=5889897535377">世达 电子剪切钳 4寸 70631</a></div><div class="price">¥28.60</div></div>
+      <div class="use"><p><i>用途</i>剪元件引脚、细线、飞线，刃口平齐不崩板。</p>
+      <p><i>用法</i>刃面贴板垂直下剪，剪完再松手；只剪铜锡，不剪钢丝和扎带。</p></div>
+      <div class="link">id=881179335637</div></div></li>
+
+    <li><div class="num">08</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=1004583368654&amp;skuId=5995186121866">T812 数显焊台＋热风枪套装（T845 标配）</a></div><div class="price">¥408.00</div></div>
+      <div class="use"><p><i>用途</i>焊接与拆焊主力：烙铁焊小件，热风吹贴片、BGA、屏蔽罩。</p>
+      <p><i>用法</i>烙铁 330–380℃；热风 350–400℃、中低风量绕圈吹，件松动就夹走。</p></div>
+      <div class="link">id=1004583368654</div></div></li>
+
+    <li><div class="num">09</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=536029902991&amp;skuId=4639691152132">绿林 剥线钳 7寸 电工专用</a></div><div class="price">¥5.31<small>原 6.9</small></div></div>
+      <div class="use"><p><i>用途</i>剥电线皮、剪线、局部压接。</p>
+      <p><i>用法</i>按线径选孔位，轻夹转一圈再拉；细线用最内侧孔，剥前确认断电。</p></div>
+      <div class="link">id=536029902991</div></div></li>
+
+    <li><div class="num">10</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=1067271845933&amp;skuId=6279978311386">耐高温布基胶带 2cm×15M 黑色</a><span class="tag">线束</span></div><div class="price">¥3.28</div></div>
+      <div class="use"><p><i>用途</i>线束缠绕、绝缘包扎、消除车体摩擦异响，发动机舱这类高温位置也能用。</p>
+      <p><i>用法</i>1/2 半叠绕缠紧，末端反折压平；粘面前先除油除尘，天冷先用手捂热再贴。</p></div>
+      <div class="link">id=1067271845933</div></div></li>
+
+    <li><div class="num">11</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=852648366445&amp;skuId=5699158737808">硅胶隔热垫 维修台垫 350×250</a></div><div class="price">¥14.22<small>原 18</small></div></div>
+      <div class="use"><p><i>用途</i>耐高温工作台面，防烫台、防静电、小件不乱滚。</p>
+      <p><i>用法</i>铺在热风作业区下方，烙铁头可直接搁放；收工酒精擦。</p></div>
+      <div class="link">id=852648366445</div></div></li>
+
+    <li><div class="num">12</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=1079789207180&amp;skuId=6298571362954">正点原子 DM40A 万用表 示波信号三合一</a></div><div class="price">¥465.00<small>原 470</small></div></div>
+      <div class="use"><p><i>用途</i>测电压、电阻、通断、电容，兼做简易示波与信号源。</p>
+      <p><i>用法</i>测通断先用蜂鸣档并断电；电压并联、电流串联；示波探头接地夹先接参考地。</p></div>
+      <div class="link">id=1079789207180</div></div></li>
+  </ol>
+
+  <div class="divider">— 拆修 · 取出 · 修复 —</div>
+  <ol>
+    <li><div class="num">13</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=937954529955&amp;skuId=5832618697559">绿林 断丝取出器 镀钛五件装</a><span class="tag">取出</span></div><div class="price">¥15.90<small>原 23.38</small></div></div>
+      <div class="use"><p><i>用途</i>取出断在孔里的螺丝、滑牙或锈死的螺钉。</p>
+      <p><i>用法</i>中心冲定位→麻花钻打孔→小一号取出器反牙旋入，逆时针拧出。</p></div>
+      <div class="link">id=937954529955</div></div></li>
+
+    <li><div class="num">14</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=557061845116&amp;skuId=5629448780134">绿林 含钴麻花钻头 13件套</a><span class="tag">修复打孔</span></div><div class="price">¥23.90<small>原 29.87</small></div></div>
+      <div class="use"><p><i>用途</i>钻钢、不锈钢、铝、塑料；断丝取出前打孔。</p>
+      <p><i>用法</i>先打中心孔，低速大扭矩加切削液，钻头保持垂直；不锈钢别空转磨刃。</p></div>
+      <div class="link">id=557061845116</div></div></li>
+
+    <li><div class="num">15</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=684158978832&amp;skuId=4887361628894">手用丝锥扳手 T型可调攻牙器 M1-M8</a><span class="tag">修复螺纹</span></div><div class="price">¥10.70<small>原 13</small></div></div>
+      <div class="use"><p><i>用途</i>夹持丝锥手动攻丝，修滑牙、补螺纹。</p>
+      <p><i>用法</i>丝锥垂直对孔，转 1/2 圈退 1/4 圈断屑，全程加攻丝油。</p></div>
+      <div class="link">id=684158978832</div></div></li>
+
+    <li><div class="num">16</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=521396343301&amp;skuId=6148385880128">博世 GSB 12V-31 无刷冲击钻 单电2.0Ah</a><span class="tag">拆装动力</span></div><div class="price">¥466.00<small>原 618</small></div></div>
+      <div class="use"><p><i>用途</i>钻孔、拧螺丝、轻量冲击打砖墙，拆装现场的动力源。</p>
+      <p><i>用法</i>钻档配麻花钻、螺丝档配批头并用扭矩环限力，冲击档只对砖墙。</p></div>
+      <div class="link">id=521396343301</div></div></li>
+  </ol>
+
+  <h2 class="sec-m">机械装配 <span class="count">12 件 · ¥437.58</span></h2>
+  <ol>
+    <li><div class="num">01</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=611309468987&amp;skuId=4309954361169">螺丝胶 262 高强度 红色 50g</a></div><div class="price">¥7.20<small>原 10</small></div></div>
+      <div class="use"><p><i>用途</i>M20 以下螺纹的永久锁固，耐油耐温，防震松。</p>
+      <p><i>用法</i>清洁螺纹去油，滴 2–3 滴填满啮合段；24 小时全固化，要拆得加热 200℃ 以上。</p></div>
+      <div class="link">id=611309468987</div></div></li>
+
+    <li><div class="num">02</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=611309468987&amp;skuId=4309954361165">螺丝胶 242 中强度 浅蓝 50g</a></div><div class="price">¥7.20<small>原 10</small></div></div>
+      <div class="use"><p><i>用途</i>可拆卸锁固，小螺丝、常拆件的防松。</p>
+      <p><i>用法</i>滴在啮合处直接装，手工具就能拆；别接触 ABS/亚克力，厌氧胶会腐蚀部分塑料。</p></div>
+      <div class="link">id=611309468987</div></div></li>
+
+    <li><div class="num">03</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=42353165903&amp;skuId=4919629828429">零件收纳盒 18格透明 20×14.8×2.7</a></div><div class="price">¥7.48<small>原 8.8</small></div></div>
+      <div class="use"><p><i>用途</i>螺钉、贴片、端子、小配件分类收纳，通用件。</p>
+      <p><i>用法</i>按规格一格外一类，常用件放外层；别装液体和强磁。</p></div>
+      <div class="link">id=42353165903</div></div></li>
+
+    <li><div class="num">04</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=890886391726&amp;skuId=5737232248135">1/4 六角柄机用丝锥 6542 直槽 M2.5-M10 七支</a></div><div class="price">¥79.00</div></div>
+      <div class="use"><p><i>用途</i>机攻内螺纹，配手电钻、台钻或攻丝机用。</p>
+      <p><i>用法</i>垂直进给、低速（钢 100–300rpm），加切削油，攻到位反转退出。</p></div>
+      <div class="link">id=890886391726</div></div></li>
+
+    <li><div class="num">05</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=604639572579&amp;skuId=4921511625224">WEILIGU 十字一字螺丝刀 3×100 两支</a></div><div class="price">¥5.00</div></div>
+      <div class="use"><p><i>用途</i>小螺丝拆装，强磁吸螺钉、长杆够深孔。</p>
+      <p><i>用法</i>刀头与槽口完全贴合再发力；拧紧最后半圈靠手感。</p></div>
+      <div class="link">id=604639572579</div></div></li>
+
+    <li><div class="num">06</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=1071922312952&amp;skuId=6126727056688">绿林 彩虹内六角 S2 批头 110mm 八支</a></div><div class="price">¥32.90<small>原 41.12</small></div></div>
+      <div class="use"><p><i>用途</i>内六角螺丝拆装，配手电钻、电动螺丝刀。</p>
+      <p><i>用法</i>批头插到底再起转，低速起步；拧到位前手动收力。</p></div>
+      <div class="link">id=1071922312952</div></div></li>
+
+    <li><div class="num">07</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=1069335441387&amp;skuId=6282796463134">绿林 144件专业工具套装</a></div><div class="price">¥140.00<small>补贴后 119</small></div></div>
+      <div class="use"><p><i>用途</i>工位与家用通用拆装，含套筒、批头、钳、锤、卷尺。</p>
+      <p><i>用法</i>大扭矩用套筒配棘轮，小空间用批头；用完按位归位。</p></div>
+      <div class="link">id=1069335441387</div></div></li>
+
+    <li><div class="num">08</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=693352516892&amp;skuId=5357662351265">绿林 数显游标卡尺 0-150mm</a></div><div class="price">¥79.90<small>原 80.9</small></div></div>
+      <div class="use"><p><i>用途</i>测外径、内径、深度、台阶差，装配前尺寸核对。</p>
+      <p><i>用法</i>先合爪归零；轻合量爪不压紧；测内径用上爪，测深用尾杆插到底。</p></div>
+      <div class="link">id=693352516892</div></div></li>
+
+    <li><div class="num">09</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=641768884051&amp;skuId=4902638730015">1/4 批头套筒 T型加长扳手 6.35mm 两件</a></div><div class="price">¥29.00<small>原 31</small></div></div>
+      <div class="use"><p><i>用途</i>深孔、边角的六角螺栓拆装，T 柄可双手施力。</p>
+      <p><i>用法</i>套筒完全套正再转，歪着拧会啃角；别接延长杆硬撬。</p></div>
+      <div class="link">id=641768884051</div></div></li>
+
+    <li><div class="num">10</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=655715404414&amp;skuId=4911805019793">WEILIGU 强磁梅花风批头 T5-T40 十二支</a></div><div class="price">¥33.30<small>原 36.3</small></div></div>
+      <div class="use"><p><i>用途</i>TORX 梅花螺丝拆装，家电、汽车内饰、电子设备通用。</p>
+      <p><i>用法</i>尺寸必须严丝合缝；电动工具低速起步，滑牙后基本只能钻掉。</p></div>
+      <div class="link">id=655715404414</div></div></li>
+
+    <li><div class="num">11</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=643668439477&amp;skuId=5189129424406">橡胶锤 钢管手柄 40mm</a></div><div class="price">¥11.80<small>原 12.8</small></div></div>
+      <div class="use"><p><i>用途</i>敲击定位、装榫、瓷砖找平，不伤工件表面。</p>
+      <p><i>用法</i>垂直敲、力从手腕送，连敲轻击比抡一下准。</p></div>
+      <div class="link">id=643668439477</div></div></li>
+
+    <li><div class="num">12</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=643668439477&amp;skuId=4625561256318">橡胶锤 钢管手柄 25mm</a></div><div class="price">¥4.80<small>原 5.8</small></div></div>
+      <div class="use"><p><i>用途</i>小件轻敲、模具与表壳校位、装配微调。</p>
+      <p><i>用法</i>小幅度快点敲，用锤头正面不用侧面；敲塑料件先试力度。</p></div>
+      <div class="link">id=643668439477</div></div></li>
+  </ol>
+
+  <h2 class="sec-r">打磨翻新 <span class="count">6 件 · ¥110.62</span></h2>
+  <ol>
+    <li><div class="num">01</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=657215431230&amp;skuId=4913120579324">鹰牌耐水砂纸 120#–2000# 各2张</a></div><div class="price">¥13.49<small>原 13.9</small></div></div>
+      <div class="use"><p><i>用途</i>漆面、金属、文玩打磨，去划痕去氧化层，粗到细都在这套里。</p>
+      <p><i>用法</i>由粗到细逐级磨（120→2000），加水湿磨，每级磨到上一级痕迹消失再换。</p></div>
+      <div class="link">id=657215431230</div></div></li>
+
+    <li><div class="num">02</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=532652749754&amp;skuId=3953732467213">自动手摇自喷漆 银灰 加重装防锈</a></div><div class="price">¥6.90<small>原 6.91</small></div></div>
+      <div class="use"><p><i>用途</i>金属件翻新、补漆、防锈打底。</p>
+      <p><i>用法</i>摇匀一分钟，距 20–25cm 薄喷，3–4 遍每遍隔 10 分钟；先除锈除油。</p></div>
+      <div class="link">id=532652749754</div></div></li>
+
+    <li><div class="num">03</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=646132651680&amp;skuId=5151008314857">美纹纸和纸胶带 2.4cm×14M 五卷</a></div><div class="price">¥7.63<small>原 8.8</small></div></div>
+      <div class="use"><p><i>用途</i>喷漆遮蔽、分色界线、临时固定与标记。</p>
+      <p><i>用法</i>贴边压实防渗漆；喷完趁漆半干撕掉，成膜再撕会带漆边。</p></div>
+      <div class="link">id=646132651680</div></div></li>
+
+    <li><div class="num">04</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=561848671265&amp;skuId=5871996132164">绿林 6寸锉刀四件套 T12高碳钢</a><span class="tag">整形</span></div><div class="price">¥29.90</div></div>
+      <div class="use"><p><i>用途</i>修整边棱、槽口、孔口和焊点余料，平锉、半圆锉、三角锉、圆锉四把一套。</p>
+      <p><i>用法</i>单向推锉、回程不压，粗修再细修；顺齿用钢丝刷清屑，别敲击也别泡水。</p></div>
+      <div class="link">id=561848671265</div></div></li>
+
+    <li><div class="num">05</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=569988676034&amp;skuId=6133043863091">绿林 舒适型修边刀（去毛刺 BS1010）</a><span class="tag">去毛刺</span></div><div class="price">¥18.90</div></div>
+      <div class="use"><p><i>用途</i>去毛刺、修边、倒角，塑料、铝、铜件切口刮平。</p>
+      <p><i>用法</i>刃口贴边、沿一个方向轻推，力小多遍；来回刮会把刃口刮卷。</p></div>
+      <div class="link">id=569988676034</div></div></li>
+
+    <li><div class="num">06</div><div class="body">
+      <div class="row1"><div class="name"><a href="https://item.taobao.com/item.htm?id=569988676034&amp;skuId=3672437041221">绿林 替换刀片 BS1018 一盒 10 片</a><span class="tag">耗材</span></div><div class="price">¥33.80<small>折 3.4/片</small></div></div>
+      <div class="use"><p><i>用途</i>修边刀的替换刃，钝了就换，不用换整把刀。</p>
+      <p><i>用法</i>松开夹头换片，装回先试刮一小段；废片用胶带包住再丢。</p></div>
+      <div class="link">id=569988676034</div></div></li>
+  </ol>
+
+  <div class="sum">
+    <table>
+      <tr><td>维修类（含拆修组 4 件）</td><td class="r">16 件 · ¥1524.98</td></tr>
+      <tr><td>机械装配</td><td class="r">12 件 · ¥437.58</td></tr>
+      <tr><td>打磨翻新</td><td class="r">6 件 · ¥110.62</td></tr>
+      <tr class="total"><td>合计</td><td class="r">34 件 · ¥2073.18</td></tr>
+    </table>
+    <div class="hint">价格为购物车当前显示的券后／平台加补价，随活动与优惠券变化；144 件套装领政府补贴后约 ¥119。总价里 71% 集中在焊台、万用表、冲击钻三件。</div>
+  </div>
+
+  <div class="tip">
+    <b>归类与使用提醒</b>
+    <ul>
+      <li>断丝取出器、麻花钻头、丝锥扳手、博世冲击钻按「修复」主用途归在维修类的拆修组，装配时同样能用。</li>
+      <li>螺丝胶 262 与 242 别混用：262 基本等于焊死，242 可反复拆；塑料件、亚克力附近都不要点。</li>
+      <li>布基胶带归维修类：缠线束、做绝缘、垫防摩擦都靠它，和剥线钳是同一路活。</li>
+
+    </ul>
+  </div>
+</div>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  var slider = document.getElementById('fs');
+  var label = document.getElementById('fsv');
+  function apply() {
+    var z = parseInt(slider.value, 10) / 100;
+    wrap.style.zoom = z;
+    wrap.style.maxWidth = (880 / z) + 'px';
+    label.textContent = slider.value + '%';
+  }
+  slider.addEventListener('input', apply);
+  window.addEventListener('beforeprint', function () { wrap.style.zoom = 1; wrap.style.maxWidth = '880px'; });
+  window.addEventListener('afterprint', apply);
+  apply();
+})();
+</script>
+</body>
+</html>

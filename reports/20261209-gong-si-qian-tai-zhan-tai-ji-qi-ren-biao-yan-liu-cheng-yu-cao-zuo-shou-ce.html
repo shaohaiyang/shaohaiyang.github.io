@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>展台机器人表演流程与操作手册 v1.0</title>
+<style>
+  :root{
+    --ink:#1b2430;
+    --sub:#5b6b7d;
+    --line:#dfe5ec;
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --brand:#1f5fbf;
+    --brand-soft:#eaf1fd;
+    --warn:#c2410c;
+    --warn-soft:#fff3e8;
+    --danger:#b91c1c;
+    --danger-soft:#fdecec;
+    --ok:#15803d;
+    --ok-soft:#eaf7ee;
+    --purple:#6d28d9;
+    --purple-soft:#f3edff;
+    --teal:#0f766e;
+    --teal-soft:#e7f6f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif;
+    font-size:14px;line-height:1.65}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+  header.hero{background:linear-gradient(135deg,#12386f,#1f5fbf 55%,#2c7ad6);
+    color:#fff;border-radius:16px;padding:30px 34px;box-shadow:0 8px 24px rgba(31,95,191,.18)}
+  header.hero h1{margin:0 0 8px;font-size:29px;letter-spacing:.5px}
+  header.hero p{margin:0;opacity:.92;font-size:14px}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    padding:4px 11px;border-radius:99px;font-size:12px}
+  h2{font-size:20px;margin:34px 0 14px;padding-left:12px;border-left:4px solid var(--brand)}
+  h3{font-size:16px;margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:0 2px 8px rgba(20,40,70,.04)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .role{border-top:4px solid var(--brand)}
+  .role.b{border-top-color:var(--teal)}
+  .role h3 span{font-size:12px;color:#fff;background:var(--brand);
+    padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:2px}
+  .role.b h3 span{background:var(--teal)}
+  ul{margin:6px 0 0;padding-left:20px}
+  li{margin:4px 0}
+  .rule{background:var(--warn-soft);border:1px solid #f6cfae;border-radius:10px;
+    padding:14px 18px;color:#7c2d12}
+  .rule b{color:var(--warn)}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+  th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+  th{background:#eef3fa;color:#29405e;font-weight:700;white-space:nowrap}
+  tr:nth-child(even) td{background:#fbfcfe}
+  .scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+  .scroll table{border:0}
+  .robot-card{background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;border-top:4px solid var(--brand)}
+  .robot-card .name{font-size:17px;font-weight:800;margin-bottom:2px}
+  .robot-card .sub{font-size:12px;color:var(--sub);margin-bottom:10px}
+  .kv{margin:5px 0;font-size:13px}
+  .kv b{display:inline-block;min-width:56px;color:var(--sub);font-weight:600}
+  code{background:#eef2f7;border:1px solid #dce3ec;border-radius:4px;
+    padding:1px 5px;font-family:Consolas,"Courier New",monospace;font-size:12px;color:#1e3a5f}
+  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;margin-right:5px;font-weight:700}
+  .b-blue{background:var(--brand-soft);color:var(--brand)}
+  .b-teal{background:var(--teal-soft);color:var(--teal)}
+  .b-purple{background:var(--purple-soft);color:var(--purple)}
+  .b-orange{background:var(--warn-soft);color:var(--warn)}
+  .b-red{background:var(--danger-soft);color:var(--danger)}
+  .b-green{background:var(--ok-soft);color:var(--ok)}
+  .note{background:var(--warn-soft);border-left:4px solid var(--warn);
+    padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px;color:#7c2d12}
+  .danger{background:var(--danger-soft);border-left:4px solid var(--danger);
+    padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;color:#991b1b;font-size:13px}
+  .ok{background:var(--ok-soft);border-left:4px solid var(--ok);
+    padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;color:#166534;font-size:13px}
+  .tl{list-style:none;padding:0;margin:0}
+  .tl li{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:8px 0;
+    border-bottom:1px dashed var(--line)}
+  .tl li:last-child{border-bottom:0}
+  .tl .t{font-weight:800;color:var(--brand);font-size:13px}
+  .phase{font-weight:800;color:#fff;background:var(--brand);padding:2px 8px;
+    border-radius:5px;font-size:12px;margin-right:6px}
+  .phase.b{background:var(--teal)}
+  .phase.c{background:var(--purple)}
+  footer{margin-top:40px;text-align:center;color:var(--sub);font-size:12px}
+  .printbar{position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:12px 0 0}
+  button{background:var(--brand);color:#fff;border:0;border-radius:8px;
+    padding:9px 18px;font-size:13px;cursor:pointer;font-family:inherit}
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    header.hero{box-shadow:none;border-radius:0}
+    .printbar{display:none}
+    h2{page-break-after:avoid}
+    .robot-card,table{page-break-inside:avoid}
+    .card{box-shadow:none}
+  }
+  @media(max-width:860px){
+    .grid2,.grid3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>展台机器人表演流程与操作手册</h1>
+  <p>2 人控 6 机 · 客户参观场次版 · v1.0（2026-12-10）　依据《机器人和狗的操作.xlsb.xlsx》原始按键记录整理</p>
+  <div class="tags">
+    <span class="tag">完整轮次 20 分钟</span>
+    <span class="tag">精简轮次 10 分钟</span>
+    <span class="tag">A 主讲+App / B 手柄+场务</span>
+    <span class="tag">可打印 · 可投屏</span>
+  </div>
+</header>
+
+<h2>一、核心打法：别让 6 台机器人同时演</h2>
+<div class="card">
+  <p style="margin:0 0 10px">两个人盯 6 台机器，同时全开必然翻车。用 <b>"静态待机 + 单点主角轮换"</b>：非主角的机器人保持站立/趴好待机，一次只推一台上台，演完立即退回待机。</p>
+  <div class="grid2">
+    <div class="card role">
+      <h3>操作员 A · 主讲 / App 主控 <span>手机端</span></h3>
+      <ul>
+        <li>全程讲解报幕，控制节奏和围观动线</li>
+        <li>操作 <b>手机 App 类</b>：yushu Go2、qiyuan Q1、songyan小布米、yuejiang X1 的牵引/跟随</li>
+        <li>邀请客户上手、引导拍照时机</li>
+        <li>手边固定放 1 台已联网手机，不用来回换设备</li>
+      </ul>
+    </div>
+    <div class="card role b">
+      <h3>操作员 B · 手柄主控 / 场务 <span>手柄端</span></h3>
+      <ul>
+        <li>操作 <b>手柄类</b>：yuejiang X1、zhiyuan D1 Pro、宇数手柄版</li>
+        <li>负责全部开机、配对、BGM、清场、关机</li>
+        <li>盯电量、盯安全距离、盯qiyuan姿势</li>
+        <li>手柄提前按设备分好，贴标签，不混用</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">人员—设备对应表（谁操控哪几台）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:110px">负责人</th><th style="width:80px">台数</th><th>全程独立操控</th><th>协控 / 附加职责</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>操作员 A</b><br><span class="badge b-blue">手机 App</span></td>
+        <td><b>3 台</b></td>
+        <td>① yushu Go2 air（yushuGo）<br>② qiyuan Q1（App + 语音）<br>③ songyan小布米（App）</td>
+        <td>协控yuejiang X1 的 App 部分：牵引 / 跟随 / 动作库 / 趴下<br>外加：全程讲解报幕、邀请客户互动、手边固定 1 台已联网手机</td>
+      </tr>
+      <tr>
+        <td><b>操作员 B</b><br><span class="badge b-teal">手柄</span></td>
+        <td><b>2 台</b></td>
+        <td>① zhiyuan D1 Pro（手柄特技）<br>② 宇数机器人·手柄版（鼓掌 / 舞蹈）</td>
+        <td>协控yuejiang X1 的手柄部分：跳舞 / 跳跃 / 打招呼 / 摔倒恢复<br>备用：gaoqing Mini Pi（原表多出的那台）<br>外加：全部 6 台的开关机、配对、BGM、清场、安全、关机归位</td>
+      </tr>
+      <tr>
+        <td colspan="2"><b>共管 1 台</b></td>
+        <td colspan="2"><b>yuejiang Rover X1</b> —— A 管 App（牵引/跟随），B 管手柄（跳舞/空翻）。<b>全场唯一的交接点</b>：A 喊"切跟随 / 切牵引"，B 保持手柄待命不再按；A 喊"跳舞"，B 接手。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">数字看着不均衡（A 3 台 vs B 2 台），但 B 扛了全部开关机、清场和安全管理，A 扛了全程讲解——工作量是平的。yuejiang X1 是唯一需要两人打配合的机器，开场彩排必须专门练这一段的交接口令。</div>
+
+  <div class="rule" style="margin-top:14px">
+    <b>三条铁律：</b>
+    ① qiyuan全程保持站立，绝不当客户面演"起身"和"折叠关机"；
+    ② 宇数手柄版只做原地动作，禁止走跑（走路震楼）；
+    ③ 任何空翻/前扑/倒立前，B 必须先清出 2 米安全圈。
+  </div>
+</div>
+
+<h2>二、机器人速查卡（按键照抄原表）</h2>
+<div class="grid3">
+
+  <div class="robot-card" style="border-top-color:var(--purple)">
+    <div class="name">yuejiang Rover X1（小影）</div>
+    <div class="sub"><span class="badge b-purple">手柄+App</span><span class="badge b-green">互动主力</span></div>
+    <div class="kv"><b>看家</b>BGM 跳舞、前空翻、人形跟随、牵绳模式</div>
+    <div class="kv"><b>手柄</b><code>RT+↓</code>跳舞 <code>RT+→</code>跳跃 <code>RT+↑</code>打招呼 <code>RT+Y</code>摔倒恢复</div>
+    <div class="kv"><b>开机</b>电源短按1s→长按5s，等约30s站立；先按 <code>LT+B</code> 判断姿势</div>
+    <div class="kv"><b>App</b>登录 <b>INFFNI ROVER</b> → 遥控中心 → 行走模式 / 趴下 / <b>动作库</b> / <b>牵引</b> / <b>跟随</b> / 奔跑 / 越障</div>
+    <div class="kv"><b>收场</b>长按 <code>5秒 LT+B</code> 回退姿态 → 关机（短按电源1次，再长按至腿灯黄灯亮松手）</div>
+  </div>
+
+  <div class="robot-card" style="border-top-color:var(--brand)">
+    <div class="name">zhiyuan D1 Pro</div>
+    <div class="sub"><span class="badge b-blue">手柄</span><span class="badge b-orange">特技担当</span></div>
+    <div class="kv"><b>看家</b>前空翻（原表记"后空翻"）、向前跳、向上跳、打招呼、双腿站立</div>
+    <div class="kv"><b>配对</b>手柄 USB 插机器人 → 开机短按1s长按5s → <b>长按手柄中间白键</b>至白灯常亮+震动</div>
+    <div class="kv"><b>特技</b>先 <code>start+back</code> 进特技模式<br><code>RB+A</code>向上跳 <code>RB+X</code>向前跳<br><code>RB+B</code>后空翻（客户说的"前空翻"）<br><code>RB+Y</code>打招呼 <code>LB+A</code>双腿站立</div>
+    <div class="kv"><b>收场</b><code>LB+X</code>阻尼 → <code>LB+RB</code>趴下 → 关机</div>
+    <div class="note">原表"常规模式/原地模式"两栏是空的，别在这两个模式里找动作。</div>
+  </div>
+
+  <div class="robot-card" style="border-top-color:var(--teal)">
+    <div class="name">yushu Go2 air</div>
+    <div class="sub"><span class="badge b-teal">App</span><span class="badge b-green">萌系拍照点</span></div>
+    <div class="kv"><b>看家</b>跳舞、前扑、倒立、比心、拜年（最灵活）</div>
+    <div class="kv"><b>开机</b>腹部朝下四肢对折趴好，电池开关朝上插入 → 短按1s长按5s → 等约30s站立</div>
+    <div class="kv"><b>App</b>手机装 <b>yushuGo</b> → 找到 Go 连接 → AP 直连（推荐，自动生成密码）→ 点 GO! 操控</div>
+    <div class="kv"><b>操控</b>左摇杆前后左右 / 右摇杆左右旋转</div>
+    <div class="kv"><b>收场</b>点趴下键 → 等趴好 → 短按1s长按5s关机 → 提上支架</div>
+    <div class="note">左摇杆失效 = 开了避障，关界面右上角瞄准图标。跳舞务必留足空间。</div>
+  </div>
+
+  <div class="robot-card" style="border-top-color:var(--purple)">
+    <div class="name">qiyuan Q1（启仔）</div>
+    <div class="sub"><span class="badge b-purple">语音+App</span><span class="badge b-orange">姿势雷区</span></div>
+    <div class="kv"><b>看家</b>开机即可语音互动、话唠、手牵手、动作库丰富</div>
+    <div class="kv"><b>开机</b>摆成折叠/躺下姿态 → 短按1s长按5s → App 联网 → 点"站起"或喊"启仔启仔，站起来"</div>
+    <div class="kv"><b>语音</b>"启仔启仔，进入折叠姿态" / "启仔启仔，关机"（强制关机=长按电源10s）</div>
+    <div class="kv"><b>收场</b>标准：喊折叠 → 动作完成后短按1s长按5s；或语音关机</div>
+    <div class="danger">起身和折叠关机姿势难看。<b>提前站好，关机移到幕后</b>，电量低于 50% 就别排进场次。</div>
+  </div>
+
+  <div class="robot-card" style="border-top-color:var(--brand)">
+    <div class="name">songyan 小布米</div>
+    <div class="sub"><span class="badge b-blue">App</span><span class="badge b-orange">待挖新玩法</span></div>
+    <div class="kv"><b>看家</b>跳舞、图像识别（其余特色少）</div>
+    <div class="kv"><b>开机</b>摆折叠/躺下姿态 → 短按1s长按5s → App 联网 → 点"站起"</div>
+    <div class="kv"><b>操控</b>左摇杆前后左右 / 右摇杆左右旋转</div>
+    <div class="kv"><b>收场</b>点收纳键 → 等收纳完成 → 短按1s长按5s关机 → 提上支架</div>
+    <div class="ok"><b>建议新玩法：</b>① 图像识别"猜猜看"——客户出示手机/工牌/产品，识别后播报或跳舞回应；② 跟跳 PK——客户做动作，布米模仿；③ 入口迎宾岗——识别到人靠近就跳舞问候。</div>
+  </div>
+
+  <div class="robot-card" style="border-top-color:var(--danger)">
+    <div class="name">宇数机器人（手柄版 · 最贵那台）</div>
+    <div class="sub"><span class="badge b-red">只做原地</span><span class="badge b-orange">压轴</span></div>
+    <div class="kv"><b>看家</b>鼓掌、查尔斯舞/各类舞蹈、握手、飞吻、挥手</div>
+    <div class="kv"><b>开机</b>短按1s长按5s → 等约30s站立 → 先按 <code>L2+B</code> 判断姿势</div>
+    <div class="kv"><b>互动</b><code>SELECT+A</code>握手 <code>SELECT+Y</code>高举挥手 <code>双击Y</code>胸前挥手 <code>双击X</code>飞吻 <code>双击A</code>鼓掌</div>
+    <div class="kv"><b>舞蹈</b>先长按 <code>5秒 R1+B</code> 进舞蹈模式；<code>R1+↑</code>舞蹈1 <code>R1+←</code>舞蹈2 <code>R1+→</code>舞蹈3；<code>双击START</code>紧急停舞</div>
+    <div class="kv"><b>收场</b>回退姿态：座椅 <code>长按5秒 L2+←</code> / 蹲姿 <code>长按5秒 L2+A</code> → 关机</div>
+    <div class="danger">走路"震楼"。<b>全程禁止走跑/越障演示</b>，只做原地鼓掌+舞蹈，放在远离玻璃和灯架的实心地砖上。</div>
+  </div>
+
+</div>
+
+<div class="note" style="margin-top:16px">
+  <b>表里还有一台你没提到的设备：gaoqing Mini Pi。</b>手柄 USB 插入 → 开机 → 长按中间白键配对；<code>LT+RT+Start</code> 起立，<code>LT+RT+LB</code> 解锁关节/结束演示。客户问起或临时凑数可用。<br>
+  <b>需要现场核实 4 件事：</b>① D1 Pro 到底是前空翻还是后空翻（原表写"后空翻 RB+B"，你的描述是前空翻）；② 你说的"罗技遥控器"原表里只写"手柄"，是不是同一个；③ qiyuan和小布米的 App 名称原表为空；④ "查尔斯舞"对应哪段舞蹈，需现场试一遍确认。
+</div>
+
+<h2>三、开场前准备时间轴（T-35 到 T-0）</h2>
+<div class="card">
+  <ul class="tl">
+    <li><span class="t">T-35</span><span><span class="phase b">B</span>全部查电量；<b>qiyuan电量必须 ≥50%</b>，否则直接换机或改静态展品</span></li>
+    <li><span class="t">T-32</span><span><span class="phase b">B</span><b>qiyuan开机</b>：摆折叠 → 短按1s长按5s → A 用 App 联网 → 点"站起"。<b>站好后全程不动</b></span></li>
+    <li><span class="t">T-28</span><span><span class="phase b">B</span><b>小布米开机</b>：摆折叠 → 开机 → 联网 → 点"站起"</span></li>
+    <li><span class="t">T-25</span><span><span class="phase b">B</span><b>Go2 开机</b>：腹部朝下四肢对折趴好 → 电池开关朝上 → 开机 → 等30s站立 → A 用 yushuGo 以 AP 直连连上</span></li>
+    <li><span class="t">T-20</span><span><span class="phase b">B</span><b>yuejiang X1 开机</b>：开机等30s站立 → <code>LT+B</code> 判断姿势 → A 登录 INFFNI ROVER 连上</span></li>
+    <li><span class="t">T-15</span><span><span class="phase b">B</span><b>zhiyuan D1 Pro 开机</b>：手柄 USB 插机器人 → 开机 → 长按白键配对至白灯常亮+震动 → <code>start+back</code> 进特技模式待命</span></li>
+    <li><span class="t">T-12</span><span><span class="phase b">B</span><b>宇数手柄版开机</b>：开机等30s → <code>L2+B</code> 判断姿势 → <code>长按5秒 R1+B</code> 进舞蹈模式待命</span></li>
+    <li><span class="t">T-10</span><span><span class="phase">A</span>逐个确认 4 台 App 在线；把 BGM 拷好、蓝牙音箱就位、手机关弹通知</span></li>
+    <li><span class="t">T-8</span><span><span class="phase b">B</span>半圆形摆位：主角区在前，待机区在两侧；<b>宇数手柄版放最后排实心地砖</b></span></li>
+    <li><span class="t">T-5</span><span><span class="phase c">A+B</span>静默彩排：每台各跑 1 个关键动作，确认按键/App 响应；<b>不面对客户演</b></span></li>
+    <li><span class="t">T-0</span><span><span class="phase">A</span>开场迎宾。B 退到侧场待命，手边放手柄和电源</span></li>
+  </ul>
+</div>
+
+<h2>四、完整轮次 Run of Show（20 分钟）</h2>
+<div class="scroll">
+<table>
+  <thead><tr>
+    <th style="width:78px">时间</th><th style="width:100px">环节</th><th style="width:130px">主角</th>
+    <th>关键动作</th><th style="width:170px">操作员 A</th><th style="width:170px">操作员 B</th>
+  </tr></thead>
+  <tbody>
+    <tr><td>0:00–2:00</td><td>迎宾暖场</td><td>全员待机<br>qiyuan发声</td>
+      <td>全员站立/趴好待机；qiyuan语音问候自然破冰</td>
+      <td>开场欢迎，引导客户围成半圈，说明接下来会轮流上场</td>
+      <td>快速巡检 6 机在线状态，音箱音量试好</td></tr>
+    <tr><td>2:00–5:00</td><td>萌系开场</td><td>yushu Go2</td>
+      <td>跳舞 → 前扑 → 倒立 → <b>比心</b> → <b>拜年</b></td>
+      <td>App 主控，逐项报幕；比心/拜年时喊"来，合影了"</td>
+      <td>清场，留出 2 米；举手机帮客户拍合影</td></tr>
+    <tr><td>5:00–8:00</td><td>特技担当</td><td>zhiyuan D1 Pro</td>
+      <td><code>RB+Y</code>打招呼 → <code>RB+X</code>向前跳 → <code>RB+B</code>空翻 → <code>LB+A</code>双腿站立</td>
+      <td>讲解"这是特技模式"，空翻前提醒后退一步</td>
+      <td>手柄主控；空翻前确认身后无人、无展架</td></tr>
+    <tr><td>8:00–12:00</td><td>互动主场</td><td>yuejiang X1</td>
+      <td>BGM 跳舞 <code>RT+↓</code> → 前空翻/跳跃 <code>RT+→</code> → App 切<b>跟随</b> → 切<b>牵引</b>（牵绳）</td>
+      <td>邀请一位客户牵绳、另一位被跟随；这是全场参与感最强的环节</td>
+      <td>手柄主控跳舞/跳跃；A 喊切换时，你在 App 里点跟随/牵引；放 BGM</td></tr>
+    <tr><td>12:00–14:00</td><td>话唠互动</td><td>qiyuan Q1</td>
+      <td>语音对话 + 手牵手 + 动作库随机挑 2 个</td>
+      <td>语音互动，请客户牵手；不要触发起身</td>
+      <td>盯电量；发现姿势要变立即用语音压住；必要时把qiyuan往侧后方挪</td></tr>
+    <tr><td>14:00–16:00</td><td>创意环节</td><td>小布米</td>
+      <td>跳舞 → <b>图像识别猜猜看</b>（识别客户手机/工牌/产品）→ 跟跳 PK</td>
+      <td>请客户出题，把识别结果包装成互动笑点</td>
+      <td>递道具、控制客户与机器的距离；识别失败就切回跳舞救场</td></tr>
+    <tr><td>16:00–18:00</td><td>压轴静秀</td><td>宇数手柄版</td>
+      <td>舞蹈模式下 <code>双击A</code>鼓掌 → <code>R1+↑</code>舞蹈1 → <b>现场确认的"查尔斯舞"</b></td>
+      <td>报幕"最贵的一台，只做原地表演"；提醒客户别靠太近</td>
+      <td>手柄主控；<b>严禁走跑/越障</b>；<code>双击START</code>可紧急停舞</td></tr>
+    <tr><td>18:00–20:00</td><td>全家福</td><td>全员</td>
+      <td>Go2 拜年/比心 + 宇数鼓掌 + yuejiang打招呼 + qiyuan挥手</td>
+      <td>喊口令、排队形、组织大合影，顺势收尾引导参观</td>
+      <td>各机就位；<b>把qiyuan先移到幕后</b>，为关机做准备</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 style="margin-top:22px">精简轮次（10 分钟，客户停留短时用）</h3>
+<div class="scroll">
+<table>
+  <thead><tr><th style="width:78px">时间</th><th style="width:130px">主角</th><th>动作</th><th style="width:150px">A / B 分工</th></tr></thead>
+  <tbody>
+    <tr><td>0:00–1:00</td><td>全员</td><td>qiyuan语音迎宾，其余待机</td><td>A 开场 / B 巡检</td></tr>
+    <tr><td>1:00–3:30</td><td>yushu Go2</td><td>跳舞 → 比心 → 拜年（拍照）</td><td>A App 主控 / B 清场拍照</td></tr>
+    <tr><td>3:30–6:30</td><td>yuejiang X1</td><td>BGM 跳舞 → 前空翻 → 牵引/跟随</td><td>A 邀客户 / B 手柄+App 切换</td></tr>
+    <tr><td>6:30–8:00</td><td>qiyuan</td><td>语音互动 + 手牵手</td><td>A 对话 / B 盯姿势电量</td></tr>
+    <tr><td>8:00–10:00</td><td>全员</td><td>合影，比心+鼓掌+挥手</td><td>A 口令 / B 移qiyuan到幕后</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">精简版里 D1 Pro、小布米、宇数手柄版保持待机不演，客户点名再临时加 1–2 分钟。</div>
+
+<h2>五、收场与关机顺序</h2>
+<div class="card">
+  <ol>
+    <li><b>先挪qiyuan</b>：客户注意力转到合影时，B 把qiyuan移到幕后/屏风后 → 喊"启仔启仔，进入折叠姿态"，或语音关机 → 长按电源收尾。<b>别让客户看到折叠过程。</b></li>
+    <li><b>小布米</b>：App 点收纳键 → 等收纳完成 → 短按1s长按5s关机 → 提上支架。</li>
+    <li><b>Go2</b>：App 点趴下 → 等趴好 → 短按1s长按5s关机 → 提上支架。</li>
+    <li><b>yuejiang X1</b>：长按5秒 <code>LT+B</code> 回退 → 电源短按1次，再长按至腿灯黄灯亮松手。</li>
+    <li><b>zhiyuan D1 Pro</b>：<code>LB+X</code> 阻尼 → <code>LB+RB</code> 趴下 → 关机。</li>
+    <li><b>宇数手柄版</b>：座椅 <code>长按5秒 L2+←</code> / 蹲姿 <code>长按5秒 L2+A</code> → 关机。</li>
+    <li>全部上支架、充电线接好、手柄归位贴标签，填电量记录。</li>
+  </ol>
+</div>
+
+<h2>六、应急与坑点清单</h2>
+<div class="grid2">
+  <div class="card">
+    <h3>高频故障</h3>
+    <ul>
+      <li><b>左摇杆失效</b>：绝大多数是开了避障，关掉 App 界面右上角瞄准图标</li>
+      <li><b>手柄连不上</b>：重插 USB；长按中间白键到白灯常亮+手柄震动</li>
+      <li><b>qiyuan喊不动</b>：走近一点、降低背景音乐音量再喊；不行就用 App 点站起/折叠</li>
+      <li><b>跳舞撞人</b>：B 立即 <code>双击START</code>（宇数）或 App 急停；Go2 先清场再跳</li>
+      <li><b>客户围观太近</b>：A 口头请后退，B 用身体挡出安全线</li>
+      <li><b>空翻/前扑失误</b>：切回打招呼/鼓掌等低风险动作救场，别在原动作上硬试第二次</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>绝对不要做的事</h3>
+    <ul>
+      <li>不要让宇数手柄版走跑、越障（震楼 + 位移不可控）</li>
+      <li>不要当客户面让qiyuan起身、折叠、关机</li>
+      <li>不要在qiyuan电量低于 50% 时安排它出场</li>
+      <li>不要在 D1 Pro 空翻时让客户站在正后方</li>
+      <li>不要把两台手柄混着拿（yuejiang LT 系、宇数 L2 系、zhiyuan LB/RB 系完全不同）</li>
+      <li>不要在客户面前现查按键表——彩排时把按键贴到手柄背面</li>
+    </ul>
+  </div>
+</div>
+
+<div class="printbar"><button onclick="window.print()">打印 / 存为 PDF</button></div>
+
+<footer>依据《机器人和狗的操作.xlsb.xlsx》整理 · 待核实项已在正文标出 · 现场以实测为准</footer>
+
+</div>
+</body>
+</html>

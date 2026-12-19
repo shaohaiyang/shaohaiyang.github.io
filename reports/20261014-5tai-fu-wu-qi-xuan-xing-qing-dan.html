@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 台超融合服务器 + FW/LB 与网络设备选型清单</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb;
+    --blue:#2563eb; --green:#16a34a; --orange:#ea580c; --red:#dc2626; --purple:#7c3aed;
+  }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.65}
+  .wrap{max-width:1280px;margin:0 auto;padding:32px 20px 64px}
+  header{margin-bottom:20px}
+  h1{margin:0 0 8px;font-size:28px;letter-spacing:.3px}
+  .sub{color:var(--sub);font-size:13.5px}
+  .sub b{color:var(--ink)}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:20px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px rgba(31,41,55,.05);position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+  .kpi:nth-child(2)::before{background:var(--green)}
+  .kpi:nth-child(3)::before{background:var(--orange)}
+  .kpi:nth-child(4)::before{background:var(--purple)}
+  .kpi:nth-child(5)::before{background:#0891b2}
+  .kpi:nth-child(6)::before{background:#db2777}
+  .kpi-t{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .kpi-v{font-size:20px;font-weight:700;line-height:1.3}
+  .kpi-v small{font-size:11.5px;color:var(--sub);font-weight:500;margin-left:4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 6px 18px rgba(31,41,55,.05);margin-top:18px}
+  .card h2{margin:0 0 4px;font-size:17px}
+  .card .hint{color:var(--sub);font-size:12.5px;margin-bottom:14px}
+  .notice{border-left:4px solid var(--orange);background:#fff7ed;border-radius:10px;padding:12px 16px;font-size:13px;margin:14px 0}
+  .notice.red{border-left-color:var(--red);background:#fef2f2}
+  .notice.blue{border-left-color:var(--blue);background:#eff6ff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  th{font-size:12px;color:var(--sub);font-weight:600;background:#fafbfe;white-space:nowrap}
+  tbody tr:hover{background:#fafbff}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
+  .tag.blue{color:#1d4ed8;background:#dbeafe}
+  .tag.green{color:#166534;background:#dcfce7}
+  .tag.orange{color:#9a3412;background:#ffedd5}
+  .tag.red{color:#991b1b;background:#fee2e2}
+  .tag.purple{color:#5b21b6;background:#ede9fe}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  ul{margin:8px 0 0 20px;padding:0}
+  li{margin:5px 0;font-size:13px}
+  .small{font-size:12px;color:var(--sub)}
+  .footer{margin-top:24px;color:var(--sub);font-size:12px;line-height:1.9}
+  .two-col{column-count:2;column-gap:28px}
+  @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+  @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.two-col{column-count:1}}
+  @media print{body{background:#fff}.card,.kpi{box-shadow:none;break-inside:avoid}th{position:static}.wrap{max-width:none;padding:0}h1{font-size:22px}}
+
+  .critical{background:linear-gradient(135deg,#fff1f2,#fee2e2);border:2px solid #dc2626;border-radius:14px;padding:18px 22px;margin:18px 0;box-shadow:0 0 0 5px rgba(220,38,38,.08)}
+  .critical .ctitle{font-size:17px;font-weight:800;color:#b91c1c;margin:0 0 8px}
+  .critical p{margin:6px 0 0;font-size:13.5px;line-height:1.75;color:#7f1d1d}
+  .critical .big{font-size:14.5px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>5 台超融合服务器 + FW/LB 与网络设备选型清单</h1>
+  <div class="sub">
+    用途：替换现有 <b>20 台服务器</b>（2 台数据库 + 18 台业务相关服务器）｜
+    架构：<b>5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机</b>｜
+    图片存量：<b>34TB</b>｜图片日增：<b>20GB/天</b>｜机房月租：<b>5,500 元/月</b>｜
+    版本：V1.4
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="kpi-t">服务器总数</div><div class="kpi-v">7<small>台（5 超融合 + 2 FW/LB 网关）</small></div></div>
+  <div class="kpi"><div class="kpi-t">单机 CPU</div><div class="kpi-v">96T<small>约 48C/96T</small></div></div>
+  <div class="kpi"><div class="kpi-t">单机内存</div><div class="kpi-v">192GB<small>ECC RDIMM</small></div></div>
+  <div class="kpi"><div class="kpi-t">SATA 冷数据盘</div><div class="kpi-v">22TB<small>×1/台</small></div></div>
+  <div class="kpi"><div class="kpi-t">NVMe 热数据盘</div><div class="kpi-v">3.84TB<small>×1/台</small></div></div>
+  <div class="kpi"><div class="kpi-t">网络</div><div class="kpi-v">2×25G<small>SFP28 建议</small></div></div>
+
+</section>
+
+<section class="critical">
+  <div class="ctitle">⚠ 关键风险提醒：N+1 余量很紧</div>
+  <p class="big">192GB 内存和 96T CPU 在“正常态”满足原 20 台需求，但故障 1 台后的 N+1 余量很紧，生产环境不建议内存超分。</p>
+  <p>按 5 台超融合基线：故障 1 台后，内存为 4×192GB = 768GB，对应原需求 704GB，仅余约 64GB；CPU 为 4×96T = 384T，若按 48C/96T 计算仅剩约 16C 余量。若要求严格 N+1、全部业务不降级，建议升级内存或采用 9 台超融合方案。</p>
+  <p><b>采购边界：</b>5 台超融合服务器为最小采购单位；5 台冷池采用 EC 3+2，预算充足时建议购买 9 台并采用 EC 6+2 冷池，以提升容量、计算余量和故障容忍度。</p>
+</section>
+
+<section class="card">
+  <h2>一、选型结论</h2>
+  <div class="hint">5 台同规格 2U 机架式服务器，计算与 Ceph 存储合一，替换现有 20 台服务器。</div>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>项目</th><th>选型基线</th></tr>
+        <tr><td>服务器形态</td><td>2U 机架式，12×3.5" 热插拔盘位</td></tr>
+        <tr><td>CPU</td><td>1× AMD EPYC 9454，48C/96T 或同级</td></tr>
+        <tr><td>内存</td><td>192GB DDR5 ECC RDIMM（建议 6×32GB）</td></tr>
+        <tr><td>系统盘</td><td>2×480GB SATA SSD / M.2 NVMe，RAID1</td></tr>
+        <tr><td>冷数据盘</td><td>1×22TB SATA 7200RPM CMR 企业级</td></tr>
+        <tr><td>热数据盘</td><td>1×3.84TB PCIe 4.0 U.2 企业级 NVMe</td></tr>
+        <tr><td>HBA</td><td>12Gb/s SAS/SATA HBA，IT/JBOD 直通模式</td></tr>
+        <tr><td>网络</td><td>2×25GbE SFP28 双口网卡</td></tr>
+        <tr><td>电源</td><td>2×1600W/2000W 80+ Titanium 冗余</td></tr>
+        <tr><td>质保</td><td>服务器整机质保 1 年；其他配件质保 3 年</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="notice blue">
+        <b>核心定位：</b>5 台服务器同时承载原数据库、ES、StarRocks、业务应用、Redis/MQ、网关监控等职责，并用 Ceph 提供冷热两级存储。
+      </div>
+      <div class="notice">
+        <b>扩容设计：</b>首批每台只配 1×22TB SATA，后续通过热插拔按需加盘。建议达到 70%～75% 水位后，每台加 1 块 22TB，形成 5 台 × 2×22TB。
+      </div>
+      <div class="notice red">
+        <b>重要提醒：</b>192GB 内存和 96T CPU 在“正常态”满足原 20 台需求，但故障 1 台后的 N+1 余量很紧，生产环境不建议内存超分。
+      </div>
+    </div>
+  </div>
+  <div class="notice" style="margin-bottom:0">
+    <b>质保统一口径：</b>超融合服务器、FW/LB 服务器、交换机等整机统一质保 <b>1 年</b>；硬盘、内存、网卡、HBA、光模块、线缆等配件质保 <b>3 年</b>。
+  </div>
+</section>
+
+<section class="card">
+  <h2>二、详细采购清单（单台配置 × 5 台）</h2>
+  <div class="hint">下表为单台配置，采购数量 = 单台数量 × 5。价格为待询价项，本清单不填写虚价。</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:52px">序号</th>
+        <th style="width:150px">部件</th>
+        <th>推荐规格</th>
+        <th style="width:90px" class="num">单台数量</th>
+        <th style="width:80px" class="num">总数量</th>
+        <th style="width:210px">备选 / 说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><b>服务器整机</b></td>
+        <td>2U 机架式，支持 1×AMD EPYC 9004/9005，12×3.5" 热插拔盘位，至少 1 个 U.2 NVMe 直连位，2×25GbE 扩展，2×冗余电源</td>
+        <td class="num">1</td>
+        <td class="num">5</td>
+        <td>Dell R7625 / HPE DL385 Gen11 / Lenovo SR665 V3 / Supermicro AS-2124GQ-NART 同级；以盘位和热插拔能力为准</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><b>CPU</b></td>
+        <td>AMD EPYC 9454：48C/96T，2.75GHz，256MB L3，290W</td>
+        <td class="num">1</td>
+        <td class="num">5</td>
+        <td>预算充足可升级 EPYC 9654（96C/192T）；Intel 平台备选 Xeon Platinum 8468（48C/96T）</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><b>内存</b></td>
+        <td>192GB DDR5 ECC RDIMM，建议 6×32GB 4800/5600MT/s</td>
+        <td class="num">1 套</td>
+        <td class="num">5 套</td>
+        <td>若追求满通道带宽可改 12×16GB；若要求更稳的 N+1，建议直接上 256GB/台</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><b>系统盘</b></td>
+        <td>2×480GB 企业级 SATA SSD 或 2×480GB M.2 NVMe，硬件 RAID1</td>
+        <td class="num">2</td>
+        <td class="num">10</td>
+        <td>也可从 3.84TB NVMe 划分系统分区，但生产环境建议系统盘独立</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><b>SATA 冷数据盘</b></td>
+        <td>22TB 3.5" SATA 6Gb/s，7200RPM，CMR，企业级，512e/4Kn，支持热插拔</td>
+        <td class="num">1</td>
+        <td class="num">5</td>
+        <td>推荐 Seagate Exos X22 22TB / WD Ultrastar DC HC570 22TB 同级；必须 CMR，不要 SMR</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><b>NVMe 热数据盘</b></td>
+        <td>3.84TB U.2 PCIe 4.0 企业级 NVMe，带 PLP 掉电保护，1 DWPD 以上</td>
+        <td class="num">1</td>
+        <td class="num">5</td>
+        <td>推荐 Samsung PM9A3 3.84TB / Micron 7450 PRO 3.84TB / Kioxia CD8-R 3.84TB 同级</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><b>HBA / 直通卡</b></td>
+        <td>12Gb/s SAS/SATA HBA，IT/JBOD 模式，支持 22TB 硬盘和热插拔</td>
+        <td class="num">1</td>
+        <td class="num">5</td>
+        <td>Broadcom 9500-8i / 9400-8i 或同级；Ceph 禁止用 RAID 卡逻辑卷模式</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><b>网络网卡</b></td>
+        <td>2×25GbE SFP28 双口网卡，支持 SR-IOV / RDMA 优先</td>
+        <td class="num">1</td>
+        <td class="num">5</td>
+        <td>Mellanox ConnectX-4 Lx / Intel E810-XXVDA2 同级；建议双口分别上两台交换机</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><b>电源</b></td>
+        <td>2×1600W 或 2×2000W 80+ Titanium，1+1 冗余</td>
+        <td class="num">2</td>
+        <td class="num">10</td>
+        <td>考虑后续满配 12 块 HDD，建议留足功率余量</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><b>机柜附件</b></td>
+        <td>滑轨、理线架、电源线、SFP28 模块 / DAC 线缆按需</td>
+        <td class="num">1 套</td>
+        <td class="num">5 套</td>
+        <td>25G 交换机如已有则复用；建议双交换机堆叠/M-LAG</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><b>操作系统 / 软件</b></td>
+        <td>Rocky Linux 9 / Ubuntu 22.04 LTS，KVM / Proxmox VE / Kubernetes，Ceph Reef 或 Squid</td>
+        <td class="num">1 套</td>
+        <td class="num">5 套</td>
+        <td>若使用 Rook/Ceph 需额外评估容器化部署；也可原生部署 Ceph</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td><b>服务</b></td>
+        <td>整机质保 1 年；其他配件质保 3 年；可选 7×24 / NBD 服务</td>
+        <td class="num">1 套</td>
+        <td class="num">5 套</td>
+        <td>硬盘建议保留备件；22TB 盘故障后重建时间长</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>三、Ceph 存储池规划</h2>
+  <div class="hint">冷数据池与热数据池按设备类隔离，独立 CRUSH rule，互不占盘。</div>
+  <div class="grid2">
+    <div>
+      <h3 style="font-size:14px;margin:4px 0 6px">冷数据池</h3>
+      <table>
+        <tr><th>项目</th><th>配置</th></tr>
+        <tr><td>承载介质</td><td>5×22TB SATA HDD</td></tr>
+        <tr><td>设备类</td><td><span class="mono">hdd</span></td></tr>
+        <tr><td>保护方式</td><td><span class="tag blue">EC 3+2（5 台）/ EC 6+2（9 台）</span></td></tr>
+        <tr><td>适用数据</td><td>图片冷数据、历史归档、低频对象</td></tr>
+        <tr><td>裸容量</td><td>110TB</td></tr>
+        <tr><td>EC 逻辑容量</td><td>EC 3+2：66TB；EC 6+2（9 台）：约 148.5TB</td></tr>
+        <tr><td>预留 15% 后</td><td>5 台约 56TB；9 台约 126TB</td></tr>
+      </table>
+      <div class="notice red" style="margin-top:10px">
+        <b>EC 方案前置条件：</b>5 台采用 EC 3+2；9 台采用 EC 6+2。EC 6+2 至少需要 8 个 OSD / 8 个故障域，9 台节点满足；5 台单盘方案不能直接使用 EC 6+2。
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:14px;margin:4px 0 6px">热数据池</h3>
+      <table>
+        <tr><th>项目</th><th>配置</th></tr>
+        <tr><td>承载介质</td><td>5×3.84TB NVMe</td></tr>
+        <tr><td>设备类</td><td><span class="mono">nvme</span></td></tr>
+        <tr><td>保护方式</td><td><span class="tag green">2 副本</span></td></tr>
+        <tr><td>适用数据</td><td>MySQL、ES、StarRocks 热数据、RBD、热元数据</td></tr>
+        <tr><td>裸容量</td><td>19.2TB</td></tr>
+        <tr><td>2 副本逻辑容量</td><td>9.6TB</td></tr>
+        <tr><td>预留 15% 后</td><td>约 8.2TB</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="notice">
+    <b>2 副本参数建议：</b>热数据池可设置 <span class="mono">size=2</span>；如果最关注数据安全，设置 <span class="mono">min_size=2</span>，降级时写入会阻塞；如果更关注业务不中断，设置 <span class="mono">min_size=1</span>，但降级期间只有一份副本，二次故障可能丢数据。
+  </div>
+</section>
+
+<section class="card">
+  <h2>四、容量与扩容时间点</h2>
+  <div class="hint">基于 34TB 图片存量、20GB/天增量测算；5 台冷池用 EC 3+2，9 台冷池用 EC 6+2。</div>
+  <div class="grid3">
+    <div class="card" style="margin:0;box-shadow:none">
+      <div class="small">3 年数据总量</div>
+      <div style="font-size:22px;font-weight:700">55.9TB</div>
+      <div class="small">34TB + 21.9TB</div>
+    </div>
+    <div class="card" style="margin:0;box-shadow:none">
+      <div class="small">3 年建议容量</div>
+      <div style="font-size:22px;font-weight:700">67.1TB</div>
+      <div class="small">含 20% 冗余</div>
+    </div>
+    <div class="card" style="margin:0;box-shadow:none">
+      <div class="small">5 年建议容量</div>
+      <div style="font-size:22px;font-weight:700">84.6TB</div>
+      <div class="small">5 年总量 70.5TB + 20%</div>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>阶段</th><th>配置</th><th>冷池可用容量</th><th>是否满足</th><th>动作建议</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>首批</td>
+        <td>5 台 × 1×22TB SATA</td>
+        <td>约 56TB</td>
+        <td><span class="tag orange">3 年偏紧，5 年不足</span></td>
+        <td>70%～75% 水位触发扩容</td>
+      </tr>
+      <tr>
+        <td>第一次扩容</td>
+        <td>每台加 1×22TB，共 5 块</td>
+        <td>约 112TB</td>
+        <td><span class="tag green">满足 5 年 84.6TB 目标</span></td>
+        <td>5 台扩至 2×22TB，按 EC 3+2 计算</td>
+      </tr>
+      <tr>
+        <td>后续</td>
+        <td>继续按 5 块一批热插拔</td>
+        <td>按盘位和 CRUSH 规则扩展</td>
+        <td><span class="tag blue">按监控扩容</span></td>
+        <td>保持每台盘数均衡，避免 CRUSH 分布倾斜</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:14px;margin:22px 0 8px">可选方案：9 台超融合服务器 + EC 6+2</h3>
+  <table>
+    <thead><tr><th>项目</th><th>5 台基线</th><th>9 台可选方案</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>超融合服务器数量</td><td>5 台</td><td>9 台</td><td>5 台为最小采购单位；9 台为预算充足时的扩展方案</td></tr>
+      <tr><td>SATA 冷池裸容量</td><td>5×22TB = 110TB</td><td>9×22TB = 198TB</td><td>均按每台 1 块 22TB 初始配置</td></tr>
+      <tr><td>SATA 冷池保护方式</td><td>EC 3+2</td><td>EC 6+2</td><td>5 台用 EC 3+2，9 台用 EC 6+2</td></tr>
+      <tr><td>EC 逻辑容量</td><td>66TB</td><td>约 148.5TB</td><td>5 台 EC 3+2；9 台 EC 6+2</td></tr>
+      <tr><td>扣除 15% Ceph 开销后可用</td><td>约 56TB</td><td>约 126TB</td><td>按各自 EC 方案计算</td></tr>
+      <tr><td>NVMe 热池裸容量</td><td>5×3.84TB = 19.2TB</td><td>9×3.84TB = 34.56TB</td><td>2 副本后扣除 15% 开销分别约 8.2TB / 14.7TB</td></tr>
+      <tr><td>CPU 总量</td><td>5×96T = 480T</td><td>9×96T = 864T</td><td>9 台方案计算 N+1 余量明显更好</td></tr>
+      <tr><td>内存总量</td><td>5×192GB = 960GB</td><td>9×192GB = 1728GB</td><td>9 台方案故障 1 台后仍有 1536GB</td></tr>
+      <tr><td>节点故障 N+1</td><td>4 台剩余，余量紧</td><td>8 台剩余，余量充足</td><td>9 台还可评估 NVMe 热池 3 副本</td></tr>
+    </tbody>
+  </table>
+  <div class="notice blue" style="margin-bottom:0">
+    <b>9 台方案建议：</b>若预算允许，推荐 9 台超融合服务器 + SATA 冷池 EC 6+2；NVMe 热池可继续保持 2 副本，或利用 9 台多出的容量升级为 3 副本。需要注意：9 台 EC 6+2 可容忍 2 个故障域，但故障后仍需关注重建窗口、网络带宽和备件策略。
+  </div>
+</section>
+
+<section class="card">
+  <h2>五、风险与注意事项</h2>
+  <div class="two-col">
+    <ul>
+      <li><b>N+1 余量紧：</b>5 台替换 20 台后，正常态 CPU / 内存满足；但故障 1 台后，内存 768GB 对 704GB 需求，余量仅 64GB，建议不做内存超分。</li>
+      <li><b>CPU 余量紧：</b>按 48C/96T 计算，故障 1 台后 192C 对 176C 需求，仅余 16C；如需严格 N+1，建议升级 CPU 或限制部分非核心负载。</li>
+      <li><b>HDD EC 方案：</b>5 台采用 EC 3+2，每台 1 个 HDD OSD 时刚好 5 个 chunk；坏 1 个 OSD 可降级运行，但完整重建需评估第 6 个故障域。9 台采用 EC 6+2，需至少 8 个 OSD / 故障域，9 台节点满足。</li>
+      <li><b>NVMe 2 副本：</b>只能防单节点故障；降级期间若再坏 1 个节点，可能丢数据。关键数据建议 3 副本，或严格设置 min_size 并配合备份。</li>
+      <li><b>22TB HDD：</b>必须选 CMR 企业盘，不要 SMR；单盘重建时间长，建议保留冷备盘。</li>
+      <li><b>热插拔：</b>2U 背板、HBA、电源和机箱都要支持在线加盘；RAID 卡必须直通/JBOD，Ceph 不使用硬件 RAID 逻辑盘。</li>
+      <li><b>网络：</b>Ceph 重建、副本同步、ES/SR 查询和业务流量会共用 25G，建议 2×25G 双上联并做 VLAN / QoS 隔离。</li>
+      <li><b>备份：</b>Ceph 不是备份。MySQL、ES、StarRocks 重要数据仍需定期备份到独立介质或外部存储，并做恢复演练。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card">
+  <h2>六、采购数量汇总</h2>
+  <div class="hint">本表仅汇总 5 台超融合服务器的采购数量；2 台全光交换机和 2 台 FW/LB 网关服务器详见第七节。</div>
+  <table>
+    <thead><tr><th>资源</th><th class="num">单台数量</th><th class="num">5 台总数量</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>2U 12 盘位服务器整机</td><td class="num">1</td><td class="num">5</td><td>支持热插拔、U.2 NVMe、2×25G</td></tr>
+      <tr><td>AMD EPYC 9454 48C/96T</td><td class="num">1</td><td class="num">5</td><td>可升级 EPYC 9654</td></tr>
+      <tr><td>32GB DDR5 ECC RDIMM</td><td class="num">6</td><td class="num">30</td><td>共 192GB/台</td></tr>
+      <tr><td>480GB 系统盘</td><td class="num">2</td><td class="num">10</td><td>RAID1</td></tr>
+      <tr><td>22TB SATA CMR 企业盘</td><td class="num">1</td><td class="num">5</td><td>后续每台再加 1 块</td></tr>
+      <tr><td>3.84TB U.2 NVMe</td><td class="num">1</td><td class="num">5</td><td>热数据池 2 副本</td></tr>
+      <tr><td>12Gb/s HBA 直通卡</td><td class="num">1</td><td class="num">5</td><td>IT/JBOD 模式</td></tr>
+      <tr><td>2×25GbE SFP28 网卡</td><td class="num">1</td><td class="num">5</td><td>双口双上联</td></tr>
+      <tr><td>1600W/2000W 冗余电源</td><td class="num">2</td><td class="num">10</td><td>1+1 冗余</td></tr>
+      <tr><td>质保服务</td><td class="num">1</td><td class="num">5</td><td>整机 1 年 / 配件 3 年</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:14px;margin:22px 0 8px">CapEx 预算：5 台最小采购规模 vs 9 台合理运行规模</h3>
+  <table>
+    <thead><tr><th>设备</th><th class="num">单价</th><th class="num">5 台方案数量</th><th class="num">5 台方案小计</th><th class="num">9 台方案数量</th><th class="num">9 台方案小计</th></tr></thead>
+    <tbody>
+      <tr><td>超融合服务器</td><td class="num">59,500 元/台</td><td class="num">5 台</td><td class="num">297,500 元</td><td class="num">9 台</td><td class="num">535,500 元</td></tr>
+      <tr><td>FW/LB 兼网关服务器</td><td class="num">15,000 元/台</td><td class="num">2 台</td><td class="num">30,000 元</td><td class="num">2 台</td><td class="num">30,000 元</td></tr>
+      <tr><td>24 口全光口交换机</td><td class="num">5,000 元/台</td><td class="num">2 台</td><td class="num">10,000 元</td><td class="num">2 台</td><td class="num">10,000 元</td></tr>
+      <tr><td>光模块 / 线缆等配件</td><td class="num">—</td><td class="num">1 批</td><td class="num">3,000 元</td><td class="num">1 批</td><td class="num">3,000 元</td></tr>
+      <tr style="background:#f8faff;font-weight:700"><td>CapEx 合计</td><td class="num">—</td><td class="num">—</td><td class="num">340,500 元</td><td class="num">—</td><td class="num">578,500 元</td></tr>
+    </tbody>
+  </table>
+  <div class="notice" style="margin-bottom:0">
+    <b>测算口径：</b>超融合服务器先按 <b>59,500 元/台</b> 暂估；5 台为最小采购规模，9 台为合理运行规模。以上未含税费、运费及最终集成服务，最终以厂商正式报价为准。<br><b>质保口径：</b>所有整机质保 1 年，其他配件质保 3 年。
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>七、交换机与 FW/LB 网关服务器配置</h2>
+  <div class="hint">在 5 台超融合服务器之外，新增 2 台 24 口全光交换机和 2 台独立 FW/LB 网关服务器，形成双机冗余；两台设备可为防火墙双机互备，也可为负载均衡主备/双活，均可作为业务网关。</div>
+
+  <h3 style="font-size:14px;margin:4px 0 8px">1. 24 口全光口交换机 × 2 台</h3>
+  <table>
+    <thead>
+      <tr><th style="width:160px">项目</th><th>推荐规格</th><th style="width:90px" class="num">数量</th><th style="width:230px">说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>交换机整机</b></td><td>24×25GbE SFP28 全光口，4×100GbE QSFP28 上行/堆叠口，双冗余电源、冗余风扇，支持 M-LAG / 堆叠 / VRRP / L3 路由 / SNMP</td><td class="num">2 台</td><td>两台独立上联，服务器双网卡分别接两台交换机</td></tr>
+      <tr><td><b>端口兼容</b></td><td>25G SFP28 端口需兼容 10G SFP+，用于 FW/LB 服务器的双口万兆光卡</td><td class="num">—</td><td>若交换机不支持 10G 向下兼容，则改选 24×10G SFP+ 交换机，或将 FW/LB 网卡改为 25G</td></tr>
+      <tr><td><b>交换互联</b></td><td>2×100G QSFP28 DAC/AOC，用于两台交换机堆叠或 M-LAG 对等链路</td><td class="num">2 条</td><td>建议双链路冗余</td></tr>
+      <tr><td><b>光模块/线缆</b></td><td>按服务器和上联距离配置 SFP28/SFP+ 光模块或 DAC/AOC</td><td class="num">按需</td><td>5 台超融合 ×2 端口 + 2 台 FW/LB ×2 端口 = 至少 14 个接入端口</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:14px;margin:20px 0 8px">2. FW/LB 兼网关服务器 × 2 台</h3>
+  <table>
+    <thead>
+      <tr><th style="width:160px">项目</th><th>推荐规格</th><th style="width:90px" class="num">单台数量</th><th style="width:80px" class="num">总数量</th><th style="width:210px">说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>服务器形态</b></td><td>1U 机架式，双冗余电源，支持 IPMI/BMC 远程管理</td><td class="num">1</td><td class="num">2</td><td>两台独立部署，避免同节点故障</td></tr>
+      <tr><td><b>CPU</b></td><td>24 核 / 48 线程，推荐 AMD EPYC 9224 或 Intel Xeon Gold 5418Y 同级</td><td class="num">1</td><td class="num">2</td><td>防火墙、负载均衡、NAT、反向代理、网关场景足够</td></tr>
+      <tr><td><b>内存</b></td><td>64GB DDR5 ECC RDIMM</td><td class="num">1 套</td><td class="num">2 套</td><td>可按 4×16GB 或 2×32GB 配置</td></tr>
+      <tr><td><b>系统盘</b></td><td>2×240GB 企业级 SATA SSD，硬件 RAID1</td><td class="num">2</td><td class="num">4</td><td>系统盘做镜像，数据盘按需另加</td></tr>
+      <tr><td><b>网络</b></td><td>2×10GbE SFP+ 双口光卡，另配 1×1GbE IPMI 管理口</td><td class="num">1</td><td class="num">2</td><td>双口分别接两台交换机</td></tr>
+      <tr><td><b>方案形态</b></td><td>防火墙双机 HA 互备，或负载均衡主备/双活；可选 Keepalived + HAProxy/NGINX、防火墙/NAT 软件或商业 FW/LB 方案；VIP 通过 VRRP 漂移</td><td class="num">1 套</td><td class="num">2 套</td><td>两种形态均可作为业务网关，需做健康检查、会话保持和配置同步</td></tr>
+      <tr><td><b>部署要求</b></td><td>两台 FW/LB 独立物理服务器，分别连接两台交换机；对后端池和网关链路做健康检查</td><td class="num">—</td><td class="num">—</td><td>建议主备 VIP + 配置同步，避免单点</td></tr>
+    </tbody>
+  </table>
+
+  <div class="notice blue">
+    <b>端口规划：</b>5 台超融合服务器每台 2×25G，共 10 个 25G 接入端口；2 台 FW/LB 服务器每台 2×10G，共 4 个 10G 接入端口；两台交换机各承担一半接入，并通过 2×100G 互联。24 口交换机端口数量足够，并预留上联、管理和后续扩容端口。
+  </div>
+  <div class="notice red" style="margin-bottom:0">
+    <b>机柜影响：</b>按 5 台超融合基线，加上 2 台 FW/LB 服务器和 2 台交换机，共 <b>9 台设备</b>；可按 1 个 5kW 机柜核算。若采用 9 台超融合方案，总设备数为 <b>13 台</b>（9 台超融合 + 2 台 FW/LB + 2 台交换机），需重新核算功率和 U 位，可能需要 2 个 5kW 机柜或更高功率机柜。
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>八、整体拓扑与费用标注</h2>
+  <div class="hint">拓扑按“互联网 → 双 FW/LB 网关 → 双全光交换机 → 5 台超融合服务器”绘制；费用标注以 1 个 5kW 机柜、20Mb 混合带宽（含 1 个公网 IP）为口径。</div>
+
+  <svg viewBox="0 0 1200 790" style="width:100%;height:auto;display:block;background:#fbfdff;border:1px solid var(--line);border-radius:14px" role="img" aria-label="5台超融合服务器、FW/LB 与网络拓扑图">
+    <defs>
+      <style>
+        .tt{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#0f172a}
+        .ttl{font-size:14px;font-weight:700}
+        .tm{font-size:12.5px;font-weight:600}
+        .ts{font-size:11.5px;fill:#475569}
+        .tx{font-size:11px;fill:#64748b}
+        .tc{font-size:12px;font-weight:700;fill:#b45309}
+        .line{stroke:#94a3b8;stroke-width:1.5;fill:none}
+        .line2{stroke:#3b82f6;stroke-width:1.7;fill:none}
+        .line3{stroke:#16a34a;stroke-width:1.7;fill:none;stroke-dasharray:6 4}
+        .box{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.4;rx:10}
+      
+  .critical{background:linear-gradient(135deg,#fff1f2,#fee2e2);border:2px solid #dc2626;border-radius:14px;padding:18px 22px;margin:18px 0;box-shadow:0 0 0 5px rgba(220,38,38,.08)}
+  .critical .ctitle{font-size:17px;font-weight:800;color:#b91c1c;margin:0 0 8px}
+  .critical p{margin:6px 0 0;font-size:13.5px;line-height:1.75;color:#7f1d1d}
+  .critical .big{font-size:14.5px;font-weight:800}
+</style>
+    </defs>
+
+    <!-- 机柜边界 -->
+    <rect x="45" y="100" width="1110" height="610" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="9 6"/>
+    <text x="65" y="122" class="tt tc">1×5kW 机柜：¥5,000/月</text>
+    <text x="1140" y="122" text-anchor="end" class="tt tx">不含电费，最终以机房报价为准</text>
+
+    <!-- 入口 -->
+    <rect x="280" y="18" width="280" height="58" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="420" y="40" text-anchor="middle" class="tt tm">互联网 / 20Mb 混合带宽</text>
+    <text x="420" y="60" text-anchor="middle" class="tt tc">¥500/月</text>
+
+    <rect x="640" y="18" width="280" height="58" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="780" y="40" text-anchor="middle" class="tt tm">公网 IP ×1（含带宽）</text>
+    <text x="780" y="60" text-anchor="middle" class="tt tc">已包含</text>
+
+    <path class="line" d="M420 76 L445 135"/>
+    <path class="line" d="M780 76 L755 135"/>
+
+    <!-- FW/LB -->
+    <text x="600" y="126" text-anchor="middle" class="tt tx">FW/LB / 网关服务器 ×2（防火墙或负载均衡互备）</text>
+    <rect x="330" y="135" width="230" height="72" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="445" y="158" text-anchor="middle" class="tt tm">FW/LB/Gateway-01</text>
+    <text x="445" y="176" text-anchor="middle" class="tt ts">24C / 48T｜64GB</text>
+    <text x="445" y="193" text-anchor="middle" class="tt ts">2×240GB SSD RAID1｜2×10G</text>
+
+    <rect x="640" y="135" width="230" height="72" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="755" y="158" text-anchor="middle" class="tt tm">FW/LB/Gateway-02</text>
+    <text x="755" y="176" text-anchor="middle" class="tt ts">24C / 48T｜64GB</text>
+    <text x="755" y="193" text-anchor="middle" class="tt ts">2×240GB SSD RAID1｜2×10G</text>
+    <path class="line" d="M560 171 L640 171" stroke-dasharray="6 4"/>
+    <text x="600" y="164" text-anchor="middle" class="tt tx">VRRP</text>
+
+    <!-- 交换机 -->
+    <text x="600" y="257" text-anchor="middle" class="tt tx">24 口全光交换机 ×2</text>
+    <rect x="230" y="267" width="290" height="66" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="375" y="290" text-anchor="middle" class="tt tm">Switch-01</text>
+    <text x="375" y="308" text-anchor="middle" class="tt ts">24×25G SFP28 + 4×100G</text>
+    <text x="375" y="324" text-anchor="middle" class="tt tx">双电源 / M-LAG / L3</text>
+
+    <rect x="680" y="267" width="290" height="66" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="825" y="290" text-anchor="middle" class="tt tm">Switch-02</text>
+    <text x="825" y="308" text-anchor="middle" class="tt ts">24×25G SFP28 + 4×100G</text>
+    <text x="825" y="324" text-anchor="middle" class="tt tx">双电源 / M-LAG / L3</text>
+
+    <path class="line" d="M445 207 L375 267"/>
+    <path class="line" d="M445 207 L825 267"/>
+    <path class="line" d="M755 207 L375 267"/>
+    <path class="line" d="M755 207 L825 267"/>
+    <path class="line" d="M520 300 L680 300" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="600" y="292" text-anchor="middle" class="tt tx">2×100G M-LAG / Stack</text>
+
+    <!-- 25G 双上联总线 -->
+    <path class="line2" d="M375 333 L375 405 M150 405 L1050 405"/>
+    <path class="line3" d="M825 333 L825 425 M150 425 L1050 425"/>
+    <text x="150" y="396" class="tt tx">SW1 25G 接入</text>
+    <text x="150" y="443" class="tt tx">SW2 25G 接入</text>
+
+    <!-- 5 台超融合 -->
+    <text x="600" y="463" text-anchor="middle" class="tt tx">5 台 EC 3+2（基线）｜9 台 EC 6+2（可选）</text>
+    <!-- HCI boxes -->
+    <g>
+      <rect x="80" y="475" width="180" height="145" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="170" y="497" text-anchor="middle" class="tt tm">HCI-01</text>
+      <text x="170" y="516" text-anchor="middle" class="tt ts">96T / 192GB</text>
+      <text x="170" y="534" text-anchor="middle" class="tt ts">1×22TB SATA</text>
+      <text x="170" y="552" text-anchor="middle" class="tt ts">1×3.84TB NVMe</text>
+      <text x="170" y="570" text-anchor="middle" class="tt tx">2×25G 双上联</text>
+      <text x="170" y="590" text-anchor="middle" class="tt tx">Ceph + 业务</text>
+    </g>
+    <g>
+      <rect x="290" y="475" width="180" height="145" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="380" y="497" text-anchor="middle" class="tt tm">HCI-02</text>
+      <text x="380" y="516" text-anchor="middle" class="tt ts">96T / 192GB</text>
+      <text x="380" y="534" text-anchor="middle" class="tt ts">1×22TB SATA</text>
+      <text x="380" y="552" text-anchor="middle" class="tt ts">1×3.84TB NVMe</text>
+      <text x="380" y="570" text-anchor="middle" class="tt tx">2×25G 双上联</text>
+      <text x="380" y="590" text-anchor="middle" class="tt tx">Ceph + 业务</text>
+    </g>
+    <g>
+      <rect x="500" y="475" width="180" height="145" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="590" y="497" text-anchor="middle" class="tt tm">HCI-03</text>
+      <text x="590" y="516" text-anchor="middle" class="tt ts">96T / 192GB</text>
+      <text x="590" y="534" text-anchor="middle" class="tt ts">1×22TB SATA</text>
+      <text x="590" y="552" text-anchor="middle" class="tt ts">1×3.84TB NVMe</text>
+      <text x="590" y="570" text-anchor="middle" class="tt tx">2×25G 双上联</text>
+      <text x="590" y="590" text-anchor="middle" class="tt tx">Ceph + 业务</text>
+    </g>
+    <g>
+      <rect x="710" y="475" width="180" height="145" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="800" y="497" text-anchor="middle" class="tt tm">HCI-04</text>
+      <text x="800" y="516" text-anchor="middle" class="tt ts">96T / 192GB</text>
+      <text x="800" y="534" text-anchor="middle" class="tt ts">1×22TB SATA</text>
+      <text x="800" y="552" text-anchor="middle" class="tt ts">1×3.84TB NVMe</text>
+      <text x="800" y="570" text-anchor="middle" class="tt tx">2×25G 双上联</text>
+      <text x="800" y="590" text-anchor="middle" class="tt tx">Ceph + 业务</text>
+    </g>
+    <g>
+      <rect x="920" y="475" width="180" height="145" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="1010" y="497" text-anchor="middle" class="tt tm">HCI-05</text>
+      <text x="1010" y="516" text-anchor="middle" class="tt ts">96T / 192GB</text>
+      <text x="1010" y="534" text-anchor="middle" class="tt ts">1×22TB SATA</text>
+      <text x="1010" y="552" text-anchor="middle" class="tt ts">1×3.84TB NVMe</text>
+      <text x="1010" y="570" text-anchor="middle" class="tt tx">2×25G 双上联</text>
+      <text x="1010" y="590" text-anchor="middle" class="tt tx">Ceph + 业务</text>
+    </g>
+
+    <!-- HCI 双上联线 -->
+    <g stroke-width="1.5" fill="none">
+      <path class="line2" d="M170 405 L170 475"/>
+      <path class="line3" d="M180 425 L180 475"/>
+      <path class="line2" d="M380 405 L380 475"/>
+      <path class="line3" d="M390 425 L390 475"/>
+      <path class="line2" d="M590 405 L590 475"/>
+      <path class="line3" d="M600 425 L600 475"/>
+      <path class="line2" d="M800 405 L800 475"/>
+      <path class="line3" d="M810 425 L810 475"/>
+      <path class="line2" d="M1010 405 L1010 475"/>
+      <path class="line3" d="M1020 425 L1020 475"/>
+    </g>
+
+    <!-- Ceph 池 -->
+    <rect x="80" y="640" width="500" height="52" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="330" y="660" text-anchor="middle" class="tt tm">Ceph 冷池：5×22TB SATA｜EC 3+2｜可用约 56TB</text>
+    <text x="330" y="679" text-anchor="middle" class="tt tx">冷数据 / 图片归档 · 后续每台加 22TB，可扩至约 112TB</text>
+
+    <rect x="600" y="640" width="500" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="850" y="660" text-anchor="middle" class="tt tm">Ceph 热池：5×3.84TB NVMe｜2 副本｜可用约 8.2TB</text>
+    <text x="850" y="679" text-anchor="middle" class="tt tx">MySQL / ES / StarRocks 热数据 · 关键数据建议 3 副本</text>
+
+    <!-- 费用条 -->
+    <rect x="45" y="720" width="1110" height="50" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="600" y="741" text-anchor="middle" class="tt tc">月租 OpEx：5kW 机柜 ¥5,000/月 + 20Mb 带宽 ¥500/月（含 1 个公网 IP）= ¥5,500/月</text>
+    <text x="600" y="759" text-anchor="middle" class="tt tx">年 ¥66,000｜3 年 ¥198,000｜5 年 ¥330,000｜5 台方案 CapEx：¥340,500｜9 台方案 CapEx：¥578,500</text>
+  </svg>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="notice blue" style="margin:0">
+      <b>拓扑说明：</b>互联网和 1 个公网 IP 进入双 FW/LB/Gateway；两台设备可为防火墙双机互备或负载均衡主备/双活，并通过 VRRP 提供 VIP；FW/LB 双上联到两台 25G 全光交换机；5 台超融合服务器每台双 25G 分别接入两台交换机，避免单点。5 台冷池使用 EC 3+2，预算充足时可扩展为 9 台并使用 EC 6+2。
+    </div>
+    <div class="notice orange" style="margin:0;border-left-color:#f59e0b;background:#fffbeb">
+      <b>费用标注说明：</b>5kW 机柜按 1,000 元/kW/月计价：5kW × 1,000 元/kW/月 = 5,000 元/月；若机房实际报价不同，直接替换该数字即可。服务器采购、交换机采购、FW/LB 采购等属于 CapEx，未计入月租。
+    </div>
+  </div>
+
+  <table style="margin-top:16px">
+    <thead><tr><th>费用项</th><th class="num">月费用</th><th class="num">年费用</th><th class="num">3 年</th><th class="num">5 年</th></tr></thead>
+    <tbody>
+      <tr><td>1×5kW 机柜</td><td class="num">5,000</td><td class="num">60,000</td><td class="num">180,000</td><td class="num">300,000</td></tr>
+      <tr><td>20Mb 混合带宽（含 1 个公网 IP）</td><td class="num">500</td><td class="num">6,000</td><td class="num">18,000</td><td class="num">30,000</td></tr>
+      <tr><td>公网 IP ×1（含在带宽内）</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr style="background:#fff7ed;font-weight:700"><td>月租合计</td><td class="num">5,500</td><td class="num">66,000</td><td class="num">198,000</td><td class="num">330,000</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>九、机房与网络月租费用（OpEx）</h2>
+  <div class="hint">按 1 个 5kW 机柜、1 条 20Mb 混合带宽（含 1 个公网 IP）计算；机柜按 1,000 元/kW/月计价，5kW × 1,000 元/kW/月 = 5,000 元/月；不含服务器采购 CapEx。</div>
+
+  <div class="grid3">
+    <div class="card" style="margin:0;box-shadow:none">
+      <div class="small">5kW 机柜</div>
+      <div style="font-size:22px;font-weight:700">5,000 元/月</div>
+      <div class="small">按 1 个 5kW 机柜计</div>
+    </div>
+    <div class="card" style="margin:0;box-shadow:none">
+      <div class="small">20Mb 混合带宽</div>
+      <div style="font-size:22px;font-weight:700">500 元/月</div>
+      <div class="small">按 1 条计</div>
+    </div>
+    <div class="card" style="margin:0;box-shadow:none">
+      <div class="small">公网 IP ×1</div>
+      <div style="font-size:22px;font-weight:700">0 元/月</div>
+      <div class="small">已包含在带宽费用内</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>费用项目</th>
+        <th class="num">单价</th>
+        <th class="num">数量</th>
+        <th class="num">月费用</th>
+        <th class="num">年费用</th>
+        <th class="num">3 年费用</th>
+        <th class="num">5 年费用</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>5kW 机柜</td><td class="num">5,000 元/月</td><td class="num">1</td><td class="num">5,000</td><td class="num">60,000</td><td class="num">180,000</td><td class="num">300,000</td></tr>
+      <tr><td>20Mb 混合带宽（含 1 个公网 IP）</td><td class="num">500 元/月</td><td class="num">1</td><td class="num">500</td><td class="num">6,000</td><td class="num">18,000</td><td class="num">30,000</td></tr>
+      <tr><td>公网 IP ×1</td><td class="num">0 元/月</td><td class="num">1 个</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr style="background:#f8faff;font-weight:700"><td>月租合计</td><td class="num">—</td><td class="num">—</td><td class="num">5,500</td><td class="num">66,000</td><td class="num">198,000</td><td class="num">330,000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="notice blue" style="margin:0">
+      <b>折算：</b>月租合计 <b>5,500 元/月</b>，年租 <b>66,000 元/年</b>；按 7 台服务器分摊约 <b>786 元/台/月</b>。上述费用为经常性 OpEx，与服务器采购 CapEx 分开核算。
+    </div>
+    <div class="notice red" style="margin:0">
+      <b>5kW 机柜功率提醒：</b>当前共 9 台设备（5 台超融合 + 2 台 FW/LB + 2 台交换机），按 1 个 5kW 机柜、持续负载控制在 80% 以内估算，可用功率约 4kW。该容量比 4kW 机柜更稳妥，但仍建议按实际配置做功率计算和压测；若后续扩容导致总功耗继续上升，再评估第二机柜或更高功率机柜。
+    </div>
+  </div>
+
+  <table style="margin-top:14px">
+    <thead><tr><th>敏感性场景</th><th class="num">月费用</th><th class="num">年费用</th><th class="num">3 年费用</th><th class="num">5 年费用</th></tr></thead>
+    <tbody>
+      <tr><td>1 个 5kW 机柜 + 20Mb 带宽（含 1 个公网 IP，基准）</td><td class="num">5,500</td><td class="num">66,000</td><td class="num">198,000</td><td class="num">330,000</td></tr>
+      <tr><td>2 个 5kW 机柜 + 20Mb 带宽（含 1 个公网 IP）</td><td class="num">10,500</td><td class="num">126,000</td><td class="num">378,000</td><td class="num">630,000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="notice" style="margin-bottom:0">
+    <b>口径说明：</b>以上未包含机柜电费、超功率费用、跨楼/跨机房专线、额外带宽、额外公网 IP、运维人力及服务器采购费用。5kW 机柜按 1,000 元/kW/月计价，5kW × 1,000 元/kW/月 = 5,000 元/月，最终以机房实际报价为准；若机柜费不含电费，需另行确认电费单价并计入。
+  </div>
+</section>
+
+<footer class="footer">
+  说明：本清单基于“5 台超融合服务器替换现有 20 台、单机 96T CPU、192GB 内存、1×22TB SATA + 1×3.84TB NVMe、图片存量 34TB、日增 20GB、Ceph 冷热双池”编制；另含 2 台 24 口全光交换机、2 台 24 核/64GB FW/LB 网关服务器。机房与网络月租按 1 个 5kW 机柜、20Mb 混合带宽（含 1 个公网 IP）估算。超融合服务器按 5 台为最小采购单位，5 台采用 EC 3+2，预算充足时可扩展为 9 台并使用 EC 6+2；整机质保 1 年，其他配件质保 3 年。<br>
+  最终配置请以品牌厂商机型兼容性、盘位背板、HBA 兼容列表和实际询价为准。
+</footer>
+
+</div>
+</body>
+</html>

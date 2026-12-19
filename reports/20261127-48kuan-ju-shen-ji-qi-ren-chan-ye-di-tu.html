@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>48款具身机器人产业地图</title>
+<style>
+:root{
+  --bg:#edf3fa; --paper:#fff; --text:#172536; --muted:#5d6d80; --line:#d7e1ec;
+  --blue:#0b5cab; --blue2:#1f4e78; --human:#2f6fdd; --quad:#2f9e78;
+  --wheel:#7b5cc7; --service:#d9822b; --shadow:0 10px 30px rgba(17,53,87,.11);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#eaf3fc 0,#edf3fa 260px,#edf3fa 100%);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);line-height:1.65}
+a{color:var(--blue)}
+.wrap{max-width:1440px;margin:0 auto;padding:22px 16px 56px}
+.hero{background:linear-gradient(135deg,#083d73,#0b5cab 55%,#3184c9);border-radius:18px;color:#fff;padding:30px 34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero h1{margin:0 0 8px;font-size:31px;line-height:1.35;letter-spacing:.02em}
+.hero p{margin:6px 0;color:#dcecff;max-width:980px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;font-size:12px;color:#f2f8ff}
+.note{background:#fff8e7;border:1px solid #f1cf86;border-left:5px solid #d9822b;border-radius:10px;padding:13px 17px;margin:16px 0;color:#604a20;font-size:13px}
+.note strong{color:#8a4b08}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(17,53,87,.05)}
+.kpi .num{font-size:26px;font-weight:800;color:var(--blue2);line-height:1.2}
+.kpi .label{font-size:12px;color:var(--muted);margin-top:3px}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0 18px;box-shadow:0 4px 14px rgba(17,53,87,.05);position:sticky;top:8px;z-index:30}
+.filters{display:grid;grid-template-columns:minmax(210px,1.5fr) repeat(4,minmax(120px,.7fr));gap:10px;align-items:end}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.field input,.field select{width:100%;border:1px solid #cbd8e6;border-radius:8px;padding:9px 10px;font-size:13px;color:var(--text);background:#fff;outline:none}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,92,171,.10)}
+.switches{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.switches label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid #cbd8e6;background:#fff;color:#21435f;border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#083d73;color:#fff}
+.map-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 12px}
+.map-title{font-size:20px;font-weight:800;color:var(--blue2)}
+.result{font-size:12px;color:var(--muted)}
+.category-map{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.cat-tile{border-radius:13px;padding:15px 16px;color:#fff;cursor:pointer;box-shadow:0 5px 16px rgba(17,53,87,.08);transition:.18s;border:2px solid transparent}
+.cat-tile:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.cat-tile.active{border-color:#172536;box-shadow:0 0 0 3px rgba(23,37,54,.12)}
+.cat-tile .t{font-size:16px;font-weight:800}
+.cat-tile .s{font-size:12px;opacity:.9;margin-top:2px}
+.cat-tile .n{font-size:24px;font-weight:800;margin-top:8px}
+.group{margin:24px 0 8px}
+.group-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid #dbe6f2;font-size:20px;color:var(--blue2)}
+.group-title .count{font-size:12px;color:var(--muted);font-weight:500;background:#edf4fb;padding:2px 8px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 16px 14px;box-shadow:0 4px 16px rgba(17,53,87,.06);cursor:pointer;transition:.18s;display:flex;flex-direction:column;min-height:230px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent,#0b5cab)}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(17,53,87,.14);border-color:#b9cfe4}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.brand{font-size:12px;color:var(--muted);font-weight:600}
+.pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;background:#edf4fb;color:#24527f;white-space:nowrap}
+.card h3{font-size:17px;line-height:1.35;margin:5px 0 5px;color:#12263b}
+.pos{font-size:12px;color:var(--muted);min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-size:18px;font-weight:800;color:#b44800;margin:9px 0 7px}
+.price small{font-size:11px;font-weight:500;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px}
+.tag{font-size:10px;background:#f2f6fa;border:1px solid #e0e9f3;border-radius:6px;padding:2px 6px;color:#45596e;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress{height:5px;background:#eaf0f6;border-radius:99px;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#2f9e78,#2f6fdd);border-radius:99px}
+.completeness{font-size:10px;color:#6b7d91;margin-top:5px;display:flex;justify-content:space-between}
+.empty{background:#fff;border:1px dashed #b8cbe0;border-radius:12px;padding:36px;text-align:center;color:var(--muted)}
+.modal-mask{position:fixed;inset:0;background:rgba(10,28,45,.50);backdrop-filter:blur(2px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-mask.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:980px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.modal-head{position:sticky;top:0;background:linear-gradient(135deg,#083d73,#0b5cab);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;z-index:2}
+.modal-head h2{margin:0 0 5px;font-size:23px;line-height:1.35}
+.modal-head .sub{font-size:12px;color:#dbeaff}
+.close{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
+.modal-body{padding:20px 24px 26px}
+.detail-grid{display:grid;grid-template-columns:160px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.detail-grid .k,.detail-grid .v{padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.detail-grid .k{background:#f4f8fc;color:#3f5872;font-weight:700}
+.detail-grid .v{white-space:pre-wrap;color:#263b50}
+.detail-grid .k:last-of-type,.detail-grid .v:last-of-type{border-bottom:0}
+.detail-note{margin-top:14px;background:#fff8e7;border:1px solid #f1cf86;border-radius:9px;padding:11px 13px;color:#6b5220;font-size:12px}
+.footer{margin-top:34px;color:#6b7d91;font-size:12px;line-height:1.7;border-top:1px solid #d7e1ec;padding-top:16px}
+mark{background:#ffe58a;color:#4d3900;border-radius:2px;padding:0 1px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.category-map{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr 1fr}.filters .field:first-child{grid-column:1/-1}}
+@media(max-width:720px){.wrap{padding:10px 8px 30px}.hero{padding:22px 18px;border-radius:13px}.hero h1{font-size:24px}.filters{grid-template-columns:1fr 1fr}.category-map{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.toolbar{position:static}.detail-grid{grid-template-columns:110px 1fr}.modal-head h2{font-size:19px}.kpis{grid-template-columns:1fr 1fr}}
+@media print{.toolbar,.hero .meta,.category-map,.btn,.close{display:none!important}.wrap{max-width:none;padding:0}body{background:#fff}.card{box-shadow:none;break-inside:avoid;min-height:auto}.modal-mask{display:none!important}.hero{box-shadow:none;border-radius:0}.group{break-inside:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>48款具身机器人产业地图</h1>
+    <p>按品类、品牌、价格带和场景快速翻阅机器人产品资料；点击任意卡片查看完整硬件参数、价格说明和二次开发信息。</p>
+    <p>数据以公开资料和既有整理表为基础。对未公开或无法确认的字段保留“未公开/待确认”，不做推测。</p>
+    <div class="meta">
+      <span>更新日期：2026-11-13</span>
+      <span>数据版本：48 个品牌型号</span>
+      <span>用途：内部产品研究与销售/采购初筛</span>
+      <span>交互：搜索 · 筛选 · 分组 · 详情</span>
+    </div>
+  </header>
+
+  <div class="note"><strong>阅读提示：</strong>本页不是厂商官方报价单。价格可能是公开起售价、价格区间下限或项目报价；硬件参数可能随版本/配置变化。任何采购、回收、报价或对外宣传前，请通过厂商官网、授权渠道、SN 和合同再次核验。空白和“未公开”不代表该功能不存在。</div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="toolbar">
+    <div class="filters">
+      <div class="field"><label for="search">搜索品牌 / 型号 / 场景 / 参数</label><input id="search" placeholder="例如：Go2、灵巧手、Walker、人形、四足、SDK、20万"></div>
+      <div class="field"><label for="categorySel">品类</label><select id="categorySel"><option value="全部">全部品类</option></select></div>
+      <div class="field"><label for="brandSel">品牌</label><select id="brandSel"><option value="全部">全部品牌</option></select></div>
+      <div class="field"><label for="priceSel">价格带</label><select id="priceSel"><option value="全部">全部价格</option><option value="u10">10万以下</option><option value="10_30">10–30万</option><option value="30_60">30–60万</option><option value="60_100">60–100万</option><option value="o100">100万以上</option><option value="unknown">价格未公开</option></select></div>
+      <div class="field"><label for="groupSel">地图分组</label><select id="groupSel"><option value="category">按品类</option><option value="brand">按品牌</option><option value="price">按价格带</option><option value="dev">按二次开发状态</option></select></div>
+    </div>
+    <div class="switches">
+      <label><input type="checkbox" id="devOnly"> 仅看有公开二次开发接口</label>
+      <label><input type="checkbox" id="completeOnly"> 仅看资料完整度≥50%</label>
+      <label><input type="checkbox" id="knownPriceOnly"> 仅看有公开价格</label>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn primary" id="resetBtn">重置筛选</button>
+      <button class="btn" id="exportBtn">导出当前筛选 CSV</button>
+      <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+      <span class="result" id="resultText"></span>
+    </div>
+  </section>
+
+  <div class="map-head"><div class="map-title">产业地图</div><div class="result" id="mapHint">点击品类磁贴可快速筛选</div></div>
+  <section class="category-map" id="categoryMap"></section>
+  <main id="map"></main>
+
+  <footer class="footer">
+    <strong>数据说明：</strong>本页由既有机器人产品资料整理生成，字段包括品类、品牌、公司、型号、定位、价格区间、电机、减速器、编码器、驱动器、灵巧手/自由度、视觉、触觉、位姿/力觉、本地算力、续航、其他硬件、二次开发能力。没有公开来源的字段统一保留为“未公开/待确认”。<br>
+    本页用于内部资料翻阅和初筛，不构成厂商授权、销售承诺、投资建议或采购决策依据。
+  </footer>
+</div>
+
+<div class="modal-mask" id="modalMask" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><h2 id="modalTitle"></h2><div class="sub" id="modalSub"></div></div><button class="close" id="closeBtn" aria-label="关闭">×</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const ROBOTS = [
+  {
+    "id": 1,
+    "category": "人形机器人",
+    "brand": "yushu",
+    "company": "yushu科技",
+    "model": "G1",
+    "positioning": "科研教育、运动控制、具身开发",
+    "price_text": "9.9万–20万元",
+    "price_min": 99000.0,
+    "price_max": 200000.0,
+    "motor": "自研关节电机/无框力矩电机（公开拆解）",
+    "reducer": "行星减速器，关节集成",
+    "encoder": "双编码器（公开拆解）",
+    "driver": "自研一体化关节驱动器",
+    "hand_dof": "全身23–43 DOF；灵巧手选配/版本差异",
+    "vision": "深度相机、IMU；部分版本配3D激光雷达",
+    "tactile": "公开未披露",
+    "force": "关节力控/电流环；六维力传感器未公开",
+    "compute": "基础版瑞芯微RK3588；EDU版可加NVIDIA Orin NX",
+    "battery": "约2h",
+    "other_hw": "身高约127cm、重约35kg、负载约2kg级",
+    "dev": "yushu SDK2、ROS/ROS2、遥控/编程接口；EDU版开放更完整，支持运动控制、感知与算法开发",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "基础版约9.9万起；G1 EDU约20万级",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 2,
+    "category": "人形机器人",
+    "brand": "yushu",
+    "company": "yushu科技",
+    "model": "H1",
+    "positioning": "高性能通用人形、科研展示",
+    "price_text": "60万–65万元",
+    "price_min": 600000.0,
+    "price_max": 650000.0,
+    "motor": "自研M107关节电机（公开口径）",
+    "reducer": "关节集成减速器；行星/谐波方案以官方为准",
+    "encoder": "双编码器/关节编码器（公开资料）",
+    "driver": "自研关节驱动器",
+    "hand_dof": "全身20–30 DOF级，手部可扩展",
+    "vision": "3D激光雷达+深度相机",
+    "tactile": "公开未披露",
+    "force": "关节力控/IMU；六维力传感器未公开",
+    "compute": "工控/边缘计算平台（具体型号未公开）",
+    "battery": "约2h",
+    "other_hw": "身高约180cm、重约47kg、最高速度约3.3m/s",
+    "dev": "SDK/ROS接口，支持运动控制、感知和二次开发；具体授权按版本",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "公开报道约65万元",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 3,
+    "category": "人形机器人",
+    "brand": "yushu",
+    "company": "yushu科技",
+    "model": "R1",
+    "positioning": "轻量人形、开发者/教育",
+    "price_text": "3.99万元起",
+    "price_min": 39900.0,
+    "price_max": 39900.0,
+    "motor": "自研关节电机",
+    "reducer": "关节集成减速器（型号未公开）",
+    "encoder": "关节编码器",
+    "driver": "集成驱动器",
+    "hand_dof": "全身26 DOF级，手部为简化/可开发结构",
+    "vision": "仿人双目相机、IMU",
+    "tactile": "公开未披露",
+    "force": "关节力控/IMU",
+    "compute": "8核高性能CPU",
+    "battery": "约1.5h",
+    "other_hw": "身高约123cm、重约25kg级、2m/s级",
+    "dev": "全栈开放，支持底层流程调用与重写，具备较强可编程性",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "公开起售价约3.99万元",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 4,
+    "category": "人形机器人",
+    "brand": "zhiyuan机器人",
+    "company": "zhiyuan机器人",
+    "model": "远征 A2",
+    "positioning": "企业级通用人形、工业/商业服务",
+    "price_text": "16.8万–100万元+",
+    "price_min": 168000.0,
+    "price_max": 1000000.0,
+    "motor": "自研PowerFlow关节模组/无框力矩电机（公开口径）",
+    "reducer": "谐波/行星关节减速器（供应链未披露）",
+    "encoder": "双编码器（关节模组公开口径）",
+    "driver": "自研关节驱动器",
+    "hand_dof": "40+ DOF；可选灵巧手",
+    "vision": "深度相机/3D视觉/激光雷达（版本不同）",
+    "tactile": "公开未披露",
+    "force": "关节力控；部分版本配六维力传感器",
+    "compute": "Orin/工控平台（以版本为准）",
+    "battery": "约2h（700Wh）",
+    "other_hw": "身高169cm、重约69kg、速度约0.8m/s",
+    "dev": "提供本体控制、运动、感知API/SDK；按版本和商务授权开放，科研/开发者版更开放",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "A2青春版约16.8万；高配/项目另计",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 5,
+    "category": "人形机器人",
+    "brand": "zhiyuan机器人",
+    "company": "zhiyuan机器人",
+    "model": "灵犀 X2",
+    "positioning": "通用人形、交互展示、科研",
+    "price_text": "10万–40万元",
+    "price_min": 100000.0,
+    "price_max": 400000.0,
+    "motor": "自研关节模组",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "27–31 DOF；旗舰版配灵巧手",
+    "vision": "深度相机/多模态视觉",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "旗舰版NVIDIA Orin NX（公开资料）",
+    "battery": "约2h（11万mAh级）",
+    "other_hw": "约1.3m级、柔性外壳",
+    "dev": "提供运动/交互开发接口；具体SDK以官方为准",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "公开报道售价约10–40万元",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 6,
+    "category": "人形机器人",
+    "brand": "zhiyuan机器人",
+    "company": "zhiyuan机器人",
+    "model": "精灵 G1",
+    "positioning": "工业/商业通用操作",
+    "price_text": "约45万元",
+    "price_min": 450000.0,
+    "price_max": 450000.0,
+    "motor": "自研关节模组",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "自研驱动器",
+    "hand_dof": "19 DOF级（公开口径）",
+    "vision": "多模态视觉/深度相机",
+    "tactile": "公开未披露",
+    "force": "关节力控/力觉接口",
+    "compute": "工控/边缘算力（未公开）",
+    "battery": "未公开",
+    "other_hw": "约1.3m级，面向科研教育和操作",
+    "dev": "项目级SDK/API，开放范围需商务确认",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "公开参考约45万元，配置不同",
+    "completeness": 85,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 7,
+    "category": "人形机器人",
+    "brand": "qiyuan jiqiren",
+    "company": "上纬新材/zhiyuan生态",
+    "model": "qiyuan Q1",
+    "positioning": "小尺寸全身力控人形、家庭陪伴、潮玩、二次开发",
+    "price_text": "1.999万–2.699万元",
+    "price_min": 19990.0,
+    "price_max": 26990.0,
+    "motor": "自研轻量化关节模组",
+    "reducer": "公开未披露",
+    "encoder": "公开未披露",
+    "driver": "公开未披露",
+    "hand_dof": "22 DOF；单臂4、腰部2、单腿6",
+    "vision": "单目摄像头",
+    "tactile": "触摸传感器",
+    "force": "全身力控；具体力传感器未披露",
+    "compute": "8核高性能处理器",
+    "battery": "215Wh；续航未公开",
+    "other_hw": "高88cm、重16kg、速度1m/s、可折叠收纳",
+    "dev": "软硬件对外开放，支持外壳DIY和二次开发；Q1标准版/探索版",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "zhiyuan生态品牌；Q1标准版19999元、探索版26999元",
+    "completeness": 77,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 8,
+    "category": "人形机器人",
+    "brand": "qiyuan jiqiren",
+    "company": "上纬新材/zhiyuan生态",
+    "model": "qiyuan T1",
+    "positioning": "可变形轮足/四足人形、移动摄影、柔性交互",
+    "price_text": "1.999万–2.999万元",
+    "price_min": 19990.0,
+    "price_max": 29990.0,
+    "motor": "自研轮足/关节模组",
+    "reducer": "公开未披露",
+    "encoder": "公开未披露",
+    "driver": "公开未披露",
+    "hand_dof": "可变形轮足人形/四足，DoF未公开",
+    "vision": "单目摄像头+2个TOF深度传感器",
+    "tactile": "触摸传感器×2",
+    "force": "公开未披露",
+    "compute": "8核高性能处理器",
+    "battery": "约2–3h",
+    "other_hw": "高100cm、重16.3±0.5kg、载荷≤3kg、轮足2.5m/s/四足3m/s",
+    "dev": "支持二次开发，接入tengxunyunWorkBuddy；开放程度以官方文档为准",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "T1售价19999元、T1 Pro 29999元",
+    "completeness": 69,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 9,
+    "category": "人形机器人",
+    "brand": "youbixuan",
+    "company": "youbixuan",
+    "model": "Walker S2",
+    "positioning": "工业制造、搬运、质检",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "高性能伺服关节/自研关节模组",
+    "reducer": "谐波减速器（供应链未披露）",
+    "encoder": "关节编码器",
+    "driver": "伺服驱动器",
+    "hand_dof": "52 DOF躯体；单手11 DOF灵巧手，指尖力12.5N",
+    "vision": "纯RGB双目视觉",
+    "tactile": "电子皮肤/触觉未公开（S2简化传感器配置）",
+    "force": "关节力控；腕部/末端力觉未公开",
+    "compute": "ARM架构四核处理器/工控平台（公开口径）",
+    "battery": "支持自主换电；续航未公开",
+    "other_hw": "约176cm/70kg级，负载15kg级",
+    "dev": "项目制开放本体控制、任务编排和接口；以行业合作/授权为主",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 10,
+    "category": "人形机器人",
+    "brand": "youbixuan",
+    "company": "youbixuan",
+    "model": "Walker S1",
+    "positioning": "工业制造、搬运",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "伺服关节/自研关节模组",
+    "reducer": "谐波/行星关节减速器",
+    "encoder": "关节编码器",
+    "driver": "伺服驱动器",
+    "hand_dof": "全身41+ DOF；手部6 DOF或11 DOF版本",
+    "vision": "双目/RGB-D视觉",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "工控平台（未公开）",
+    "battery": "未公开",
+    "other_hw": "身高172cm、体重76kg、负载15kg",
+    "dev": "项目制接口开放，需商务确认",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 77,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 11,
+    "category": "人形机器人",
+    "brand": "youbixuan",
+    "company": "youbixuan",
+    "model": "U1 Lite",
+    "positioning": "半身桌面情感交互终端、陪伴",
+    "price_text": "11.98万元",
+    "price_min": 119800.0,
+    "price_max": 119800.0,
+    "motor": "超仿生柔性关节（具体电机未公开）",
+    "reducer": "公开未披露",
+    "encoder": "公开未披露",
+    "driver": "公开未披露",
+    "hand_dof": "38 DOF；半身桌面版、无行走能力",
+    "vision": "公开未披露",
+    "tactile": "仿生皮肤/触觉交互（具体传感器未公开）",
+    "force": "公开未披露",
+    "compute": "公开未披露",
+    "battery": "约2–4h（系列口径）",
+    "other_hw": "重约13.5kg，桌面交互形态",
+    "dev": "公开SDK/API未披露；消费级产品",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "U1系列；主打情感陪伴",
+    "completeness": 54,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 12,
+    "category": "人形机器人",
+    "brand": "youbixuan",
+    "company": "youbixuan",
+    "model": "U1 Pro",
+    "positioning": "全尺寸超仿生陪伴人形",
+    "price_text": "16.98万元",
+    "price_min": 169800.0,
+    "price_max": 169800.0,
+    "motor": "超仿生柔性关节（具体电机未公开）",
+    "reducer": "公开未披露",
+    "encoder": "公开未披露",
+    "driver": "公开未披露",
+    "hand_dof": "88 DOF；全尺寸全身版",
+    "vision": "公开未披露",
+    "tactile": "仿生皮肤/触觉交互（具体传感器未公开）",
+    "force": "公开未披露",
+    "compute": "公开未披露",
+    "battery": "约2–4h（系列口径）",
+    "other_hw": "身高约168cm，全尺寸仿生设计",
+    "dev": "公开SDK/API未披露；消费级产品",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "U1系列；主打亲密陪伴",
+    "completeness": 54,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 13,
+    "category": "人形机器人",
+    "brand": "youbixuan",
+    "company": "youbixuan",
+    "model": "U1 Ultra",
+    "positioning": "商业级高动态超仿生平台",
+    "price_text": "88万–99万元",
+    "price_min": 880000.0,
+    "price_max": 990000.0,
+    "motor": "超仿生柔性关节（具体电机未公开）",
+    "reducer": "公开未披露",
+    "encoder": "公开未披露",
+    "driver": "公开未披露",
+    "hand_dof": "88 DOF级（以官方配置为准）",
+    "vision": "公开未披露",
+    "tactile": "仿生皮肤/触觉交互（具体传感器未公开）",
+    "force": "公开未披露",
+    "compute": "公开未披露",
+    "battery": "约2–4h（系列口径）",
+    "other_hw": "男版99万、女版88万；商业级高动态平台",
+    "dev": "公开SDK/API未披露；商业合作需确认",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "U1系列顶配",
+    "completeness": 54,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 14,
+    "category": "人形机器人",
+    "brand": "youbixuan",
+    "company": "youbixuan",
+    "model": "优世界 UWORLD",
+    "positioning": "消费级人形品牌/产品探索",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "未公开",
+    "reducer": "未公开",
+    "encoder": "未公开",
+    "driver": "未公开",
+    "hand_dof": "消费级人形，DoF未公开",
+    "vision": "未公开",
+    "tactile": "未公开",
+    "force": "未公开",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "具体型号/参数未公开",
+    "dev": "公开SDK/API未披露",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "新品牌，型号和价格待补充",
+    "completeness": 23,
+    "data_status": "资料较少"
+  },
+  {
+    "id": 15,
+    "category": "人形机器人",
+    "brand": "fuliye",
+    "company": "fuliye智能",
+    "model": "GR-1",
+    "positioning": "科研、医疗康复、人形开发",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研一体化关节执行器",
+    "reducer": "谐波减速器",
+    "encoder": "双编码器",
+    "driver": "一体化关节驱动器",
+    "hand_dof": "40 DOF；灵巧手版本不同",
+    "vision": "深度相机/视觉感知",
+    "tactile": "公开未披露",
+    "force": "关节力控；六维力传感器以版本为准",
+    "compute": "工控/边缘平台未公开",
+    "battery": "约2h",
+    "other_hw": "身高165cm、体重55kg",
+    "dev": "提供SDK/API、ROS接口与科研合作，具体开放范围按版本",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 85,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 16,
+    "category": "人形机器人",
+    "brand": "fuliye",
+    "company": "fuliye智能",
+    "model": "GR-2",
+    "positioning": "通用人形、科研、康复",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研执行器，关节扭矩380N·m级",
+    "reducer": "谐波减速器",
+    "encoder": "双编码器系统",
+    "driver": "一体化关节驱动器",
+    "hand_dof": "53 DOF；12 DOF灵巧手，6个阵列触觉传感器",
+    "vision": "深度相机/多模态视觉",
+    "tactile": "灵巧手6个阵列式触觉传感器",
+    "force": "关节力控/六维力接口",
+    "compute": "工控平台（未公开）",
+    "battery": "约2h",
+    "other_hw": "身高175cm、体重63kg、单臂负载3kg",
+    "dev": "提供SDK/API、ROS接口与科研合作，具体开放范围按版本",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 17,
+    "category": "人形机器人",
+    "brand": "xingdong jiyuan",
+    "company": "xingdong jiyuan",
+    "model": "STAR1",
+    "positioning": "高性能通用人形、科研",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研高扭矩关节电机",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "双腿12 DOF+双臂14 DOF+腰颈；XHAND1单手12主动DOF",
+    "vision": "多模态视觉/深度相机",
+    "tactile": "XHAND1三维力触觉，精度0.1N",
+    "force": "关节力控/三维力触觉",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "约171cm/55kg级，最高速度约3.6m/s",
+    "dev": "面向科研/开发者，开放运动控制和本体接口；商务确认",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 77,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 18,
+    "category": "人形机器人",
+    "brand": "星海图",
+    "company": "星海图",
+    "model": "R1",
+    "positioning": "具身智能研发、轮式/人形平台",
+    "price_text": "19.9万元起",
+    "price_min": 199000.0,
+    "price_max": 199000.0,
+    "motor": "自研/集成关节模组",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "20+ DOF；双臂峰值负载10kg",
+    "vision": "360°激光雷达+深度相机",
+    "tactile": "公开未披露",
+    "force": "关节力控/末端力觉（未公开）",
+    "compute": "500 TOPS处理器/Jetson平台（公开口径）",
+    "battery": "未公开",
+    "other_hw": "轮式底盘、全铝合金骨架",
+    "dev": "面向科研开发者，提供SDK/API、数据采集与算法开发接口",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "公开起售价约19.9万元",
+    "completeness": 85,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 19,
+    "category": "人形机器人",
+    "brand": "加速进化",
+    "company": "加速进化",
+    "model": "T1",
+    "positioning": "科研教育、开发者平台",
+    "price_text": "约19.9万元",
+    "price_min": 199000.0,
+    "price_max": 199000.0,
+    "motor": "自研关节模组",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "20+ DOF，手部可扩展",
+    "vision": "深度相机/IMU",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "开发者计算平台（未公开）",
+    "battery": "约2h",
+    "other_hw": "约1.2m/30kg级",
+    "dev": "SDK、ROS接口、仿真与开发文档，支持二次开发",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "官方公开售价约19.9万元",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 20,
+    "category": "人形机器人",
+    "brand": "加速进化",
+    "company": "加速进化",
+    "model": "K1",
+    "positioning": "入门开发者、教育、竞赛",
+    "price_text": "3.0万–3.9万元",
+    "price_min": 30000.0,
+    "price_max": 39000.0,
+    "motor": "自研关节模组",
+    "reducer": "关节减速器",
+    "encoder": "关节编码器",
+    "driver": "集成驱动器",
+    "hand_dof": "22 DOF",
+    "vision": "深度相机/IMU",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "开发板/工控平台（未公开）",
+    "battery": "未公开",
+    "other_hw": "身高95cm、重19.5kg",
+    "dev": "具身开发入门整机，支持二次开发，接口以官方为准",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "探索版约3.89万；宣传价约2.99万起",
+    "completeness": 85,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 21,
+    "category": "人形机器人",
+    "brand": "kaipule",
+    "company": "kaipule机器人",
+    "model": "先行者 K2",
+    "positioning": "工业物流、制造场景",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节模组",
+    "reducer": "行星/谐波组合（未披露）",
+    "encoder": "双编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "全身52 DOF；单手11 DOF，指腹25个力触点",
+    "vision": "多模态视觉/深度相机",
+    "tactile": "灵巧手指腹25个力触点",
+    "force": "手腕六维力感知",
+    "compute": "未公开",
+    "battery": "约8h（公开挑战）",
+    "other_hw": "双足/轮式版本，工业级",
+    "dev": "开发者版/项目接口，支持SDK/API，开放范围商务确认",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 85,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 22,
+    "category": "人形机器人",
+    "brand": "data",
+    "company": "data机器人",
+    "model": "Cloud Ginger",
+    "positioning": "云端智能服务机器人",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "智能柔性关节SCA",
+    "reducer": "柔性关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "柔性关节驱动器",
+    "hand_dof": "41 DOF，单手负载5kg",
+    "vision": "视觉传感器/深度相机",
+    "tactile": "公开未披露",
+    "force": "力控关节",
+    "compute": "云端+本地计算平台",
+    "battery": "未公开",
+    "other_hw": "身高158cm、体重62kg",
+    "dev": "云端机器人平台/API，面向行业项目定制",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 77,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 23,
+    "category": "人形机器人",
+    "brand": "xiaopeng",
+    "company": "xiaopeng汽车",
+    "model": "IRON",
+    "positioning": "车厂场景、门店展示、未来家务",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节电机",
+    "reducer": "谐波/行星（未披露）",
+    "encoder": "关节编码器",
+    "driver": "自研驱动器",
+    "hand_dof": "82 DOF；手部22 DOF",
+    "vision": "多模态视觉/3D曲面显示",
+    "tactile": "柔性皮肤，触觉未公开",
+    "force": "力控/IMU",
+    "compute": "3颗图灵AI芯片，2250 TOPS",
+    "battery": "全固态电池（容量未公开）",
+    "other_hw": "全尺寸人形，目标2026年底量产",
+    "dev": "内部研发为主，未公开开放SDK",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "内部试点/展示，未公开售价",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 24,
+    "category": "人形机器人",
+    "brand": "xiaomi",
+    "company": "xiaomi",
+    "model": "CyberOne",
+    "positioning": "家庭服务、技术展示",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节电机",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "21 DOF（早期公开口径）",
+    "vision": "自研视觉模组/深度相机",
+    "tactile": "公开未披露",
+    "force": "力控/IMU",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "身高177cm、体重52kg",
+    "dev": "未公开开放二次开发",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "研发/展示阶段，未公开售价",
+    "completeness": 69,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 25,
+    "category": "人形机器人",
+    "brand": "荣耀",
+    "company": "荣耀",
+    "model": "元气仔 HONOR Robotics A1",
+    "positioning": "中小型人形平台、交互陪伴、运动验证",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研高动态运动系统；电机具体型号未公开",
+    "reducer": "公开未披露（供应链含国产减速器）",
+    "encoder": "公开未披露",
+    "driver": "公开未披露（公开报道提及伺服驱动/运动控制）",
+    "hand_dof": "中小型人形平台，DoF未公开",
+    "vision": "视觉+RTK自主导航，多传感器融合",
+    "tactile": "公开未披露",
+    "force": "公开未披露",
+    "compute": "自研SoC/视觉算力（手机SoC能力迁移，具体型号未公开）",
+    "battery": "公开未披露",
+    "other_hw": "身高136.9cm，银色拟人设计",
+    "dev": "公开SDK/API未披露；消费级定位",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "荣耀自研；2026年人形机器人半马完赛/最佳步态；价格未公开",
+    "completeness": 62,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 26,
+    "category": "人形机器人",
+    "brand": "leju",
+    "company": "leju机器人",
+    "model": "夸父 Kuavo",
+    "positioning": "科研教育、工业、展示",
+    "price_text": "约30.8万元",
+    "price_min": 308000.0,
+    "price_max": 308000.0,
+    "motor": "自研/国产关节模组（未披露）",
+    "reducer": "谐波/行星（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "40 DOF级，灵巧手版本不同",
+    "vision": "深度相机/视觉感知",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "工控/边缘平台（未公开）",
+    "battery": "未公开",
+    "other_hw": "约1.6m级，支持开源鸿蒙",
+    "dev": "开源鸿蒙/ROS/开发者接口，具体SDK按版本",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "2025年公开报道均价约30.81万元",
+    "completeness": 85,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 27,
+    "category": "人形机器人",
+    "brand": "leju",
+    "company": "leju机器人",
+    "model": "R1",
+    "positioning": "消费/教育、轻量人形",
+    "price_text": "2.99万元起",
+    "price_min": 29900.000000000004,
+    "price_max": 29900.000000000004,
+    "motor": "未公开",
+    "reducer": "未公开",
+    "encoder": "未公开",
+    "driver": "未公开",
+    "hand_dof": "轻量人形，DoF未公开",
+    "vision": "未公开",
+    "tactile": "未公开",
+    "force": "未公开",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "消费级",
+    "dev": "教育/开发者接口需确认",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "公开起售价约2.99万元",
+    "completeness": 31,
+    "data_status": "资料较少"
+  },
+  {
+    "id": 28,
+    "category": "人形机器人",
+    "brand": "zhuji dongli",
+    "company": "zhuji dongli",
+    "model": "CL-1",
+    "positioning": "人形机器人、运动控制",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节模组（公开运动控制宣传）",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "人形DoF参数待补",
+    "vision": "深度相机/IMU（未完整披露）",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "全尺寸人形，强调运动控制",
+    "dev": "面向科研开发者，提供运动控制SDK/API（以官方为准）",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 69,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 29,
+    "category": "人形机器人",
+    "brand": "zhuji dongli",
+    "company": "zhuji dongli",
+    "model": "CL-2",
+    "positioning": "人形机器人、运动控制",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节模组（公开运动控制宣传）",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "人形DoF参数待补",
+    "vision": "深度相机/IMU（未完整披露）",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "全尺寸人形，强调运动控制",
+    "dev": "面向科研开发者，提供运动控制SDK/API（以官方为准）",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 69,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 30,
+    "category": "人形机器人",
+    "brand": "zhuji dongli",
+    "company": "zhuji dongli",
+    "model": "CL-3",
+    "positioning": "人形机器人、运动控制",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节模组（公开运动控制宣传）",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "31 DOF（不含手）",
+    "vision": "深度相机/IMU（未完整披露）",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "全尺寸人形，强调运动控制",
+    "dev": "面向科研开发者，提供运动控制SDK/API（以官方为准）",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 69,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 31,
+    "category": "人形机器人",
+    "brand": "zhuji dongli",
+    "company": "zhuji dongli",
+    "model": "TRON 1",
+    "positioning": "轮足机器人、开发者平台",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "轮足关节模组",
+    "reducer": "未披露",
+    "encoder": "未披露",
+    "driver": "未披露",
+    "hand_dof": "轮足平台，DoF未公开",
+    "vision": "深度相机/IMU",
+    "tactile": "未公开",
+    "force": "关节力控",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "轮足形态，面向科研",
+    "dev": "SDK/ROS接口，支持运动控制与算法开发",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 69,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 32,
+    "category": "人形机器人",
+    "brand": "zhongqing",
+    "company": "zhongqing机器人",
+    "model": "PM01",
+    "positioning": "高动态人形、科研、展示",
+    "price_text": "约18.8万元",
+    "price_min": 188000.0,
+    "price_max": 188000.0,
+    "motor": "自研一体化关节模组/谐波关节",
+    "reducer": "谐波减速器（公开专利口径）",
+    "encoder": "高/低速端双编码器（公开专利口径）",
+    "driver": "关节驱动器",
+    "hand_dof": "24 DOF；手部DoF未公开",
+    "vision": "深度相机/视觉感知",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "身高138cm、体重40kg、速度2m/s",
+    "dev": "全开放人形，支持SDK/API和二次开发",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "jingdong公开价约18.8万元",
+    "completeness": 77,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 33,
+    "category": "人形机器人",
+    "brand": "zhongqing",
+    "company": "zhongqing机器人",
+    "model": "SA01",
+    "positioning": "轻量人形、教育、开发",
+    "price_text": "约4.2万元",
+    "price_min": 42000.0,
+    "price_max": 42000.0,
+    "motor": "未公开",
+    "reducer": "未公开",
+    "encoder": "未公开",
+    "driver": "未公开",
+    "hand_dof": "轻量人形，DoF未公开",
+    "vision": "未公开",
+    "tactile": "未公开",
+    "force": "未公开",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "约1.1m级",
+    "dev": "教育/开发接口，需确认",
+    "dev_status": "待核实",
+    "manual_price": 0.0,
+    "note": "公开售价约4.2万元",
+    "completeness": 31,
+    "data_status": "资料较少"
+  },
+  {
+    "id": 34,
+    "category": "人形机器人",
+    "brand": "智平方",
+    "company": "智平方",
+    "model": "Alpha Bot",
+    "positioning": "通用具身智能机器人",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节模组",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "关节驱动器",
+    "hand_dof": "AlphaBot 2 34+ DOF；单臂负载5kg+",
+    "vision": "360°×360°全空间感知",
+    "tactile": "公开未披露",
+    "force": "力控/末端力觉",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "轮式+升降结构，垂直工作范围0–240cm",
+    "dev": "面向科研/行业项目，提供API/SDK以商务为准",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 69,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 35,
+    "category": "人形机器人",
+    "brand": "魔法原子",
+    "company": "魔法原子",
+    "model": "MagicBot Z1",
+    "positioning": "人形机器人、工业和服务场景",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节模组，最大扭矩130N·m",
+    "reducer": "未披露",
+    "encoder": "未披露",
+    "driver": "自研驱动器",
+    "hand_dof": "最高50 DOF；11 DOF灵巧手MagicHand S01",
+    "vision": "深度相机/多模态视觉",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "1369×422×200mm，约40kg",
+    "dev": "开发版/项目合作，接口待确认",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 69,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 36,
+    "category": "人形机器人",
+    "brand": "songyan dongli",
+    "company": "songyan dongli",
+    "model": "E1",
+    "positioning": "科研、教育、展示",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "自研关节模组",
+    "reducer": "未披露",
+    "encoder": "未披露",
+    "driver": "未披露",
+    "hand_dof": "23–28 DOF",
+    "vision": "深度相机/视觉感知",
+    "tactile": "公开未披露",
+    "force": "关节力控",
+    "compute": "基础算力6 TOPS+67 TOPS",
+    "battery": "2–3h",
+    "other_hw": "身高136cm、体重40kg",
+    "dev": "科研教育接口，具体SDK确认",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 85,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 37,
+    "category": "人形机器人",
+    "brand": "songyan dongli",
+    "company": "songyan dongli",
+    "model": "N2",
+    "positioning": "运动型人形、科研教育、二次开发",
+    "price_text": "3.99万元起",
+    "price_min": 39900.0,
+    "price_max": 39900.0,
+    "motor": "自研关节模组，最大关节扭矩≥150N·m",
+    "reducer": "公开未披露",
+    "encoder": "公开未披露",
+    "driver": "公开未披露",
+    "hand_dof": "18个高性能关节；单腿5 DOF、单臂4 DOF",
+    "vision": "视觉感知/深度相机（公开未完整）",
+    "tactile": "公开未披露",
+    "force": "关节力控/力矩控制",
+    "compute": "AI算力40 TOPS",
+    "battery": "公开未披露",
+    "other_hw": "身高约1.18–1.2m、重30kg，可跑跳/后空翻",
+    "dev": "标准版/EDU版支持二次开发；具体SDK/接口需确认",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "2025jingdong首发价39900元；后续价格波动大，需询价",
+    "completeness": 62,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 38,
+    "category": "人形机器人",
+    "brand": "mojia jiqiren",
+    "company": "安徽mojia智创机器人科技有限公司",
+    "model": "墨茵 Mornine M1",
+    "positioning": "全尺寸通用人形、门店讲解、家庭/商业探索",
+    "price_text": "28.58万元",
+    "price_min": 285800.0,
+    "price_max": 285800.0,
+    "motor": "未公开",
+    "reducer": "未公开",
+    "encoder": "未公开",
+    "driver": "未公开",
+    "hand_dof": "40 DOF（不含灵巧手），单手11 DOF",
+    "vision": "未公开（头部有视觉模组）",
+    "tactile": "公开未披露",
+    "force": "公开未披露",
+    "compute": "未公开",
+    "battery": "0.7kWh电池，充电2h/续航2h",
+    "other_hw": "身高167cm、重70kg、速度1m/s、臂端负载1.5kg",
+    "dev": "公开资料未披露SDK/API范围；官网设下载中心/云平台入口，建议向mojia商务确认",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "jingdong公开价28.58万元；铝合金+工程塑料+仿生硅胶",
+    "completeness": 46,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 39,
+    "category": "人形机器人",
+    "brand": "mojia jiqiren",
+    "company": "安徽mojia智创机器人科技有限公司",
+    "model": "墨宝 Mobo",
+    "positioning": "消费级家庭陪伴人形、老人/成人/儿童互动",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "未公开",
+    "reducer": "未公开",
+    "encoder": "未公开",
+    "driver": "未公开",
+    "hand_dof": "22 DOF；手部DoF未公开",
+    "vision": "空间感知层+多模态视觉（公开描述）",
+    "tactile": "柔性安全蒙皮，触觉传感器未公开",
+    "force": "公开未披露",
+    "compute": "搭载MoAgent具身智能体；芯片未公开",
+    "battery": "未公开",
+    "other_hw": "身高约0.9m、重约18kg",
+    "dev": "消费级家庭陪伴产品，公开SDK/API未披露",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "分低/中/高三档配置，价格未公开",
+    "completeness": 46,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 40,
+    "category": "轮式/复合机器人",
+    "brand": "yinhe tongyong",
+    "company": "yinhe tongyong",
+    "model": "Galbot G1",
+    "positioning": "轮式双臂、无人零售、工业操作",
+    "price_text": "63万–70万元",
+    "price_min": 630000.0,
+    "price_max": 700000.0,
+    "motor": "自研/集成关节模组",
+    "reducer": "未披露",
+    "encoder": "未披露",
+    "driver": "未披露",
+    "hand_dof": "31 DOF，轮式双臂",
+    "vision": "多模态视觉/深度相机",
+    "tactile": "公开未披露",
+    "force": "力控操作",
+    "compute": "未公开",
+    "battery": "约2h，可快换",
+    "other_hw": "约130cm/33kg（公开口径）",
+    "dev": "面向零售/工业场景，SDK/API开放范围需商务确认",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "公开零售/报道价约63–70万元",
+    "completeness": 85,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 41,
+    "category": "四足机器人",
+    "brand": "yushu",
+    "company": "yushu科技",
+    "model": "Go2",
+    "positioning": "四足消费、科研、巡检",
+    "price_text": "1.0万–4万元",
+    "price_min": 10000.0,
+    "price_max": 40000.0,
+    "motor": "自研关节电机",
+    "reducer": "行星减速器",
+    "encoder": "关节编码器",
+    "driver": "自研驱动器",
+    "hand_dof": "四足12 DOF级（版本不同）",
+    "vision": "4D超广角激光雷达、深度相机",
+    "tactile": "无/未公开",
+    "force": "关节力控/足端力估计",
+    "compute": "8核CPU；可选100 TOPS Orin NX拓展坞",
+    "battery": "约2–4h（版本不同）",
+    "other_hw": "约15kg级，最高3.5m/s",
+    "dev": "SDK2/ROS2，支持运动控制、SLAM、感知和算法开发",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "公开参考价约1–4万元",
+    "completeness": 100,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 42,
+    "category": "四足机器人",
+    "brand": "yushu",
+    "company": "yushu科技",
+    "model": "B2",
+    "positioning": "工业四足巡检、特种作业",
+    "price_text": "30万–50万元",
+    "price_min": 300000.0,
+    "price_max": 500000.0,
+    "motor": "自研关节电机",
+    "reducer": "行星/谐波关节减速器",
+    "encoder": "关节编码器",
+    "driver": "自研驱动器",
+    "hand_dof": "四足12 DOF级",
+    "vision": "3D激光雷达+高清广角相机",
+    "tactile": "公开未披露",
+    "force": "关节力控/足端力估计",
+    "compute": "工控平台（未公开）",
+    "battery": "约4h/15km，2250Wh",
+    "other_hw": "约60kg，站立负载120kg，持续负载20kg",
+    "dev": "SDK2/ROS2，支持巡检载荷、导航与行业算法开发",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "行业机型，按配置报价",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 43,
+    "category": "四足机器人",
+    "brand": "yunshenchu",
+    "company": "yunshenchu科技",
+    "model": "X30",
+    "positioning": "电力、应急、管廊巡检",
+    "price_text": "20万–50万元",
+    "price_min": 200000.0,
+    "price_max": 500000.0,
+    "motor": "自研关节电机",
+    "reducer": "关节减速器（未披露）",
+    "encoder": "关节编码器",
+    "driver": "自研驱动器",
+    "hand_dof": "四足12 DOF级",
+    "vision": "激光雷达+深度相机+红外/可见光（配置）",
+    "tactile": "公开未披露",
+    "force": "足端力估计/关节力控",
+    "compute": "工业级实时控制系统（具体算力未公开）",
+    "battery": "约2.5h（配置不同）",
+    "other_hw": "站立尺寸1000×470×585mm、<60kg、负载10kg级、1.7m/s",
+    "dev": "提供SDK/ROS接口，支持巡检载荷、导航和算法接入",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "按配置报价",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 44,
+    "category": "四足机器人",
+    "brand": "yunshenchu",
+    "company": "yunshenchu科技",
+    "model": "Lite3",
+    "positioning": "科研、轻量巡检",
+    "price_text": "5万–15万元",
+    "price_min": 50000.0,
+    "price_max": 150000.0,
+    "motor": "自研关节电机",
+    "reducer": "关节减速器",
+    "encoder": "关节编码器",
+    "driver": "自研驱动器",
+    "hand_dof": "四足12 DOF级",
+    "vision": "深度相机/激光雷达版本",
+    "tactile": "公开未披露",
+    "force": "足端力估计",
+    "compute": "工业级实时控制平台",
+    "battery": "约2h（配置不同）",
+    "other_hw": "轻量四足，持续行走负载7.5kg（公开口径）",
+    "dev": "SDK/ROS，支持运动控制和感知算法开发",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "按配置报价",
+    "completeness": 92,
+    "data_status": "资料较完整"
+  },
+  {
+    "id": 45,
+    "category": "四足机器人",
+    "brand": "mojia jiqiren",
+    "company": "安徽mojia智创机器人科技有限公司",
+    "model": "Argos",
+    "positioning": "家庭陪伴、社区巡检、厂区看护",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "未公开",
+    "reducer": "未公开",
+    "encoder": "未公开",
+    "driver": "未公开",
+    "hand_dof": "13 DOF",
+    "vision": "夜间照明巡查摄像头/画面回传",
+    "tactile": "公开未披露",
+    "force": "足端力估计/未公开",
+    "compute": "未公开",
+    "battery": "6.48km续航（小时数未公开）",
+    "other_hw": "负载5kg，可跨越灌木/砂石/斜坡",
+    "dev": "行业/家庭巡检产品，开放接口未公开；项目合作需确认",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "已公开交付第1000台；价格待补充",
+    "completeness": 46,
+    "data_status": "部分待确认"
+  },
+  {
+    "id": 46,
+    "category": "公共服务/特种机器人",
+    "brand": "mojia jiqiren",
+    "company": "安徽mojia智创机器人科技有限公司",
+    "model": "芜优 智警 R001",
+    "positioning": "交通执勤、警务服务、公共安全",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "未公开",
+    "reducer": "未公开",
+    "encoder": "未公开",
+    "driver": "未公开",
+    "hand_dof": "未公开",
+    "vision": "未公开",
+    "tactile": "未公开",
+    "force": "未公开",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "交通执勤机器人，公开硬件参数未完整披露",
+    "dev": "公安交管项目定制，开放范围不公开",
+    "dev_status": "有公开接口",
+    "manual_price": 0.0,
+    "note": "与芜湖市公安局交管部门联合推出",
+    "completeness": 15,
+    "data_status": "资料较少"
+  },
+  {
+    "id": 47,
+    "category": "公共服务/特种机器人",
+    "brand": "mojia jiqiren",
+    "company": "安徽mojia智创机器人科技有限公司",
+    "model": "智护机器人",
+    "positioning": "导诊、康养、公共服务",
+    "price_text": "0",
+    "price_min": null,
+    "price_max": null,
+    "motor": "未公开",
+    "reducer": "未公开",
+    "encoder": "未公开",
+    "driver": "未公开",
+    "hand_dof": "未公开",
+    "vision": "未公开",
+    "tactile": "未公开",
+    "force": "未公开",
+    "compute": "未公开",
+    "battery": "未公开",
+    "other_hw": "导诊/康养服务机器人，公开硬件参数未完整披露",
+    "dev": "医疗/康养项目定制，开放范围待确认",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "项目报价，待补充",
+    "completeness": 15,
+    "data_status": "资料较少"
+  },
+  {
+    "id": 48,
+    "category": "人形机器人",
+    "brand": "songyan dongli",
+    "company": "北京songyan dongli科技集团股份有限公司",
+    "model": "小布米 Bumi",
+    "positioning": "消费级/教育编程/家庭互动小型人形机器人",
+    "price_text": "9998元起（EDU版约39900元）",
+    "price_min": 9998.0,
+    "price_max": 39900.0,
+    "motor": "公开未披露",
+    "reducer": "公开未披露",
+    "encoder": "公开未披露",
+    "driver": "公开未披露",
+    "hand_dof": "约21 DOF（公开报道口径）",
+    "vision": "公开未披露完整传感器配置",
+    "tactile": "公开未披露",
+    "force": "公开未披露",
+    "compute": "公开未披露",
+    "battery": "约1–2小时（公开报道口径）；48V电池",
+    "other_hw": "身高约94cm、重约12kg、尺寸约34.5×19×94cm；支持行走、奔跑、舞蹈、编程启蒙、家庭互动",
+    "dev": "公开资料提及教育/编程和二次开发版本；具体SDK/API开放范围需官方确认",
+    "dev_status": "需商务确认",
+    "manual_price": 0.0,
+    "note": "2025-10-22发布，预售价9998元；EDU-Pro公开报价约39900元；不同版本配置需核实",
+    "completeness": 46,
+    "data_status": "部分待确认"
+  }
+];
+const CAT_ORDER = ['人形机器人','四足机器人','轮式/复合机器人','公共服务/特种机器人'];
+const CAT_COLORS = {'人形机器人':'#2f6fdd','四足机器人':'#2f9e78','轮式/复合机器人':'#7b5cc7','公共服务/特种机器人':'#d9822b'};
+const PRICE_ORDER = ['价格未公开','10万以下','10–30万','30–60万','60–100万','100万以上'];
+const DEV_ORDER = ['有公开接口','需商务确认','未披露','待核实'];
+const state = {q:'', category:'全部', brand:'全部', price:'全部', group:'category', devOnly:false, completeOnly:false, knownPriceOnly:false, sort:'default'};
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function priceBand(r){
+  if(r.price_min==null) return '价格未公开';
+  if(r.price_min < 100000) return '10万以下';
+  if(r.price_min < 300000) return '10–30万';
+  if(r.price_min < 600000) return '30–60万';
+  if(r.price_min < 1000000) return '60–100万';
+  return '100万以上';
+}
+function matches(r){
+  if(state.category!=='全部' && r.category!==state.category) return false;
+  if(state.brand!=='全部' && r.brand!==state.brand) return false;
+  if(state.price!=='全部' && priceBand(r)!==state.price) return false;
+  if(state.devOnly && r.dev_status!=='有公开接口') return false;
+  if(state.completeOnly && r.completeness<50) return false;
+  if(state.knownPriceOnly && r.price_min==null) return false;
+  if(state.q){
+    const q=state.q.toLowerCase();
+    const s=[r.brand,r.company,r.model,r.positioning,r.price_text,r.motor,r.reducer,r.encoder,r.driver,r.hand_dof,r.vision,r.tactile,r.force,r.compute,r.battery,r.other_hw,r.dev,r.note,r.category].join(' ').toLowerCase();
+    if(!s.includes(q)) return false;
+  }
+  return true;
+}
+function filtered(){
+  let a=ROBOTS.filter(matches);
+  if(state.sort==='priceAsc') a.sort((x,y)=>(x.price_min??1e15)-(y.price_min??1e15));
+  if(state.sort==='priceDesc') a.sort((x,y)=>(y.price_min??-1)-(x.price_min??-1));
+  if(state.sort==='complete') a.sort((x,y)=>y.completeness-x.completeness);
+  return a;
+}
+function priceText(r){return r.price_text && r.price_text!=='0' ? r.price_text : '未公开/项目报价';}
+function renderKPIs(){
+  const cats=new Set(ROBOTS.map(r=>r.category)); const brands=new Set(ROBOTS.map(r=>r.brand));
+  const priceKnown=ROBOTS.filter(r=>r.price_min!=null).length;
+  document.getElementById('kpis').innerHTML=[
+    ['品牌型号',ROBOTS.length+' 个'],['覆盖品牌',brands.size+' 个'],['品类',cats.size+' 个'],['有公开价格',priceKnown+' 个']
+  ].map(([l,n])=>`<div class="kpi"><div class="num">${esc(n)}</div><div class="label">${esc(l)}</div></div>`).join('');
+}
+function renderCategoryMap(){
+  const el=document.getElementById('categoryMap');
+  const counts={}; ROBOTS.forEach(r=>counts[r.category]=(counts[r.category]||0)+1);
+  el.innerHTML=CAT_ORDER.filter(c=>counts[c]).map(c=>`<div class="cat-tile ${state.category===c?'active':''}" style="background:${CAT_COLORS[c]||'#0b5cab'}" data-category="${esc(c)}"><div class="t">${esc(c)}</div><div class="s">点击筛选该品类</div><div class="n">${counts[c]||0}</div></div>`).join('');
+  el.querySelectorAll('.cat-tile').forEach(t=>t.onclick=()=>{state.category = state.category===t.dataset.category?'全部':t.dataset.category; document.getElementById('categorySel').value=state.category; render();});
+}
+function cardHTML(r){
+  const tags=[];
+  if(r.hand_dof && !/未公开/.test(r.hand_dof)) tags.push(r.hand_dof.replace(/\s+/g,' ').slice(0,30));
+  if(r.dev_status) tags.push(r.dev_status);
+  if(r.battery && !/未公开/.test(r.battery)) tags.push(r.battery.replace(/\s+/g,' ').slice(0,20));
+  return `<article class="card" style="--accent:${CAT_COLORS[r.category]||'#0b5cab'}" data-id="${r.id}" tabindex="0">
+    <div class="card-top"><span class="brand">${esc(r.brand)}</span><span class="pill">${esc(r.category)}</span></div>
+    <h3>${esc(r.model)}</h3>
+    <div class="pos">${esc(r.positioning||'定位未披露')}</div>
+    <div class="price">${esc(priceText(r))} <small></small></div>
+    <div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="progress"><i style="width:${r.completeness}%"></i></div>
+    <div class="completeness"><span>${esc(r.data_status)}</span><span>资料完整度 ${r.completeness}%</span></div>
+  </article>`;
+}
+function groupKey(r){
+  if(state.group==='category') return r.category;
+  if(state.group==='brand') return r.brand;
+  if(state.group==='price') return priceBand(r);
+  if(state.group==='dev') return r.dev_status;
+  return r.category;
+}
+function groupOrder(){
+  if(state.group==='category') return CAT_ORDER;
+  if(state.group==='price') return PRICE_ORDER;
+  if(state.group==='dev') return DEV_ORDER;
+  return [...new Set(ROBOTS.map(r=>r.brand))].sort();
+}
+function render(){
+  const data=filtered();
+  document.getElementById('resultText').textContent=`当前显示 ${data.length} / ${ROBOTS.length} 个型号`;
+  renderCategoryMap();
+  const map=document.getElementById('map');
+  if(!data.length){map.innerHTML='<div class="empty">没有符合条件的产品。请调整搜索词或筛选条件。</div>';return;}
+  const groups={}; data.forEach(r=>{const k=groupKey(r);(groups[k]=groups[k]||[]).push(r)});
+  map.innerHTML=groupOrder().filter(k=>groups[k]).map(k=>`<section class="group"><h2 class="group-title"><span>${esc(k)}</span><span class="count">${groups[k].length} 个</span></h2><div class="grid">${groups[k].map(cardHTML).join('')}</div></section>`).join('');
+  map.querySelectorAll('.card').forEach(c=>{c.onclick=()=>openDetail(Number(c.dataset.id));c.onkeydown=e=>{if(e.key==='Enter')openDetail(Number(c.dataset.id))}});
+}
+function fieldRow(k,v){
+  const val=(v===undefined||v===null||v==='')?'未公开/待确认':String(v);
+  return `<div class="k">${esc(k)}</div><div class="v">${esc(val)}</div>`;
+}
+function openDetail(id){
+  const r=ROBOTS.find(x=>x.id===id); if(!r) return;
+  document.getElementById('modalTitle').textContent=`${r.brand} ${r.model}`;
+  document.getElementById('modalSub').textContent=`${r.category} · ${r.company} · ${priceText(r)} · 资料完整度 ${r.completeness}%`;
+  const fields=[
+    ['品牌',r.brand],['公司',r.company],['型号',r.model],['品类',r.category],['定位/场景',r.positioning],['价格/报价',priceText(r)],
+    ['电机',r.motor],['减速器',r.reducer],['编码器',r.encoder],['驱动器',r.driver],['灵巧手/自由度',r.hand_dof],
+    ['视觉传感器',r.vision],['触觉传感器',r.tactile],['位姿/力觉传感器',r.force],['本地算力',r.compute],['续航时间',r.battery],
+    ['其他硬件/结构',r.other_hw],['二次开发',r.dev],['资料状态',r.data_status],['备注',r.note]
+  ];
+  document.getElementById('modalBody').innerHTML=`<div class="detail-grid">${fields.map(([k,v])=>fieldRow(k,v)).join('')}</div><div class="detail-note"><strong>核验提醒：</strong>本卡片为公开资料整理，未公开字段不做推测。价格、配置、开放能力和交付能力可能随版本或商务授权变化，采购/回收前请向厂商或授权渠道再次确认。</div>`;
+  document.getElementById('modalMask').classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeDetail(){document.getElementById('modalMask').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('closeBtn').onclick=closeDetail;
+document.getElementById('modalMask').onclick=e=>{if(e.target.id==='modalMask')closeDetail()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail(); if(e.key==='/' && document.activeElement.tagName!=='INPUT'){e.preventDefault();document.getElementById('search').focus()}});
+document.getElementById('search').oninput=e=>{state.q=e.target.value.trim();render()};
+document.getElementById('categorySel').onchange=e=>{state.category=e.target.value;render()};
+document.getElementById('brandSel').onchange=e=>{state.brand=e.target.value;render()};
+document.getElementById('priceSel').onchange=e=>{state.price=e.target.value;render()};
+document.getElementById('groupSel').onchange=e=>{state.group=e.target.value;render()};
+document.getElementById('devOnly').onchange=e=>{state.devOnly=e.target.checked;render()};
+document.getElementById('completeOnly').onchange=e=>{state.completeOnly=e.target.checked;render()};
+document.getElementById('knownPriceOnly').onchange=e=>{state.knownPriceOnly=e.target.checked;render()};
+document.getElementById('resetBtn').onclick=()=>{state.q='';state.category='全部';state.brand='全部';state.price='全部';state.group='category';state.devOnly=false;state.completeOnly=false;state.knownPriceOnly=false;document.getElementById('search').value='';document.getElementById('categorySel').value='全部';document.getElementById('brandSel').value='全部';document.getElementById('priceSel').value='全部';document.getElementById('groupSel').value='category';document.getElementById('devOnly').checked=false;document.getElementById('completeOnly').checked=false;document.getElementById('knownPriceOnly').checked=false;render()};
+document.getElementById('exportBtn').onclick=()=>{
+  const rows=filtered(); const cols=['brand','company','model','category','positioning','price_text','motor','reducer','encoder','driver','hand_dof','vision','tactile','force','compute','battery','other_hw','dev','data_status'];
+  const csv=[cols.join(',')].concat(rows.map(r=>cols.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(','))).join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='具身机器人筛选结果.csv';a.click();URL.revokeObjectURL(a.href);
+};
+// populate selects
+const catSel=document.getElementById('categorySel'); [...new Set(ROBOTS.map(r=>r.category))].forEach(c=>catSel.insertAdjacentHTML('beforeend',`<option value="${esc(c)}">${esc(c)}</option>`));
+const brandSel=document.getElementById('brandSel'); [...new Set(ROBOTS.map(r=>r.brand))].sort().forEach(b=>brandSel.insertAdjacentHTML('beforeend',`<option value="${esc(b)}">${esc(b)}</option>`));
+renderKPIs();render();
+</script>
+</body>
+</html>

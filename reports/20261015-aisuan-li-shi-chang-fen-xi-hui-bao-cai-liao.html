@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 算力市场快速演变下的硬件、生态与投资策略</title>
+<style>
+:root {
+    --bg: #f5f7fb;
+    --panel: #ffffff;
+    --text: #172033;
+    --muted: #687385;
+    --line: #e4e9f2;
+    --brand: #1f5eff;
+    --brand-2: #00a6a6;
+    --brand-soft: #eaf1ff;
+    --warning: #b45309;
+    --warning-soft: #fff7e6;
+    --danger: #b42318;
+    --danger-soft: #fff1f0;
+    --success: #067647;
+    --success-soft: #ecfdf3;
+    --radius: 14px;
+    --shadow: 0 8px 30px rgba(19, 40, 80, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at top left, rgba(31, 94, 255, .08), transparent 28rem),
+        radial-gradient(circle at top right, rgba(0, 166, 166, .08), transparent 26rem),
+        var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.report-shell { max-width: 1480px; margin: 0 auto; padding: 28px 24px 60px; }
+.report-header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #122356 0%, #1f5eff 58%, #00a6a6 120%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 38px 42px 34px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+.report-header::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -90px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .10);
+}
+.report-header .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: .08em;
+    background: rgba(255, 255, 255, .10);
+}
+.report-header h1 {
+    margin: 16px 0 10px;
+    font-size: clamp(25px, 3.4vw, 44px);
+    line-height: 1.25;
+    letter-spacing: .02em;
+    position: relative;
+    z-index: 1;
+}
+.report-header .subtitle {
+    margin: 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, .88);
+    position: relative;
+    z-index: 1;
+}
+.report-header .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .88);
+    position: relative;
+    z-index: 1;
+}
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin: -8px 0 18px;
+    position: sticky;
+    top: 12px;
+    z-index: 40;
+    padding: 6px 0;
+    pointer-events: none;
+}
+.toolbar .btn { pointer-events: auto; }
+.btn {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(19, 40, 80, .05);
+}
+.btn:hover { border-color: var(--brand); color: var(--brand); }
+
+/* 负面 / 禁止 / 不需要做的高亮样式 */
+mark.hl-danger {
+    background: #ffe4e6;
+    color: #be123c;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 0 4px;
+    box-shadow: inset 0 -1px 0 #fecdd3;
+}
+mark.hl-warning {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 0 4px;
+    box-shadow: inset 0 -1px 0 #fde68a;
+}
+.hl-danger-block {
+    background: linear-gradient(90deg, #fff1f2, #fff7ed);
+    border-left: 4px solid #e11d48;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: #9f1239;
+    font-weight: 600;
+    list-style-position: inside;
+}
+.hl-heading-danger {
+    color: #b42318 !important;
+    border-left-color: #dc2626 !important;
+    background: linear-gradient(90deg, #fff1f0, transparent) !important;
+}
+@media print {
+    mark.hl-danger,
+    .hl-danger-block {
+        background: #ffe4e6 !important;
+    }
+    mark.hl-warning {
+        background: #fef3c7 !important;
+    }
+}
+.layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+body.sidebar-collapsed .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+body.sidebar-collapsed .sidebar {
+    display: none;
+}
+.sidebar {
+    position: sticky;
+    top: 18px;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 16px 16px;
+    max-height: calc(100vh - 36px);
+    overflow: auto;
+}
+.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 0 6px;
+}
+.sidebar .toc {
+    border-left: 1px solid var(--line);
+    padding-left: 10px;
+}
+.sidebar .toc ul { list-style: none; margin: 0; padding-left: 0; }
+.sidebar .toc ul ul { padding-left: 14px; margin-top: 3px; }
+.sidebar .toc li { margin: 2px 0; }
+.sidebar .toc a {
+    display: block;
+    padding: 5px 8px;
+    border-radius: 8px;
+    color: #3c4658;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+.sidebar .toc a:hover {
+    background: var(--brand-soft);
+    color: var(--brand);
+    text-decoration: none;
+}
+.content {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 34px 42px 48px;
+}
+.content > h2,
+.content > h3,
+.content > h4 { scroll-margin-top: 18px; }
+.content > h2 {
+    margin: 42px 0 16px;
+    padding: 10px 0 10px 14px;
+    border-left: 5px solid var(--brand);
+    background: linear-gradient(90deg, var(--brand-soft), transparent);
+    border-radius: 8px;
+    font-size: 25px;
+    line-height: 1.35;
+}
+.content > h2:first-child { margin-top: 0; }
+.content > h3 {
+    margin: 32px 0 12px;
+    font-size: 19px;
+    color: #14234b;
+}
+.content > h4 { margin: 24px 0 10px; font-size: 16px; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+strong { color: #0f2d6b; }
+blockquote {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border-left: 4px solid var(--brand-2);
+    background: #f0fdfa;
+    border-radius: 0 10px 10px 0;
+    color: #315054;
+}
+blockquote p { margin: 4px 0; }
+code {
+    background: #eef2f8;
+    border: 1px solid #e0e6f0;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: .92em;
+}
+pre {
+    background: #101a33;
+    color: #eaf1ff;
+    padding: 16px 18px;
+    border-radius: 12px;
+    overflow: auto;
+    line-height: 1.6;
+}
+pre code { background: none; border: 0; padding: 0; color: inherit; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 22px;
+    font-size: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    vertical-align: top;
+    text-align: left;
+}
+th {
+    background: linear-gradient(180deg, #eef4ff, #e5edff);
+    color: #14234b;
+    font-weight: 700;
+    white-space: nowrap;
+}
+tr:nth-child(even) td { background: #fbfcff; }
+tr:hover td { background: #f5f9ff; }
+.table-wrap { overflow-x: auto; margin: 16px 0 22px; border-radius: 10px; }
+.table-wrap table { margin: 0; min-width: 720px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+.report-footer {
+    margin-top: 22px;
+    padding: 18px 6px 0;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+@media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .content { padding: 26px 20px 36px; }
+    .report-header { padding: 28px 24px; }
+}
+@media print {
+    body { background: #fff; }
+    .report-shell { max-width: none; padding: 0; }
+    .report-header { border-radius: 0; box-shadow: none; margin-bottom: 18px; padding: 22px 24px; }
+    .toolbar, .sidebar { display: none !important; }
+    .layout { display: block; }
+    .content { border: 0; border-radius: 0; box-shadow: none; padding: 0 10mm; }
+    .content > h2 { background: #f2f5fb; }
+    table { font-size: 10.5pt; }
+    .table-wrap table { min-width: 0; }
+    a { color: inherit; }
+    .report-footer { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="report-shell">
+    <header class="report-header">
+        <span class="eyebrow">内部汇报材料 · AI INFRA</span>
+        <h1>AI 算力市场快速演变下的硬件、生态与投资策略</h1>
+        <p class="subtitle">硬件格局、生态护城河、投资策略与 GPU 资源选型</p>
+        <div class="meta">
+            <span>版本：v1.0</span>
+            <span>生成日期：2026-10-15</span>
+            <span>重点：AI 算力市场变化极快</span>
+        </div>
+    </header>
+
+    <div class="toolbar">
+        <button class="btn" id="sidebarToggle" type="button" aria-pressed="false">隐藏目录</button>
+        <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+        <button class="btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">回到顶部</button>
+    </div>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <h2>目录</h2>
+            <nav class="toc">
+                <div class="toc">
+<ul>
+<li><a href="#0">0. 汇报摘要</a></li>
+<li><a href="#1">1. 市场第一性原理：变化极快</a><ul>
+<li><a href="#11-">1.1 三个周期错配(错误的时间-对的事)</a></li>
+<li><a href="#12">1.2 算力资产的四类贬值</a></li>
+<li><a href="#13">1.3 核心指标切换</a></li>
+</ul>
+</li>
+<li><a href="#2">2. 硬件格局对比</a><ul>
+<li><a href="#21">2.1 阵营对比</a></li>
+<li><a href="#22">2.2 分维度判断</a></li>
+<li><a href="#23">2.3 硬件结论</a></li>
+</ul>
+</li>
+<li><a href="#3-nvidia">3. NVIDIA 生态护城河与价格武器</a><ul>
+<li><a href="#31">3.1 生态地图</a></li>
+<li><a href="#32">3.2 护城河拆解</a></li>
+<li><a href="#33-tco">3.3 价格与 TCO 逻辑</a></li>
+</ul>
+</li>
+<li><a href="#4">4. 近期投资决策框架</a><ul>
+<li><a href="#41">4.1 四道闸门</a></li>
+<li><a href="#42-vs">4.2 租 vs 买</a></li>
+<li><a href="#43">4.3 投资建议</a></li>
+</ul>
+</li>
+<li><a href="#5-gpu">5. GPU 资源选型建议</a><ul>
+<li><a href="#51-gpu">5.1 中小企业垂直领域 GPU 选型补充</a></li>
+<li><a href="#_1">明确不建议</a></li>
+</ul>
+</li>
+<li><a href="#6">6. 采购与租赁策略</a><ul>
+<li><a href="#61">6.1 租买组合</a></li>
+<li><a href="#62">6.2 合同与供应链</a></li>
+<li><a href="#63">6.3 基建预留</a></li>
+<li><a href="#64">6.4 决策节奏</a></li>
+</ul>
+</li>
+<li><a href="#7">7. 风险与监测指标</a><ul>
+<li><a href="#71">7.1 主要风险</a></li>
+<li><a href="#72">7.2 持续监测</a></li>
+<li><a href="#73">7.3 相对触发条件</a></li>
+</ul>
+</li>
+<li><a href="#8">8. 汇报结论</a><ul>
+<li><a href="#_2">一句话总结</a></li>
+</ul>
+</li>
+<li><a href="#a">附录 A：关键指标定义</a></li>
+<li><a href="#b">附录 B：待补充信息</a></li>
+</ul>
+</div>
+
+            </nav>
+        </aside>
+        <main class="content">
+            <blockquote>
+<p>文档性质：内部汇报 / 讨论材料<br />
+版本：v1.0<br />
+说明：本文基于公开产业信息与工程经验整理，具体产品、份额、价格随市场快速变化，需按季度更新。<br />
+待补充：投资规模、目标场景、所在地区、电力/机房条件、目标ROI、计划时间窗口。</p>
+</blockquote>
+<hr />
+<h2 id="0">0. 汇报摘要</h2>
+<ol>
+<li><strong>AI 算力市场变化极快</strong>：芯片约 1–2 年一代，软件生态 6–12 个月一变，模型需求 3–6 个月就可能转向。</li>
+<li><strong>NVIDIA 确实是系统级垄断，但有风险</strong>：CUDA 软件栈 + NVLink/NVSwitch + 系统交付 + 供应链优先级 + 客户惯性。</li>
+<li><strong>算力投资的核心不是买最强 GPU</strong>，而是在技术贬值前收回现金流。指标应从 TFLOPS 转向有效算力、每 token 成本、利用率、迁移成本和残值流动性。</li>
+<li><strong>训练市场 NVIDIA 仍难替代；推理市场将碎片化</strong>，AMD、Intel、国产卡和自研 ASIC 都有机会。</li>
+</ol>
+<hr />
+<h2 id="1">1. 市场第一性原理：变化极快</h2>
+<h3 id="11-">1.1 三个周期错配(错误的时间-对的事)</h3>
+<table>
+<thead>
+<tr>
+<th>周期</th>
+<th>变化速度</th>
+<th>对投资的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>芯片架构</td>
+<td>约 1–2 年一代</td>
+<td>今天的高端卡,随着新卡<strong>算力成倍增长</strong>，18 个月后可能变成次高端，价格和租金快速下移</td>
+</tr>
+<tr>
+<td>软件生态</td>
+<td>6–12 个月明显变化</td>
+<td>CUDA 仍强，但 ROCm、CANN、oneAPI、Triton 等持续追赶，迁移成本在<strong>AI 辅助开发正在降低迁移成本</strong></td>
+</tr>
+<tr>
+<td>模型需求</td>
+<td>3–6 个月就可能变</td>
+<td>MoE、长上下文、推理时计算、KVCache等算法改变对显存、带宽和通信的需求</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12">1.2 算力资产的四类贬值</h3>
+<ol>
+<li><strong>技术性贬值</strong>：新一代 GPU 发布，旧卡的性能不够预期而导致收益随之下降。</li>
+<li><strong>生态性贬值</strong>：旧卡有可能不支持最新框架、算子或量化格式。</li>
+<li><strong>供给性贬值</strong>：HBM、CoWoS、出口管制导致供货和价格剧烈波动。</li>
+<li><strong>需求性贬值</strong>：训练需求转向推理，或模型架构变化，使原有配置不再匹配。</li>
+</ol>
+<h3 id="13">1.3 核心指标切换</h3>
+<p>不要只看：</p>
+<ul>
+<li>TFLOPS</li>
+<li>显存容量</li>
+<li>单卡价格</li>
+</ul>
+<p>更要看：</p>
+<ul>
+<li>每有效 PFLOPS·月成本</li>
+<li>每百万 token 推理成本</li>
+<li>集群规模的有效率 / MFU (跑车走国道)</li>
+<li>故障率和恢复时间</li>
+<li>软件迁移和调优成本</li>
+<li>二手残值和退出流动性</li>
+<li>电力和液冷成本</li>
+</ul>
+<p><strong>结论：只看峰值算力会快速贬值，真正场景化的有效算力和现金流才是王道。</strong></p>
+<hr />
+<h2 id="2">2. 硬件格局对比</h2>
+<h3 id="21">2.1 阵营对比</h3>
+<table>
+<thead>
+<tr>
+<th>阵营</th>
+<th>当前定位</th>
+<th>优势</th>
+<th>短板</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA</td>
+<td>训练与推理主力，生态最强</td>
+<td>H100/H200/B200/GB200，NVLink、InfiniBand、CUDA 全栈成熟</td>
+<td><strong>价格高，供货，中间商、渠道、政治博弈和配额受限</strong></td>
+<td>大模型训练、高性能推理、企业级 AI</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>最现实的第二供应商</td>
+<td>MI300X/MI325X 大显存、性价比高</td>
+<td>ROCm 生态、通信和调优仍弱于 CUDA</td>
+<td>大内存推理、部分训练、成本敏感场景</td>
+</tr>
+<tr>
+<td>Intel</td>
+<td>性价比和开放网络挑战者</td>
+<td>Gaudi 3、以太网开放路线、价格有吸引力</td>
+<td>软件生态弱、客户信任和战略连续性不足</td>
+<td>价格敏感型推理、特定云厂商合作</td>
+</tr>
+<tr>
+<td>国产 GPU</td>
+<td>受限市场替代主力</td>
+<td>政策支持、供应安全、信创市场</td>
+<td>先进制程/HBM 受限，软件碎片化，集群效率待验证</td>
+<td>政企、信创、私有化、国产替代</td>
+</tr>
+<tr>
+<td>云厂商自研 ASIC</td>
+<td>推理市场重要变量</td>
+<td>特定模型下成本低、规模大</td>
+<td>通用性差、生态封闭</td>
+<td>大厂内部推理、推荐、搜索等</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22">2.2 分维度判断</h3>
+<ul>
+<li><strong>单卡算力与精度</strong>：NVIDIA 在 FP8/FP4、Transformer Engine、低精度训练上领先，且软件能把精度真正用起来。</li>
+<li><strong>显存与带宽</strong>：AMD 大显存卡对长上下文、大模型推理友好；国产卡受 HBM 供应限制明显。</li>
+<li><strong>互连与集群</strong>：NVLink/NVSwitch/NCCL/InfiniBand 是 NVIDIA 最深护城河；AMD、Intel、国产仍在追赶。</li>
+<li><strong>制程与供应链</strong>：NVIDIA 优先获得先进制程、CoWoS 和 HBM产能被锁定；国产受出口管制影响最大。</li>
+<li><strong>地缘与市场分割</strong>：中国市场形成“双轨制”：商业市场追求 CUDA 生态和 TCO，信创/政企市场追求供应安全和自主可控。</li>
+</ul>
+<h3 id="23">2.3 硬件结论</h3>
+<ul>
+<li><strong>训练</strong>：NVIDIA 明显领先，优势来自单卡 + 互连 + 软件生态 + 系统交付。</li>
+<li><strong>推理</strong>：将走向多元化，价格和每 token 成本决定份额。</li>
+<li><strong>国产替代</strong>：最大瓶颈是软件生态、以及HBM 供应量和集群稳定性，不只是纸面算力。</li>
+</ul>
+<hr />
+<h2 id="3-nvidia">3. NVIDIA 生态护城河与价格武器</h2>
+<h3 id="31">3.1 生态地图</h3>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>代表能力</th>
+<th>护城河作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编程模型</td>
+<td>CUDA、PTX、Triton 后端</td>
+<td>开发者默认选择，虽然deepseek与昇腾有适配，但仍有差距</td>
+</tr>
+<tr>
+<td>算子库</td>
+<td>cuDNN、cuBLAS、TensorRT、TensorRT-LLM</td>
+<td>性能开箱即用</td>
+</tr>
+<tr>
+<td>通信集群</td>
+<td>NCCL、NVLink、NVSwitch、InfiniBand</td>
+<td>万卡训练关键</td>
+</tr>
+<tr>
+<td>框架支持</td>
+<td>PyTorch、TensorFlow、JAX、vLLM、DeepSpeed</td>
+<td>新模型优先适配</td>
+</tr>
+<tr>
+<td>系统交付</td>
+<td>DGX、HGX、GB200 NVL72、DGX Cloud</td>
+<td>客户可“照抄作业”</td>
+</tr>
+<tr>
+<td>上下游</td>
+<td>台积电、HBM、OEM、云厂商、AI 实验室</td>
+<td>优先供货与生态飞轮</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32">3.2 护城河拆解</h3>
+<ol>
+<li><strong>开发者规模与惯性</strong>：主流论文、开源模型、训练脚本默认优先 CUDA。</li>
+<li><strong>软硬件协同设计</strong>：GPU、NVLink、NVSwitch、DPU、网卡、系统软件一起优化。</li>
+<li><strong>通信与集群能力</strong>：NCCL + NVLink + InfiniBand 形成大规模训练参考架构。</li>
+<li><strong>上下游绑定</strong>：上游锁定先进制程、HBM、OEM；下游绑定云厂商、大模型公司和行业客户。</li>
+<li><strong>供应链优先级</strong>：供不应求时，谁能拿到货，谁就能更快训练和上线。</li>
+</ol>
+<h3 id="33-tco">3.3 价格与 TCO 逻辑</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>NVIDIA</th>
+<th>AMD / Intel / 国产</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>采购单价</td>
+<td>高，热门型号溢价明显</td>
+<td>通常更低，部分国产卡有补贴才有优惠，价格不是唯一考核重点</td>
+</tr>
+<tr>
+<td>软件迁移成本</td>
+<td>最小，CUDA 默认支持</td>
+<td>需要适配、调优、重写算子</td>
+</tr>
+<tr>
+<td>有效算力 / MFU</td>
+<td>高，工具链成熟</td>
+<td>纸面算力接近，实际 MFU 常低一截</td>
+</tr>
+<tr>
+<td>集群稳定性</td>
+<td>大规模验证充分</td>
+<td>大规模案例和经验较少</td>
+</tr>
+<tr>
+<td>交付确定性</td>
+<td>强，但排队和配额仍存在</td>
+<td>受产能、制裁、供应链影响大</td>
+</tr>
+<tr>
+<td>二手残值 / 租赁价值</td>
+<td>高，云上需求强</td>
+<td>较低，流通性弱</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论：NVIDIA 通常没有标签价格优势，其溢价来自更低的迁移成本、更高的有效利用率、更稳的集群和更高的退出残值。</strong></p>
+<hr />
+<h2 id="4">4. 近期投资决策框架</h2>
+<h3 id="41">4.1 四道闸门</h3>
+<table>
+<thead>
+<tr>
+<th>判断闸门</th>
+<th>不通过时</th>
+<th>通过时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否有 6–12 个月稳定负载或合同？</td>
+<td>先租，不买</td>
+<td>可考虑自建基础盘</td>
+</tr>
+<tr>
+<td>年化利用率能否 &gt;60%–70%？</td>
+<td>租买结合，控制规模</td>
+<td>可采购</td>
+</tr>
+<tr>
+<td>是否有 CUDA/分布式/推理优化团队？</td>
+<td>用云或托管</td>
+<td>可自建</td>
+</tr>
+<tr>
+<td>退出流动性是否好？</td>
+<td>不买冷门卡</td>
+<td>买主流型号</td>
+</tr>
+<tr>
+<td>回本周期是否 &lt;18–24 个月？</td>
+<td>谨慎或租赁</td>
+<td>可投资</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-vs">4.2 租 vs 买</h3>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>适用条件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>以租为主</td>
+<td>需求不稳、追新、短期项目、缺工程团队</td>
+<td>保留弹性，避免重资产风险</td>
+</tr>
+<tr>
+<td>以买为主</td>
+<td>有稳定负载、利用率 &gt;60%–70%、电/网/液冷就绪、回本 &lt;18–24 个月</td>
+<td>只买流动性好的主流型号</td>
+</tr>
+<tr>
+<td>租买混合</td>
+<td>有基础负载，同时存在峰值和新架构验证需求</td>
+<td>自建/预留基础盘，云上弹性补充</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43">4.3 投资建议</h3>
+<ul>
+<li><strong>需求不稳定、追新、缺团队</strong>：租。</li>
+<li><strong>有稳定推理/微调负载</strong>：买一小批主流 NVIDIA 卡做基础盘，峰值租。</li>
+<li><strong>大模型预训练</strong>：优先租或合建最新一代 NVIDIA 集群。</li>
+<li><strong>GPU 云/算力租赁</strong>：只买流动性最好的型号，最好有 take-or-pay 合同。</li>
+<li><strong>信创/政企</strong>：国产卡单列预算，必须包含软件迁移、适配和驻场成本。</li>
+</ul>
+<hr />
+<h2 id="5-gpu">5. GPU 资源选型建议</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐算力</th>
+<th>买/租</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大模型预训练</td>
+<td>GB200 NVL72、B200、H200、H100</td>
+<td>租优先或合建</td>
+<td>NVLink + InfiniBand，生态优先</td>
+</tr>
+<tr>
+<td>行业模型微调</td>
+<td>H100、H200、A100 80GB、L40S、H20</td>
+<td>买基础盘 + 租峰值</td>
+<td>显存、带宽、框架兼容</td>
+</tr>
+<tr>
+<td>在线推理 / API</td>
+<td>L40S、L4、H20、H100、H200、MI300X</td>
+<td>混合</td>
+<td>每百万 token 成本、KV Cache、并发</td>
+</tr>
+<tr>
+<td>长上下文推理</td>
+<td>H200、H20、MI300X/MI325X</td>
+<td>租买均可</td>
+<td>大 HBM 容量和带宽</td>
+</tr>
+<tr>
+<td>信创 / 政企</td>
+<td>昇腾、海光、寒武纪等</td>
+<td>政策驱动采购</td>
+<td>预留迁移、适配、驻场预算</td>
+</tr>
+<tr>
+<td>小团队实验</td>
+<td>云上租 4090、A100、H100</td>
+<td>租，不买</td>
+<td>避免自建机房</td>
+</tr>
+<tr>
+<td>中小企业垂直模型微调</td>
+<td>RTX PRO 6000、RTX PRO 5000、RTX 5090</td>
+<td>自建 + 云上补充</td>
+<td>单机 1–8 卡，性价比高；显存决定模型上限，无 NVLink，需关注散热与功耗</td>
+</tr>
+<tr>
+<td>中小企业轻量推理 / 边缘</td>
+<td>RTX 5090、RTX PRO 5000、RTX PRO 6000</td>
+<td>买或租</td>
+<td>适合 RAG、Agent、垂类模型私有化；优先看显存、量化能力和每 token 成本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="51-gpu">5.1 中小企业垂直领域 GPU 选型补充</h3>
+<p>对于中小企业的垂直领域模型训练与私有化部署，RTX 5090、RTX PRO 5000、RTX PRO 6000 这类工作站级或高端消费级 GPU 有明显性价比优势，尤其适合以下场景：</p>
+<ul>
+<li>7B–32B 垂直模型的 LoRA / QLoRA 微调；</li>
+<li>70B 级模型的量化推理或轻量微调；</li>
+<li>RAG、Agent、知识库问答、代码助手、行业客服等私有化部署；</li>
+<li>小规模多卡单机训练、模型蒸馏和算法验证；</li>
+<li>预算有限、机房条件一般、但需要数据不出域的中小企业。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>型号</th>
+<th>定位与优势</th>
+<th>更适合的场景</th>
+<th>注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTX 5090</td>
+<td>高端消费级旗舰，32GB 级显存，FP4/低精度能力较强，单卡性价比高</td>
+<td>7B–14B 全量微调、14B–32B QLoRA、单机推理、Agent / RAG</td>
+<td>显存仍有限，不适合大规模预训练；无 NVLink，多卡通信弱；高功耗，需重视散热和电源</td>
+</tr>
+<tr>
+<td>RTX PRO 5000</td>
+<td>工作站级专业卡，驱动、ECC 和稳定性更适合企业</td>
+<td>14B–32B 微调、70B 量化推理、小规模训练、垂类模型私有化</td>
+<td>显存和互连能力有限，大规模训练仍需 H100/H200 级集群</td>
+</tr>
+<tr>
+<td>RTX PRO 6000</td>
+<td>工作站旗舰，大显存，适合中小模型训练和高吞吐推理</td>
+<td>32B–70B 量化微调/推理、垂直领域模型训练、小规模多卡</td>
+<td>功耗和散热要求高；采购前确认机箱、电源、液冷/风道；仍不等同于数据中心级 H100/H200</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">明确不建议</h3>
+<ul>
+<li>无合同、无稳定负载就盲目囤卡，转手贸易快进快出，勿加杠杆。</li>
+<li>大规模采购冷门国产训练卡。</li>
+<li>用消费卡盲目大规模建设生产级多租户数据中心；中小企业自用垂类模型可以评估，但要控制规模、散热和合规风险。</li>
+<li>为纸面峰值支付过高溢价。</li>
+<li>签 3–5 年单一架构锁定合同。</li>
+<li>忽略电力、液冷、网络和软件迁移成本。</li>
+</ul>
+<hr />
+<h2 id="6">6. 采购与租赁策略</h2>
+<h3 id="61">6.1 租买组合</h3>
+<ul>
+<li><strong>基础负载</strong>：自建或长期预留，追求单位成本。</li>
+<li><strong>峰值负载</strong>：公有云或第三方算力租赁，追求弹性。</li>
+<li><strong>新架构验证</strong>：先租最新卡做 POC，验证后再决定是否采购。</li>
+<li><strong>模型训练</strong>：优先租整集群，避免把架构风险变成固定资产风险。</li>
+</ul>
+<h3 id="62">6.2 合同与供应链</h3>
+<ul>
+<li>优先 <strong>1 年期承诺</strong>，少签 3–5 年单一架构锁定。</li>
+<li>争取置换、回购、升级、按需扩容条款。</li>
+<li>多供应商策略：NVIDIA 为主，AMD/国产作为第二来源和谈判筹码，但必须通过自身模型 POC。</li>
+<li>只买流动性好、市场认可度高的型号。</li>
+</ul>
+<h3 id="63">6.3 基建预留</h3>
+<p>因为下一代 GPU 功率密度和互连需求继续上升：</p>
+<ul>
+<li>电力容量留冗余。</li>
+<li>机柜功率和液冷提前设计。</li>
+<li>网络支持 InfiniBand 和高速以太网。</li>
+<li>存储和 CPU 不要成为瓶颈。</li>
+</ul>
+<p><strong>很多人不是被 GPU 卡死，而是被电力、散热和网络卡死。英伟达正以机柜级系统重新定义数据中心基础设施</strong></p>
+<h3 id="64">6.4 决策节奏</h3>
+<ul>
+<li>小步快跑，按季度重估。</li>
+<li>需求、租金、残值、新卡交付变化后，重新计算租买比例。</li>
+<li>避免一次性大规模囤卡。</li>
+</ul>
+<hr />
+<h2 id="7">7. 风险与监测指标</h2>
+<h3 id="71">7.1 主要风险</h3>
+<ul>
+<li>技术路线快速切换，旧卡贬值。</li>
+<li>HBM、CoWoS、出口管制带来供应和价格波动。</li>
+<li>云租金和二手残值波动。</li>
+<li>模型架构转向 MoE、长上下文、推理时计算。</li>
+<li>云厂商自研 ASIC 冲击推理价格。</li>
+<li>电力、液冷、网络成为实际瓶颈。</li>
+</ul>
+<h3 id="72">7.2 持续监测</h3>
+<ol>
+<li>NVIDIA B200/GB200/Rubin 交付、能效和价格。</li>
+<li>AMD ROCm 在自身模型上的验证进度。</li>
+<li>云上 H100/H200 租金、spot 价格和交付周期。</li>
+<li>HBM、CoWoS 和出口管制变化。</li>
+<li>模型趋势：MoE、长上下文、RL post-training。</li>
+<li>自研 ASIC 对推理成本的冲击。</li>
+<li>二手 GPU 市场流动性和残值。</li>
+</ol>
+<h3 id="73">7.3 相对触发条件</h3>
+<ul>
+<li>如果最新一代卡每 token 成本低 30% 以上，且供货稳定，应认真迁移。</li>
+<li>如果 ROCm/CANN 通过核心模型验证，可把 AMD/国产作为第二来源。</li>
+<li>如果云上租金持续下降，应增加租赁比例。</li>
+<li>如果电力/液冷成本占比快速上升，选卡时能效权重必须提高。</li>
+</ul>
+<hr />
+<h2 id="8">8. 汇报结论</h2>
+<ol>
+<li><strong>市场变化极快，算力投资必须从“买硬件”转向“买现金流和退出弹性”。</strong></li>
+<li><strong>NVIDIA 短期仍是训练和高端推理的首选，但不应 All-in 单一架构。</strong></li>
+<li><strong>AMD 可作为第二供应商，国产卡主要用于信创和供应安全场景。</strong></li>
+<li><strong>推理市场将碎片化，应以每 token 成本为核心配置多元算力。</strong></li>
+<li><strong>近期最优组合：主流 NVIDIA 卡做基础盘 + 云上弹性租用 + 小规模验证新架构。</strong></li>
+</ol>
+<h3 id="_2">一句话总结</h3>
+<p><strong>在 AI 算力市场极快变化的前提下，近期最合理的投资策略是：以通用 NVIDIA 算力为锚，租买结合，按工作负载配卡，控制回本周期，保留向新架构和多元算力切换的权利。</strong></p>
+<hr />
+<h2 id="a">附录 A：关键指标定义</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>含义</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效算力 / MFU</td>
+<td>实际可持续训练/推理吞吐与理论峰值之比</td>
+<td>判断真实性能</td>
+</tr>
+<tr>
+<td>$/有效 PFLOPS·月</td>
+<td>每单位有效算力每月的综合成本</td>
+<td>比较自建与租赁</td>
+</tr>
+<tr>
+<td>$/百万 token</td>
+<td>每百万 token 推理综合成本</td>
+<td>推理选型和定价</td>
+</tr>
+<tr>
+<td>利用率</td>
+<td>实际使用时长 / 可用时长</td>
+<td>决定租买经济性</td>
+</tr>
+<tr>
+<td>回本周期</td>
+<td>累计净现金流覆盖初始投资所需时间</td>
+<td>控制技术贬值风险</td>
+</tr>
+<tr>
+<td>残值流动性</td>
+<td>二手转让价格和成交速度</td>
+<td>判断退出风险</td>
+</tr>
+<tr>
+<td>迁移成本</td>
+<td>代码、算子、调优、运维和人员培训成本</td>
+<td>评估非 NVIDIA 卡真实 TCO</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b">附录 B：待补充信息</h2>
+<ul>
+<li>[ ] 投资预算与资金来源</li>
+<li>[ ] 目标工作负载：训练 / 微调 / 推理 / 混合</li>
+<li>[ ] 模型规模和上下文长度</li>
+<li>[ ] 预计利用率与客户合同</li>
+<li>[ ] 所在地区与合规要求</li>
+<li>[ ] 机房电力、制冷、网络条件</li>
+<li>[ ] 团队 CUDA / ROCm / CANN 能力</li>
+<li>[ ] 目标回本周期和退出方式</li>
+<li>[ ] 是否考虑 AMD、Intel、国产卡作为第二来源</li>
+</ul>
+        </main>
+    </div>
+
+    <footer class="report-footer">
+        <span>来源：AI算力市场分析_汇报材料.md</span>
+        <span>说明：公开产业信息整理，具体产品、份额与价格需按季度更新。</span>
+    </footer>
+</div>
+
+<script>
+document.querySelectorAll('.content table').forEach(function(table) {
+    if (!table.parentElement.classList.contains('table-wrap')) {
+        var wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+    }
+});
+document.querySelectorAll('.toc a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        document.querySelectorAll('.toc a').forEach(function(a) { a.classList.remove('active'); });
+        link.classList.add('active');
+    });
+});
+
+(function() {
+    var storageKey = 'ai-report-sidebar-collapsed';
+    var btn = document.getElementById('sidebarToggle');
+
+    function applySidebarState(collapsed) {
+        document.body.classList.toggle('sidebar-collapsed', collapsed);
+        if (btn) {
+            btn.textContent = collapsed ? '显示目录' : '隐藏目录';
+            btn.setAttribute('aria-pressed', collapsed ? 'true' : 'false');
+        }
+        try {
+            localStorage.setItem(storageKey, collapsed ? '1' : '0');
+        } catch (e) {}
+    }
+
+    if (btn) {
+        var saved = '0';
+        try {
+            saved = localStorage.getItem(storageKey) || '0';
+        } catch (e) {}
+        applySidebarState(saved === '1');
+        btn.addEventListener('click', function() {
+            applySidebarState(!document.body.classList.contains('sidebar-collapsed'));
+        });
+    }
+})();
+
+/* 负面、禁止、不建议、风险类表达高亮 */
+(function() {
+    var dangerWords = [
+        '明确不建议', '不建议', '禁止', '不得', '不可', '不要', '不能',
+        '不推荐', '不适合', '避免', '切勿', '勿加杠杆', '不投', '不买',
+        '不通过', '不采用', '拒绝', '盲目囤卡', '冷门国产训练卡',
+        '生产级多租户数据中心', '纸面峰值', '单一架构锁定',
+        '忽略电力', '忽略液冷', '忽略网络', '不作为'
+    ];
+    var warningWords = [
+        '风险', '短板', '受限', '贬值', '下跌', '断崖', '卡死', '瓶颈',
+        '压力', '亏损', '失败', '不确定', '谨慎', '出口管制', '政治博弈',
+        '配额受限', '产能受限', '供应紧张', '二手残值低', '流通性弱',
+        '生态弱', '差距', '弱于', '落后', '不足', '难以', '迁移成本',
+        '故障率', '停机', '低利用率', '电费', '散热', '功耗', '排队',
+        '溢价', '碎片化', '技术性贬值', '生态性贬值', '供给性贬值',
+        '需求性贬值', '价格波动', '制裁', '稳定性待验证',
+        '不匹配', '资产风险', '重资产风险', '卡脖子'
+    ];
+
+    function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function buildRegex(words) {
+        words.sort(function(a, b) {
+            return b.length - a.length;
+        });
+        return new RegExp(words.map(escapeRegExp).join('|'), 'g');
+    }
+
+    var dangerRegex = buildRegex(dangerWords.slice());
+    var warningRegex = buildRegex(warningWords.slice());
+
+    function highlightTextNodes(root, regex, className) {
+        if (!root || !regex) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: function(node) {
+                var parent = node.parentElement;
+                if (!parent) return NodeFilter.FILTER_REJECT;
+                if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                if (parent.closest('pre, code, script, style, .toc, .sidebar, .report-header, .report-footer, mark')) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+
+        var textNodes = [];
+        while (walker.nextNode()) {
+            textNodes.push(walker.currentNode);
+        }
+
+        textNodes.forEach(function(node) {
+            var text = node.nodeValue;
+            regex.lastIndex = 0;
+            if (!regex.test(text)) return;
+            regex.lastIndex = 0;
+
+            var fragment = document.createDocumentFragment();
+            var lastIndex = 0;
+            var match;
+
+            while ((match = regex.exec(text)) !== null) {
+                if (match.index > lastIndex) {
+                    fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+                }
+                var mark = document.createElement('mark');
+                mark.className = className;
+                mark.textContent = match[0];
+                fragment.appendChild(mark);
+                lastIndex = match.index + match[0].length;
+                if (match[0].length === 0) regex.lastIndex++;
+            }
+
+            if (lastIndex < text.length) {
+                fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+            }
+            node.parentNode.replaceChild(fragment, node);
+        });
+    }
+
+    function markNegativeSections(root) {
+        if (!root) return;
+        root.querySelectorAll('h2, h3, h4').forEach(function(heading) {
+            var title = heading.textContent || '';
+            if (/明确不建议|不建议|禁止/.test(title)) {
+                heading.classList.add('hl-heading-danger');
+                var next = heading.nextElementSibling;
+                while (next && !/^H[234]$/.test(next.tagName)) {
+                    if (next.matches('ul, ol')) {
+                        next.querySelectorAll('li').forEach(function(li) {
+                            li.classList.add('hl-danger-block');
+                        });
+                    }
+                    next = next.nextElementSibling;
+                }
+            } else if (/风险|警示/.test(title)) {
+                heading.classList.add('hl-heading-danger');
+            }
+        });
+    }
+
+    var content = document.querySelector('.content');
+    if (content) {
+        markNegativeSections(content);
+        highlightTextNodes(content, dangerRegex, 'hl-danger');
+        highlightTextNodes(content, warningRegex, 'hl-warning');
+    }
+})();
+</script>
+</body>
+</html>

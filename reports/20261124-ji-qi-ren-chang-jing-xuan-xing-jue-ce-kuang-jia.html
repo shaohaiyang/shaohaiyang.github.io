@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机器人场景选型决策台</title>
+<style>
+  :root{
+    --brand:#1f5eff;
+    --brand-2:#00a6a6;
+    --brand-3:#6c4cff;
+    --ink:#15213a;
+    --muted:#60708e;
+    --line:#dbe4f3;
+    --soft:#f5f8ff;
+    --soft-2:#eef6f8;
+    --card:#ffffff;
+    --warn:#d63c4c;
+    --good:#12835f;
+    --amber:#b66a00;
+    --radius:14px;
+    --shadow:0 8px 30px rgba(19,40,80,.08);
+    --shadow-lg:0 18px 60px rgba(19,40,80,.12);
+    --sidebar:282px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 85% -15%, rgba(31,94,255,.11), transparent 65%),
+      radial-gradient(900px 500px at 5% 0%, rgba(0,166,166,.09), transparent 60%),
+      #f7f9fe;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand);text-decoration:none}
+  button{font:inherit}
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:13px 24px;
+    background:rgba(255,255,255,.82);
+    border-bottom:1px solid rgba(219,228,243,.85);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{
+    width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-3) 58%,var(--brand-2));
+    box-shadow:0 8px 18px rgba(31,94,255,.22);
+  }
+  .brand-text{min-width:0}
+  .brand-title{font-size:15px;font-weight:800;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13px;
+    display:inline-flex;align-items:center;gap:6px;transition:.18s ease;
+    box-shadow:0 2px 8px rgba(19,40,80,.03);
+  }
+  .btn:hover{border-color:#b9c9e9;background:#f9fbff;transform:translateY(-1px)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(31,94,255,.2)}
+  .btn.primary:hover{background:#174fd9;border-color:#174fd9}
+  .btn.ghost{background:transparent;box-shadow:none}
+  .btn.small{padding:6px 10px;font-size:12px;border-radius:8px}
+
+  .shell{
+    display:grid;
+    grid-template-columns:var(--sidebar) minmax(0,1fr);
+    gap:26px;
+    max-width:1440px;
+    margin:0 auto;
+    padding:24px 24px 72px;
+    align-items:start;
+  }
+  body.toc-collapsed .shell{grid-template-columns:0 minmax(0,1fr);gap:0}
+  .sidebar{
+    position:sticky;top:78px;
+    max-height:calc(100vh - 96px);
+    overflow:auto;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:rgba(255,255,255,.88);
+    box-shadow:var(--shadow);
+    padding:16px 14px;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  body.toc-collapsed .sidebar{opacity:0;pointer-events:none;transform:translateX(-10px);border-color:transparent;box-shadow:none;overflow:hidden}
+  .toc-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .toc-head strong{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .toc-head span{font-size:11px;color:#91a0bb}
+  .toc-list{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+  .toc-list a{
+    display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;
+    color:#40506d;font-size:13px;font-weight:600;transition:.16s ease;
+  }
+  .toc-list a:hover{background:var(--soft);color:var(--brand)}
+  .toc-list a.active{background:#eaf0ff;color:var(--brand)}
+  .toc-num{font-size:10px;font-variant-numeric:tabular-nums;color:#9aa8c2;font-weight:800}
+  .toc-list a.active .toc-num{color:var(--brand)}
+  .toc-note{margin-top:14px;padding:11px;border-radius:10px;background:linear-gradient(135deg,#f1f5ff,#eefafa);font-size:12px;color:var(--muted);line-height:1.55}
+  .toc-note b{color:var(--ink)}
+
+  main{min-width:0}
+  section{scroll-margin-top:92px;margin-bottom:44px}
+  .hero{
+    position:relative;overflow:hidden;
+    border:1px solid rgba(207,220,245,.9);
+    border-radius:22px;
+    padding:34px 34px 30px;
+    background:
+      linear-gradient(120deg,rgba(255,255,255,.97),rgba(255,255,255,.9)),
+      linear-gradient(135deg,#eaf0ff,#e5fbfa);
+    box-shadow:var(--shadow-lg);
+  }
+  .hero:before{
+    content:"";position:absolute;right:-100px;top:-130px;width:390px;height:390px;border-radius:50%;
+    background:radial-gradient(circle,rgba(31,94,255,.18),rgba(31,94,255,0) 68%);
+  }
+  .hero:after{
+    content:"";position:absolute;right:115px;bottom:-170px;width:330px;height:330px;border-radius:50%;
+    background:radial-gradient(circle,rgba(0,166,166,.16),rgba(0,166,166,0) 70%);
+  }
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+  .eyebrow:before{content:"";width:20px;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2));border-radius:2px}
+  h1{font-size:clamp(28px,4.2vw,52px);line-height:1.13;letter-spacing:-.035em;margin:12px 0 10px;max-width:850px}
+  .hero-lead{font-size:clamp(14px,1.5vw,17px);color:#4b5b79;max-width:820px;margin:0;position:relative;z-index:1}
+  .hero-lead strong{color:var(--ink)}
+  .hero-rule{
+    position:relative;z-index:1;margin-top:22px;padding:15px 18px;border-radius:13px;
+    background:rgba(255,255,255,.72);border:1px solid rgba(195,210,240,.75);
+    font-size:15px;font-weight:750;line-height:1.6;
+  }
+  .hero-rule .mark{font-weight:900}
+  .hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;position:relative;z-index:1}
+  .hero-step{padding:12px 13px;border-radius:11px;background:rgba(255,255,255,.66);border:1px solid rgba(205,218,242,.8)}
+  .hero-step b{display:block;font-size:13px}
+  .hero-step span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .hero-step .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;font-size:10px;margin-bottom:5px}
+  .mark{background:linear-gradient(transparent 52%,rgba(255,213,0,.55) 52%);padding:0 2px;border-radius:2px}
+  .warn-mark{color:var(--warn);font-weight:850;background:linear-gradient(transparent 54%,rgba(255,193,203,.45) 54%)}
+  .good-mark{color:var(--good);font-weight:800;background:linear-gradient(transparent 54%,rgba(145,235,203,.45) 54%)}
+
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:16px}
+  .section-kicker{font-size:11px;font-weight:850;letter-spacing:.12em;color:var(--brand-2);text-transform:uppercase}
+  h2{font-size:clamp(22px,2.7vw,31px);line-height:1.25;letter-spacing:-.025em;margin:5px 0 0}
+  .section-desc{font-size:13px;color:var(--muted);max-width:610px;margin:6px 0 0}
+  .section-tag{font-size:11px;font-weight:800;color:#7b8aa6;background:#fff;border:1px solid var(--line);padding:6px 10px;border-radius:99px;white-space:nowrap}
+
+  .keybox{
+    display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:start;
+    padding:18px 20px;border-radius:var(--radius);
+    background:linear-gradient(135deg,#f0f4ff,#eefafa);
+    border:1px solid #cddcff;
+    box-shadow:0 6px 20px rgba(31,94,255,.06);
+    margin:16px 0;
+  }
+  .keybox .keyicon{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:900}
+  .keybox h3{margin:0 0 4px;font-size:15px}
+  .keybox p{margin:0;font-size:14px;color:#42516d}
+  .keybox.red{background:linear-gradient(135deg,#fff1f3,#fff8f8);border-color:#ffd0d7}
+  .keybox.red .keyicon{background:var(--warn)}
+  .keybox.green{background:linear-gradient(135deg,#edfbf6,#f7fffc);border-color:#c8f0e1}
+  .keybox.green .keyicon{background:var(--good)}
+
+  .scene-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .scene-card{
+    text-align:left;border:1px solid var(--line);border-radius:13px;background:#fff;padding:14px;
+    cursor:pointer;transition:.2s ease;box-shadow:0 4px 14px rgba(19,40,80,.04);
+    display:flex;flex-direction:column;gap:7px;min-height:135px;
+  }
+  .scene-card:hover{transform:translateY(-3px);border-color:#b9c9ea;box-shadow:var(--shadow)}
+  .scene-card.active{border-color:var(--brand);background:linear-gradient(160deg,#fff,#f1f5ff);box-shadow:0 12px 30px rgba(31,94,255,.14)}
+  .scene-icon{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:14px;
+    background:#eef3ff;color:var(--brand);border:1px solid #dbe5ff;
+  }
+  .scene-card.active .scene-icon{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .scene-card b{font-size:14px;line-height:1.35}
+  .scene-card small{font-size:11px;color:var(--muted);line-height:1.45}
+  .scene-card .scene-check{margin-top:auto;font-size:10px;font-weight:800;color:var(--brand);opacity:0}
+  .scene-card.active .scene-check{opacity:1}
+
+  .portrait{
+    margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);
+    background:#fff;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .portrait-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;background:linear-gradient(90deg,#f8faff,#f4fbfb);border-bottom:1px solid var(--line)}
+  .portrait-head b{font-size:14px}
+  .portrait-head span{font-size:11px;color:var(--muted)}
+  .portrait-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .portrait-item{padding:13px 15px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:78px}
+  .portrait-item:nth-child(3n){border-right:0}
+  .portrait-item:nth-last-child(-n+3){border-bottom:0}
+  .portrait-item small{display:block;font-size:10px;font-weight:850;letter-spacing:.06em;color:#92a1bc;margin-bottom:4px}
+  .portrait-item span{font-size:12px;color:#3f4f6d;line-height:1.45}
+
+
+  .height-panel{
+    display:grid;grid-template-columns:1.35fr .65fr;gap:0;margin-top:14px;
+    border:1px solid #cfdcf5;border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(145deg,#ffffff,#f7faff);box-shadow:var(--shadow);
+  }
+  .height-main{padding:18px 20px;border-right:1px solid var(--line)}
+  .height-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .height-kicker{display:block;font-size:10px;font-weight:850;letter-spacing:.1em;color:var(--brand-2);text-transform:uppercase}
+  .height-head b{display:block;font-size:16px;margin-top:3px;line-height:1.3}
+  .height-value{display:flex;align-items:baseline;gap:4px;color:var(--brand);white-space:nowrap}
+  .height-value strong{font-size:36px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .height-value span{font-size:13px;font-weight:800;color:var(--muted)}
+  .height-slider-wrap{padding:13px 2px 8px}
+  .height-slider{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;outline:none;cursor:pointer;
+    background:linear-gradient(90deg,#b9d2ff 0%,#8ddbd1 52%,#ffd68b 100%);
+  }
+  .height-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;
+    border:5px solid var(--brand);box-shadow:0 4px 12px rgba(31,94,255,.24);cursor:grab;
+  }
+  .height-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--brand);box-shadow:0 4px 12px rgba(31,94,255,.24);cursor:grab}
+  .height-axis{display:flex;justify-content:space-between;font-size:10px;color:#93a1ba;margin-top:2px}
+  .height-presets{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+  .height-preset{
+    appearance:none;border:1px solid #dce5f4;background:#fff;color:#5b6b87;border-radius:8px;
+    padding:5px 8px;font-size:10px;font-weight:750;cursor:pointer;transition:.15s ease;
+  }
+  .height-preset:hover{border-color:#b9c9ea;background:#f8fbff}
+  .height-preset.active{border-color:var(--brand);background:#eef3ff;color:var(--brand)}
+  .height-note{font-size:11px;color:#7f8da7;line-height:1.55;margin-top:10px;padding-top:9px;border-top:1px dashed #e1e8f4}
+  .height-note b{color:#40506d}
+  .height-advice{padding:18px 18px 15px;background:linear-gradient(155deg,#effbf8,#f7fbff);display:flex;flex-direction:column;justify-content:center}
+  .height-advice-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+  .height-band-tag{font-size:11px;font-weight:850;padding:4px 8px;border-radius:999px;background:#0d8d7e;color:#fff}
+  .height-range-tag{font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #c9e9e4;color:#087e74}
+  .height-advice p{font-size:12px;line-height:1.68;color:#40536d;margin:0 0 9px}
+  .height-bandbar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:auto}
+  .height-bandbar span{height:7px;border-radius:99px;background:#dbe5f3;position:relative}
+  .height-bandbar span.active{background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+  .height-bandbar span.active:after{content:"";position:absolute;left:50%;top:-4px;width:1px;height:15px;background:var(--brand);border-radius:1px}
+  @media (max-width:760px){.height-panel{grid-template-columns:1fr}.height-main{border-right:0;border-bottom:1px solid var(--line)}.height-value strong{font-size:30px}}
+  .summary{
+    display:grid;grid-template-columns:1.18fr .82fr;gap:14px;margin:18px 0 22px;
+  }
+  .summary-main,.summary-side{border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);padding:19px}
+  .summary.summary-single{grid-template-columns:1fr}
+  .summary-main.relocated-summary{margin:0 0 44px;background:linear-gradient(145deg,#fff,#f8fbff)}
+  .summary-main{background:linear-gradient(145deg,#fff,#f8fbff)}
+  .summary-label{font-size:10px;font-weight:850;letter-spacing:.1em;color:#8a99b5;text-transform:uppercase}
+  .summary-form{font-size:clamp(20px,2.5vw,30px);font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:7px 0 6px;color:var(--brand)}
+  .summary-desc{font-size:13px;color:var(--muted);margin:0 0 13px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:750;border:1px solid transparent;white-space:nowrap}
+  .chip:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+  .chip.must{background:#fff0f1;color:#c82f40;border-color:#ffd3d8}
+  .chip.rec{background:#eaf0ff;color:#275ed8;border-color:#cfdcff}
+  .chip.opt{background:#fff7e8;color:#a76500;border-color:#ffe5b8}
+  .chip.no{background:#f1f4f8;color:#71809a;border-color:#e0e6ef}
+  .chip.form{background:#e9fbf8;color:#087e74;border-color:#c1eee8}
+  .summary-side h3{margin:0 0 7px;font-size:14px}
+  .summary-side p{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.65}
+  .risk-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  .risk-list li{position:relative;padding-left:16px;font-size:12px;color:#455574;line-height:1.55}
+  .risk-list li:before{content:"!";position:absolute;left:0;top:1px;width:12px;height:12px;border-radius:50%;background:#fff0d9;color:#a96500;font-size:9px;font-weight:900;display:grid;place-items:center}
+  .summary-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .muted{color:var(--muted)}
+  .micro{font-size:11px;color:#93a1ba}
+
+  .cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .cap-card{
+    border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 5px 18px rgba(19,40,80,.05);
+    padding:17px;display:flex;flex-direction:column;gap:11px;position:relative;overflow:hidden;transition:.2s ease;
+  }
+  .cap-card:hover{box-shadow:var(--shadow);border-color:#c5d3ed}
+  .cap-card.form-card{grid-column:1/-1;background:linear-gradient(150deg,#fff,#f7fbff)}
+  .cap-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .cap-title-line{display:flex;align-items:center;gap:9px;min-width:0}
+  .cap-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#eff4ff;color:var(--brand);font-size:15px;font-weight:900;flex:0 0 auto}
+  .cap-title{font-size:15px;font-weight:850;line-height:1.2}
+  .cap-num{font-size:10px;font-weight:850;color:#9caac3;letter-spacing:.08em}
+  .cap-badge{font-size:10px;font-weight:850;padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .cap-badge.must{background:#fff0f1;color:#c82f40}
+  .cap-badge.rec{background:#eaf0ff;color:#275ed8}
+  .cap-badge.opt{background:#fff7e8;color:#a76500}
+  .cap-badge.no{background:#f1f4f8;color:#71809a}
+  .cap-badge.form{background:#e9fbf8;color:#087e74}
+  .cap-question{font-size:13px;color:#3f4f6d;margin:0;padding-left:41px;margin-top:-7px}
+  .rule-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rule-box{border-radius:9px;padding:9px 10px;font-size:11px;line-height:1.55;background:#f7f9fd;color:#53627e;border:1px solid #e8edf6}
+  .rule-box b{display:block;font-size:10px;letter-spacing:.06em;margin-bottom:2px;color:#33425f}
+  .rule-box.yes{background:#f0fbf7;border-color:#d6f1e8;color:#356454}
+  .rule-box.no{background:#fafbfc;border-color:#e8edf4;color:#71809a}
+  .cap-reason{font-size:12px;color:#4d5d7b;background:#f5f8ff;border-left:3px solid var(--brand);padding:8px 10px;border-radius:0 8px 8px 0;line-height:1.55}
+  .cap-reason b{color:var(--brand)}
+  .seg{display:flex;flex-wrap:wrap;gap:5px;padding:4px;background:#f3f6fc;border:1px solid #e6ecf7;border-radius:10px}
+  .seg button{
+    appearance:none;border:0;background:transparent;color:#62718e;border-radius:7px;padding:6px 9px;
+    font-size:11px;font-weight:800;cursor:pointer;transition:.15s ease;flex:1 1 auto;min-width:62px;
+  }
+  .seg button:hover{background:#fff;color:var(--ink)}
+  .seg button.active{background:#fff;color:var(--brand);box-shadow:0 2px 7px rgba(19,40,80,.1)}
+  .seg button.active[data-level="must"]{color:#c82f40}
+  .seg button.active[data-level="rec"]{color:#275ed8}
+  .seg button.active[data-level="opt"]{color:#a76500}
+  .seg button.active[data-level="no"]{color:#71809a}
+  .seg button.active[data-level="wheeled"],.seg button.active[data-level="biped"],.seg button.active[data-level="hybrid"]{color:#087e74}
+  .custom-flag{display:none;font-size:10px;font-weight:850;color:#8b5b00;background:#fff4d9;border:1px solid #ffe2a5;padding:2px 7px;border-radius:999px;margin-left:auto}
+  .cap-card.customized .custom-flag{display:inline-flex}
+
+  .matrix-wrap{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);overflow:auto}
+  table{border-collapse:collapse;width:100%;min-width:980px;font-size:12px}
+  th,td{padding:11px 12px;border-bottom:1px solid #e9eef7;text-align:left;vertical-align:top}
+  th{background:#f7faff;color:#53627e;font-size:10px;letter-spacing:.06em;text-transform:uppercase;position:sticky;top:0;z-index:1}
+  tbody tr:hover{background:#fafdff}
+  tbody tr:last-child td{border-bottom:0}
+  .load-scene{border:0;background:#eef3ff;color:var(--brand);font-size:10px;font-weight:850;padding:5px 8px;border-radius:7px;cursor:pointer;white-space:nowrap}
+  .load-scene:hover{background:#dfe8ff}
+  .table-muted{color:#8b99b1}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+  .dot.must{background:#d63c4c}
+  .dot.rec{background:#2a64dc}
+  .dot.opt{background:#c2841f}
+  .dot.no{background:#a9b4c6}
+
+  .formula{
+    margin-top:14px;display:grid;grid-template-columns:1fr 1.4fr;gap:13px;
+  }
+  .formula-card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);padding:18px}
+  .formula-card h3{margin:0 0 8px;font-size:15px}
+  .formula-card p{margin:0;color:var(--muted);font-size:12px}
+  .formula-box{margin-top:12px;padding:14px;border-radius:11px;background:linear-gradient(135deg,#eef3ff,#edfbf8);font-weight:850;color:var(--brand);font-size:14px;line-height:1.55;text-align:center}
+  .four-q{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .four-q div{padding:10px 11px;border:1px solid #e7edf7;border-radius:9px;background:#fbfcff;font-size:12px;color:#4d5d7b}
+  .four-q b{display:block;color:var(--ink);font-size:11px;margin-bottom:2px}
+
+  .roadmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:13px}
+  .step-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px;box-shadow:0 4px 14px rgba(19,40,80,.04);position:relative}
+  .step-card .step-n{font-size:10px;font-weight:900;color:var(--brand);letter-spacing:.1em}
+  .step-card b{display:block;font-size:12px;margin:5px 0 4px;line-height:1.4}
+  .step-card span{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+  .step-card:after{content:"→";position:absolute;right:-9px;top:46%;color:#a9b8d3;font-weight:900;z-index:1}
+  .step-card:last-child:after{display:none}
+
+  .glossary-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+  .glossary-group{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px;box-shadow:0 4px 14px rgba(19,40,80,.04)}
+  .glossary-group h3{font-size:12px;margin:0 0 7px;color:var(--brand)}
+  .glossary-group p{font-size:11px;color:var(--muted);margin:0 0 7px;line-height:1.55}
+  .glossary-group p b{color:#34435f}
+  .term{
+    border-bottom:1px dashed rgba(31,94,255,.65);cursor:help;color:inherit;
+    text-underline-offset:3px;transition:.15s ease;
+  }
+  .term:hover,.term:focus{color:var(--brand);background:#eef3ff;outline:none;border-radius:3px}
+  .tooltip{
+    position:fixed;z-index:9999;max-width:300px;padding:10px 12px;border-radius:10px;
+    background:#14213a;color:#fff;font-size:12px;line-height:1.55;box-shadow:0 14px 36px rgba(10,22,45,.25);
+    pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s ease,visibility .12s ease;
+  }
+  .tooltip.show{opacity:1;visibility:visible}
+  .tooltip b{display:block;color:#9fc1ff;margin-bottom:3px;font-size:11px;letter-spacing:.04em}
+
+  footer{max-width:1440px;margin:0 auto;padding:0 24px 30px;color:#8b99b1;font-size:11px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);z-index:10000;
+    background:#14213a;color:#fff;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:700;
+    opacity:0;visibility:hidden;transition:.22s ease;box-shadow:0 14px 36px rgba(10,22,45,.25);
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  @media (max-width:1180px){
+    .scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .portrait-item:nth-child(3n){border-right:1px solid var(--line)}
+    .portrait-item:nth-child(2n){border-right:0}
+    .portrait-item:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+    .portrait-item:nth-last-child(-n+2){border-bottom:0}
+    .glossary-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .roadmap{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .step-card:nth-child(3):after{display:none}
+  }
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr;gap:18px;padding:18px 18px 56px}
+    body.toc-collapsed .shell{grid-template-columns:1fr}
+    .sidebar{position:static;max-height:none;order:0}
+    body.toc-collapsed .sidebar{display:none}
+    .summary{grid-template-columns:1fr}
+    .summary-side{order:-1}
+  }
+  @media (max-width:760px){
+    .topbar{padding:11px 14px}
+    .brand-sub{display:none}
+    .btn span.long{display:none}
+    .shell{padding:14px 14px 48px}
+    .hero{padding:24px 20px;border-radius:17px}
+    .hero-grid,.scene-grid,.cap-grid,.formula{grid-template-columns:1fr}
+    .cap-card.form-card{grid-column:auto}
+    .summary-main,.summary-side{padding:15px}
+    .rule-cols{grid-template-columns:1fr}
+    .portrait-grid{grid-template-columns:1fr}
+    .portrait-item,.portrait-item:nth-child(2n),.portrait-item:nth-child(3n){border-right:0;border-bottom:1px solid var(--line)}
+    .portrait-item:last-child{border-bottom:0}
+    .section-head{align-items:flex-start;flex-direction:column;gap:6px}
+    .glossary-groups,.four-q{grid-template-columns:1fr}
+    .roadmap{grid-template-columns:1fr 1fr}
+    .step-card:after{display:none}
+    .section-tag{display:none}
+    .cap-question{padding-left:0;margin-top:0}
+    .summary-actions .btn{flex:1 1 auto}
+  }
+  @media (max-width:460px){
+    .roadmap{grid-template-columns:1fr}
+    .hero-rule{font-size:13px}
+    .top-actions .btn.primary span.long{display:none}
+  }
+  @media print{
+    body{background:#fff}
+    .topbar{position:static;box-shadow:none;background:#fff}
+    .top-actions,.scene-check,.summary-actions,.seg,.toast,.tooltip{display:none!important}
+    .shell{display:block;max-width:none;padding:0}
+    .sidebar{position:static;display:block;max-height:none;box-shadow:none;border:0;padding:0;margin-bottom:22px}
+    body.toc-collapsed .sidebar{display:none}
+    .toc-list{columns:2;display:block}
+    .toc-list li{break-inside:avoid}
+    .hero,.summary-main,.summary-side,.cap-card,.matrix-wrap,.formula-card,.step-card{box-shadow:none}
+    section{break-inside:avoid;margin-bottom:24px}
+    a{color:inherit}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">R</div>
+    <div class="brand-text">
+      <div class="brand-title">机器人场景选型决策台</div>
+      <div class="brand-sub">场景任务 → 自由度 → 形态 → 配置组合</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn small ghost" id="printBtn" type="button" title="打印或导出 PDF">↗ <span class="long">打印</span></button>
+    <button class="btn small" id="tocToggle" type="button" aria-controls="toc" aria-pressed="true">隐藏目录</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="toc" aria-label="页面目录">
+    <div class="toc-head"><strong>目录</strong><span>T 键切换</span></div>
+    <ol class="toc-list">
+      <li><a href="#overview"><span class="toc-num">00</span><span>核心判断</span></a></li>
+      <li><a href="#inputs"><span class="toc-num">01</span><span>场景任务拆解</span></a></li>
+      <li><a href="#config"><span class="toc-num">02</span><span>九项能力决策</span></a></li>
+      <li><a href="#matrix"><span class="toc-num">03</span><span>场景组合对照</span></a></li>
+      <li><a href="#method"><span class="toc-num">04</span><span>评分与实施路径</span></a></li>
+      <li><a href="#glossary"><span class="toc-num">05</span><span>术语表</span></a></li>
+    </ol>
+    <div class="toc-note">
+      <b>使用方式：</b>先选场景，再设定目标高度，并按需要微调九项能力。页面会实时给出推荐组合与风险提示。
+    </div>
+  </aside>
+
+  <main class="auto-terms">
+    <section id="overview">
+      <div class="hero">
+        <div class="eyebrow">Robot Configuration Playbook</div>
+        <h1>不要先选机器人，<br>先选对场景里的任务闭环。</h1>
+        <p class="hero-lead">同一个“服务机器人”需求，可能是展厅讲解，也可能是仓储搬运。任务不同，头部、表情、屏幕、灵巧手、底盘、高度和升降的答案完全不同。下面这套决策台把硬件问题翻译成场景问题。</p>
+        <div class="hero-rule">
+          <span class="mark">场景决定任务，任务决定自由度，自由度决定形态。</span><br>
+          能不动的就不动，能轮式就不双足，能用专用末端就不上灵巧手，能用屏幕表情就不做机械脸。
+        </div>
+        <div class="hero-grid" aria-label="决策四步">
+          <div class="hero-step"><span class="n">1</span><b>拆场景</b><span>对象、任务、环境、交互、约束</span></div>
+          <div class="hero-step"><span class="n">2</span><b>定能力</b><span>必须有 / 最好有 / 可以有</span></div>
+          <div class="hero-step"><span class="n">3</span><b>定形态与尺度</b><span>轮式、双足、轮足与目标高度</span></div>
+          <div class="hero-step"><span class="n">4</span><b>做减法</b><span>用替代方案砍掉高成本模块</span></div>
+        </div>
+      </div>
+
+      <div class="keybox">
+        <div class="keyicon">!</div>
+        <div>
+          <h3>先记住这一句</h3>
+          <p><span class="mark">每个自由度都要有不可替代的理由。</span>如果一项能力不能显著提升任务成功率、交互质量或品牌价值，就应该从商用配置里删掉，而不是“先加上再说”。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="inputs">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Step 01 · Scenario Inputs</div>
+          <h2>先拆 8 个场景输入，再定 1 个高度约束</h2>
+          <p class="section-desc">不要用“教育行业”“服务行业”这种标签做选型。场景是一组可验证的任务、环境和约束条件；高度则是机器人或机器狗最容易被低估的体验变量。</p>
+        </div>
+        <div class="section-tag">8 个场景问题 + 1 个高度约束</div>
+      </div>
+
+      <div class="scene-grid" id="sceneGrid" role="tablist" aria-label="选择典型场景"></div>
+
+      <div class="height-panel" aria-label="目标机身高度选择">
+        <div class="height-main">
+          <div class="height-head">
+            <div>
+              <span class="height-kicker">Height Constraint · 体型尺度</span>
+              <b>目标站立高度</b>
+            </div>
+            <div class="height-value"><strong id="heightValue">145</strong><span>cm</span></div>
+          </div>
+          <div class="height-slider-wrap">
+            <input class="height-slider" id="heightSlider" type="range" min="30" max="190" step="5" value="145" aria-label="目标站立高度，单位厘米">
+            <div class="height-axis"><span>30cm 迷你</span><span>90cm 儿童尺度</span><span>120cm 台面服务</span><span>190cm 人形尺度</span></div>
+          </div>
+          <div class="height-presets" id="heightPresets"></div>
+          <div class="height-note"><b>测量口径：</b>正常站立时最高点，不含伸展手臂。机器狗建议同时标注肩高和头部/传感器最高点，避免用“身高”混淆。</div>
+        </div>
+        <div class="height-advice">
+          <div class="height-advice-top">
+            <span class="height-band-tag" id="heightBandTag">成人服务尺度</span>
+            <span class="height-range-tag" id="heightRangeTag">推荐 130–160 cm</span>
+          </div>
+          <p id="heightAdviceText">这个高度更容易与成人平视，适合迎宾、导览和柜台服务；但重心、成本和跌倒风险也会上升。</p>
+          <div class="height-bandbar" id="heightBandbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <div class="portrait-head">
+          <b id="portraitTitle">场景画像</b>
+          <span>选中左侧场景后自动更新</span>
+        </div>
+        <div class="portrait-grid" id="portraitGrid"></div>
+      </div>
+    </section>
+
+    <section id="config">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Step 02 · Capability Configurator</div>
+          <h2>九项能力，逐项做减法</h2>
+          <p class="section-desc">每张卡片先给判断标准，再给当前场景建议。你可以继续手动微调，推荐结论会实时重算。</p>
+        </div>
+        <div class="section-tag" id="sceneTag">当前：展厅导览 / 迎宾</div>
+      </div>
+
+      <div class="summary summary-single">
+        <div class="summary-side">
+          <h3>这一单最该盯住的风险</h3>
+          <p id="summaryMain"></p>
+          <ul class="risk-list" id="riskList"></ul>
+        </div>
+      </div>
+
+      <div class="cap-grid" id="capGrid"></div>
+    </section>
+
+    <section id="matrix">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Step 03 · Scenario Matrix</div>
+          <h2>典型场景组合对照</h2>
+          <p class="section-desc">先看行业默认答案，再用九项能力卡做微调。点击场景名可直接载入上方配置。</p>
+        </div>
+        <div class="section-tag">红=必选 · 蓝=推荐 · 黄=可选 · 灰=不建议</div>
+      </div>
+      <div class="matrix-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>场景</th><th>底盘形态</th><th>推荐高度</th><th>头部转动</th><th>眼睛/嘴巴</th><th>在线 LLM</th>
+              <th>大屏</th><th>灵巧手</th><th>旋转/升降</th><th>跳舞</th><th>结论</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+      <div class="summary-main relocated-summary">
+                <div class="summary-label">Recommendation / 推荐组合</div>
+                <div class="summary-form" id="summaryForm">轮式优先</div>
+                <p class="summary-desc" id="summaryDesc"></p>
+                <div class="chips" id="summaryChips"></div>
+                <div class="summary-actions">
+                  <button class="btn small" type="button" id="resetBtn">恢复场景默认</button>
+                  <button class="btn small primary" type="button" id="exportReqBtn">导出需求单</button>
+                  <button class="btn small" type="button" id="copyBtn">复制选型结论</button>
+                  <button class="btn small" type="button" id="downloadBtn">下载配置 JSON</button>
+                </div>
+              </div>
+
+
+    <section id="method">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Step 04 · Scoring & Rollout</div>
+          <h2>用评分法把争议变成共识</h2>
+          <p class="section-desc">不要用“客户想要”做唯一依据。把必要性、频率、成本和风险放在同一张表里，才能砍掉伪需求。</p>
+        </div>
+        <div class="section-tag">可落地 · 可复盘 · 可验收</div>
+      </div>
+
+      <div class="formula">
+        <div class="formula-card">
+          <h3>模块优先级公式</h3>
+          <p>只有“任务必要性高、频率高、替代方案差”的模块，才进入必配清单。</p>
+          <div class="formula-box">优先级 =<br>任务必要性 × 使用频率<br>÷（成本 + 重量功耗 + 安全风险 + 维护复杂度）</div>
+        </div>
+        <div class="formula-card">
+          <h3>每个模块先问四个问题</h3>
+          <div class="four-q">
+            <div><b>01 任务</b>没有它，核心任务还能完成吗？</div>
+            <div><b>02 替代</b>有没有更便宜、更可靠的替代方案？</div>
+            <div><b>03 频率</b>使用频率有多高？</div>
+            <div><b>04 风险</b>失效后的安全后果和维护成本有多大？</div>
+          </div>
+          <div class="keybox green" style="margin:12px 0 0;padding:12px 14px">
+            <div class="keyicon">✓</div>
+            <div><p style="font-size:12px"><span class="good-mark">先做 MVP：</span>轮式底盘 + 头转 + 表情屏 + 语音交互 + 简单夹爪，通常能覆盖大多数室内服务场景。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap" aria-label="实施路径">
+        <div class="step-card"><span class="step-n">01</span><b>需求调研</b><span>任务清单、指标、环境地图、用户旅程</span></div>
+        <div class="step-card"><span class="step-n">02</span><b>必要性评分</b><span>必须有、最好有、可以有；频率、成本、风险</span></div>
+        <div class="step-card"><span class="step-n">03</span><b>原型 A/B</b><span>固定头 vs 转头；大屏 vs 平板；轮式 vs 双足</span></div>
+        <div class="step-card"><span class="step-n">04</span><b>模块化预留</b><span>电源、通信、安装点和安全策略统一</span></div>
+        <div class="step-card"><span class="step-n">05</span><b>验收复盘</b><span>任务成功率、时间、MTBF、体验、安全、成本</span></div>
+      </div>
+
+      <div class="keybox red" style="margin-top:18px">
+        <div class="keyicon">!</div>
+        <div>
+          <h3>不要为“像人”买单</h3>
+          <p><span class="warn-mark">灵巧手、双足、跳舞都是高风险高成本项。</span>只有场景明确需要、且有运营和安全方案时再上；否则它们会变成演示很热闹、商用很脆弱的配置。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Appendix · Glossary</div>
+          <h2>术语表</h2>
+          <p class="section-desc">页面中带虚线下划线的术语均可悬停、聚焦或点击查看解释。这里只列出页面真正出现的术语。</p>
+        </div>
+      </div>
+      <div class="glossary-groups" id="glossaryGrid"></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <span>机器人场景选型决策台 · 单文件交互版 · v1.0 · 2026-11-24</span>
+  <span>决策原则：先任务，后形态；先减法，后加法。</span>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const LEVELS = {
+    must:{label:"必选", cls:"must"},
+    rec:{label:"推荐", cls:"rec"},
+    opt:{label:"可选", cls:"opt"},
+    no:{label:"不建议", cls:"no"}
+  };
+  const FORMS = {
+    wheeled:{label:"轮式优先", short:"轮式"},
+    biped:{label:"双足优先", short:"双足"},
+    hybrid:{label:"轮足混合", short:"轮足"}
+  };
+  const FORM_OPTIONS = {
+    wheeled:{label:"轮式优先"},
+    biped:{label:"双足优先"},
+    hybrid:{label:"轮足混合"}
+  };
+
+  const CAPS = [
+    {
+      key:"head", num:"01", icon:"↻", title:"头部转动", q:"是否需要用“看哪里”来传递社交意图？",
+      yes:"眼神交流、注视、点头、转头引导；摄像头需要大范围观察；导览、接待、教育、陪伴、表演。",
+      no:"固定工位、屏幕交互为主；摄像头本身可用独立云台替代；成本、重量、线缆可靠性压力大。",
+      advice:"社交场景通常 1 个偏航 + 1 个俯仰自由度就够，不必追求 360° 旋转。头部有大屏时，必须重新评估颈部负载和线缆寿命。"
+    },
+    {
+      key:"face", num:"02", icon:"☺", title:"眼睛与嘴巴", q:"是否需要情绪表达和拟人化信任感？",
+      yes:"儿童教育、陪伴、养老、迎宾、导览、品牌展示；需要表达倾听、思考、开心和提醒等状态。",
+      no:"工业、物流、巡检、医疗操作等以效率为主的场景；用户只关心屏幕信息和操作结果。",
+      advice:"实现优先级：表情屏 > LED 眼嘴灯效 > 实体机械眼/嘴 > 无面部。不要为了“像人”牺牲可靠性和可维护性。"
+    },
+    {
+      key:"llm", num:"03", icon:"AI", title:"在线大语言模型对话", q:"开放域对话是核心任务，还是锦上添花？",
+      yes:"开放域问答、多轮闲聊、知识讲解、个性化推荐；问题范围广，且网络条件可控。",
+      no:"任务指令固定；延迟、隐私、离线可用性要求极高；高风险场景不能让模型自由生成动作或建议。",
+      advice:"推荐混合架构：在线 LLM 负责开放域；本地小模型/意图识别负责唤醒、急停和固定指令；LLM 只输出受约束的意图或工具调用，不直接控制关节。"
+    },
+    {
+      key:"screen", num:"04", icon:"▭", title:"大显示屏", q:"是否需要多人、远距离、高信息密度的展示和触控？",
+      yes:"多人观看、远距离阅读；展示地图、菜单、商品、课程、广告；触屏办理业务；承担移动信息终端角色。",
+      no:"一对一语音陪伴；工业巡检；屏幕只用于表情，7～10 英寸头屏即可；可用平板、手机、投影替代。",
+      advice:"大屏会带来重量、功耗、发热、重心、颈部/躯干负载和跌落风险。优先考虑 10～15 英寸可调屏幕，不要盲目上 27 英寸。"
+    },
+    {
+      key:"hand", num:"05", icon:"✋", title:"灵巧手", q:"机器人到底要抓什么？需要捏、拧、转、插吗？",
+      yes:"不同形状物体、工具、门把手；精细操作；软性、易碎或未知物体；科研或高端展示。",
+      no:"迎宾导览；规则箱体搬运可用吸盘、平行夹爪、托叉；只按按钮；没有视觉伺服和力控能力。",
+      advice:"灵巧手依赖机械臂自由度、腕部姿态、手眼视觉、力/触觉反馈、抓取规划和安全碰撞检测。能用专用末端解决，就不要上高自由度灵巧手。"
+    },
+    {
+      key:"form", num:"06", icon:"◉", title:"底盘形态：双足还是轮式", q:"楼梯和复杂地形是不是刚需，人形外观是不是产品卖点？",
+      yes:"需要上楼梯、跨台阶、走复杂非结构化地形；需要人形外观、品牌传播或研究通用性。",
+      no:"平整室内、商场、展厅、医院、办公室；需要稳定、载重、长续航、低成本和低维护。",
+      advice:"除非楼梯/复杂地形是刚需，或者人形本身就是产品卖点，否则优先轮式。双足控制难、成本高、摔倒风险、续航短、维护复杂。",
+      form:true
+    },
+    {
+      key:"torso", num:"07", icon:"↶", title:"上肢/躯干旋转", q:"是否需要在身体不移动的情况下，把工作空间扩展到侧面？",
+      yes:"把物品递给侧面的人；覆盖更大工作空间；转身取物、操作侧面设备；人机协作中调整朝向。",
+      no:"机械臂自身肩部偏航已覆盖工作空间；固定工位；增加旋转会带来线缆、夹点、重心和安全问题。",
+      advice:"躯干旋转不能简单等同于手臂旋转。如果只是手够不到，先看机械臂自由度和安装位置，不要盲目加腰转。"
+    },
+    {
+      key:"lift", num:"08", icon:"↕", title:"上肢升降", q:"服务对象、台面、货架的高度差异是否需要被覆盖？",
+      yes:"服务对象身高差异大；适应桌面、柜台、货架、床旁等不同高度；从地面取物或向高处放置；调整摄像头/屏幕高度。",
+      no:"固定工位、固定台面高度；任务只发生在单一高度；对重量、成本、刚性要求极高。",
+      advice:"升降机构要重点考虑：自锁、防夹、限位、断电保持、负载变化后的稳定性。它不是简单加一根电动推杆，会影响整机重心和结构刚度。"
+    },
+    {
+      key:"dance", num:"09", icon:"♪", title:"舞蹈表演", q:"这是任务能力，还是品牌传播和引流手段？",
+      yes:"舞台演出、展会引流、品牌发布、文旅互动；有专门场地、安全围栏和运营人员。",
+      no:"工业、物流、医疗、养老、家庭服务；地面不平、人员密集、空间狭窄；以任务效率和可靠性为第一目标。",
+      advice:"商用展示优先做预置安全舞蹈动作，而不是追求任意动态舞蹈。必须考虑动态平衡、急停、防摔倒、场地摩擦、电池瞬时功率和关节寿命。"
+    }
+  ];
+
+  const SCENES = {
+    guide:{
+      name:"展厅导览 / 迎宾", icon:"展", short:"体验优先，但别用双足和灵巧手堆成本",
+      height:145, heightRange:"130–160 cm", heightMin:130, heightMax:160, heightReason:"成人访客的视线高度通常在 150–170cm，145cm 左右能形成较自然的交流；低于 120cm 会明显更像儿童设备。",
+      persona:{audience:"展会观众、访客、客户", task:"迎宾、讲解、路线引导", env:"平整室内，人流中等", interaction:"语音、触屏、表情", distance:"0.8～3 米，短时多轮", objects:"无重物，少量宣传品", scale:"多台商用", constraints:"内容运营、网络、安全"},
+      config:{head:"must",face:"must",llm:"must",screen:"rec",hand:"no",form:"wheeled",torso:"rec",lift:"no",height:145,dance:"opt"},
+      reasons:{
+        head:"通过转头注视和手势引导建立“正在听你说话”的社交感，是导览体验的一部分。",
+        face:"表情屏是低成本、高回报的拟人化手段，适合迎宾和讲解角色。",
+        llm:"开放域问答和多轮讲解需要较强的语言理解；必须配本地兜底和内容知识库。",
+        screen:"中屏用于地图、日程和讲解内容即可；大屏不是核心，别让它拖累转头和行走。",
+        hand:"导览不需要抓取。简单手臂用于指示和手势即可，灵巧手是纯成本。",
+        form:"平整室内优先轮式：稳定、安静、便宜、易维护。双足只在品牌展示有明确价值时考虑。",
+        torso:"轻微躯干偏航可扩大手势和递物范围，但不要为了转腰再增加一堆线缆故障点。",
+        lift:"展品和观众高度相对固定，升降不是刚需；可用可调屏幕支架替代。",
+        dance:"可作为展会引流彩蛋，但建议预置动作、限定场地并配运营人员。"
+      },
+      risks:["大屏 + 持续转头会放大颈部负载，需做寿命和重心验证。","在线 LLM 必须有断网兜底，讲解内容要有审核和版本管理。","人流密集场景要限定速度、急停范围和防撞策略。"],
+      main:"体验优先，但不要用双足和灵巧手堆成本；先把语音、导航、表情和内容运营跑通。"
+    },
+    retail:{
+      name:"商场导购 / 零售", icon:"店", short:"移动信息终端 + 轻交互",
+      height:135, heightRange:"110–150 cm", heightMin:110, heightMax:150, heightReason:"柜台和货架服务需要接近成人视线，120–150cm 兼顾亲和感和信息展示；过矮会让顾客持续低头。",
+      persona:{audience:"商场顾客、会员", task:"导购、推荐、广告、优惠券", env:"平整室内，中高人流", interaction:"语音、触屏、表情", distance:"0.5～2 米，可多人围观", objects:"样品、小件商品、优惠券", scale:"连锁部署", constraints:"广告内容、隐私、支付合规"},
+      config:{head:"must",face:"must",llm:"must",screen:"must",hand:"opt",form:"wheeled",torso:"rec",lift:"no",height:135,dance:"opt"},
+      reasons:{
+        head:"顾客从侧面靠近时，转头能及时建立注意力和眼神接触，提升被服务感。",
+        face:"有表情的角色更容易被顾客接近，也能缓解“移动广告牌”的冰冷感。",
+        llm:"商品推荐和开放问答需要语言理解；价格、库存和优惠规则必须由结构化知识库兜底。",
+        screen:"大屏或可调平板承担商品展示、广告和触控办理业务，是这个场景的核心信息载体。",
+        hand:"可选简单夹爪递送小件；高自由度灵巧手只有在需要抓取复杂商品时才值得上。",
+        form:"室内平整地面，轮式底盘是效率和成本最优解。",
+        torso:"躯干偏航用于面向侧面顾客和扩大递物范围，可选但实用。",
+        lift:"固定货架和柜台高度可由屏幕支架和手臂覆盖，升降不是刚需。",
+        dance:"可做短时引流动作，但商场人流密集，安全围栏和场地协调是前提。"
+      },
+      risks:["大屏重量和重心要重新计算，避免行走和急停时失稳。","触屏高频接触，需要耐磨、防污和清洁方案。","推荐话术和价格信息需要合规审核，不能完全交给模型自由生成。"],
+      main:"移动信息终端 + 轻交互：屏幕和语音是主角，灵巧手、双足、升降都不是第一优先级。"
+    },
+    education:{
+      name:"儿童教育 / 陪伴", icon:"学", short:"安全与内容合规 > 功能炫酷",
+      height:75, heightRange:"50–90 cm", heightMin:50, heightMax:90, heightReason:"儿童视线更低，60–90cm 更容易形成平视和亲近感；超过 120cm 可能让儿童产生压迫感。",
+      persona:{audience:"儿童、家长、教师", task:"教学、问答、陪伴、习惯提醒", env:"教室或家庭，平整地面", interaction:"语音、触屏、手势、表情", distance:"0.5～2 米，长时互动", objects:"教具、绘本、小件物品", scale:"小批量到批量", constraints:"内容安全、隐私、防夹、跌落保护"},
+      config:{head:"must",face:"must",llm:"rec",screen:"rec",hand:"no",form:"wheeled",torso:"no",lift:"no",height:75,dance:"opt"},
+      reasons:{
+        head:"儿童会追踪机器人的视线和转头，注视是建立陪伴感和注意力共同基础的关键。",
+        face:"表情是教育陪伴产品的核心情绪界面，优先用表情屏而不是复杂机械脸。",
+        llm:"需要多轮问答和适龄表达，但必须有内容安全过滤、家长控制和离线兜底。",
+        screen:"中屏用于课程、绘本和互动题卡即可；过大屏幕会增加重量和跌落风险。",
+        hand:"不建议上高自由度灵巧手。教育场景的抓取需求有限，安全手臂 + 简单末端更合适。",
+        form:"室内平地，轮式更稳定、更安全、更适合儿童周围低速运行。",
+        torso:"固定朝向的互动为主，躯干旋转收益有限，反而增加夹点。",
+        lift:"儿童身高范围内可通过头部和屏幕角度覆盖，升降边际收益低。",
+        dance:"可作为课堂破冰或展示功能，但必须低速、限幅、远离儿童。"
+      },
+      risks:["在线内容必须有儿童安全过滤、家长可控和对话记录边界。","防夹、防倾倒、边缘圆角比“多一个自由度”更重要。","摄像头和语音数据的采集、存储和使用要满足隐私合规。"],
+      main:"安全与内容合规优先于功能炫酷。轮式、表情屏、混合式 LLM 足以覆盖大多数教育陪伴任务。"
+    },
+    industrial:{
+      name:"工业巡检", icon:"检", short:"拟人化不是需求，可靠性才是",
+      height:70, heightRange:"40–100 cm", heightMin:40, heightMax:100, heightReason:"巡检看的是设备高度而不是拟人高度；40–100cm 的机器狗/低矮平台更稳，若需读高处仪表再配合升降或云台。",
+      persona:{audience:"巡检员、运维工程师", task:"设备巡检、仪表读数、异常告警", env:"工厂/园区，可能有坡道和粉尘", interaction:"远程遥控、看板、语音告警", distance:"远距离或无人值守", objects:"仪表、阀门、设备表面", scale:"车队化部署", constraints:"防护等级、可靠性、网络、安全合规"},
+      config:{head:"opt",face:"no",llm:"no",screen:"no",hand:"no",form:"wheeled",torso:"opt",lift:"rec",height:70,dance:"no"},
+      reasons:{
+        head:"头部转动不是社交需求；若需要大范围观察，独立云台摄像头更可靠、更易维护。",
+        face:"工业场景不需要情绪表达，面部屏只会增加成本、功耗和故障点。",
+        llm:"控制链路不能依赖开放域模型；语言能力最多用于报表摘要或辅助问答，不进入实时控制。",
+        screen:"现场无人观看大屏，数据应回到看板或后台；机身最多保留状态灯和小屏。",
+        hand:"巡检以感知为主，不需要灵巧手；需要操作阀门时优先专用执行器。",
+        form:"平整厂区优先轮式，可靠性和续航远高于人形外观。只有跨楼层/楼梯刚需才考虑轮足或双足。",
+        torso:"躯干旋转可扩大传感器覆盖，但独立云台通常更便宜、更可靠。",
+        lift:"升降对高处仪表、货架和设备检查有价值，但必须做好防尘、防夹和断电保持。",
+        dance:"与任务无关，不建议。"
+      },
+      risks:["防护等级、粉尘、电磁兼容和网络稳定性优先于拟人化。","大模型不应进入实时控制闭环，告警必须可解释、可追溯。","升降和云台要满足工业环境的振动、防护和寿命要求。"],
+      main:"拟人化不是需求，可靠性才是。用云台、传感器和专用执行器替代面部、灵巧手和双足。"
+    },
+    warehouse:{
+      name:"仓储搬运", icon:"仓", short:"专用末端 + AMR 效率最高",
+      height:100, heightRange:"80–130 cm", heightMin:80, heightMax:130, heightReason:"高度不是仓储选型主轴，应由货架、载具和升降行程决定；不要为了拟人化牺牲载重和稳定性。",
+      persona:{audience:"仓储工人、调度系统", task:"搬运、拣选、上下料、盘点", env:"平整仓库，规则通道", interaction:"车队调度、看板、少量语音", distance:"以设备协作为主", objects:"纸箱、料箱、托盘、规则工件", scale:"规模化车队", constraints:"载重、节拍、安全调度、投资回报"},
+      config:{head:"no",face:"no",llm:"opt",screen:"no",hand:"no",form:"wheeled",torso:"rec",lift:"must",height:100,dance:"no"},
+      reasons:{
+        head:"搬运任务不需要社交注视；感知可由固定相机和独立传感器完成。",
+        face:"无面部需求，表情不会提升搬运效率。",
+        llm:"可选用于语音调度或报表问答，但不能替代 WMS/调度系统的确定性接口。",
+        screen:"现场不需要大屏；状态和任务信息回传到调度看板即可。",
+        hand:"规则箱体优先吸盘、平行夹爪或托叉；灵巧手在节拍、成本和可靠性上都不划算。",
+        form:"平整仓库优先轮式 AMR，载重、续航和调度成熟度都更高。",
+        torso:"躯干旋转可辅助侧向取放，但需评估节拍和线缆寿命。",
+        lift:"升降是刚需：货架、台面和地面高度差异大，且直接影响取放成功率。",
+        dance:"与任务无关，不建议。"
+      },
+      risks:["载重、节拍和通道安全比外观重要，必须做整机稳定性验证。","升降/托叉要有防夹、限位和断电保持。","LLM 只能做辅助交互，不能替代 WMS 和调度系统。"],
+      main:"专用末端 + AMR 效率最高。不要为了“机器人感”上灵巧手、面部屏或双足。"
+    },
+    home:{
+      name:"家庭 / 养老服务", icon:"家", short:"安全、隐私、断电保护优先",
+      height:85, heightRange:"60–110 cm", heightMin:60, heightMax:110, heightReason:"家庭空间更适合 60–110cm 的低压迫尺度，配合升降覆盖桌面和床旁；过高会增加碰撞和摔倒风险。",
+      persona:{audience:"老人、家庭成员、护理人员", task:"陪伴、提醒、取物、简单操作", env:"家庭室内，可能有门槛和杂物", interaction:"语音为主，触屏辅助", distance:"近距离、长时、强隐私", objects:"水杯、药盒、门把手、衣物", scale:"消费级小批量", constraints:"安全、隐私、噪音、断电保护、跌倒风险"},
+      config:{head:"must",face:"rec",llm:"must",screen:"rec",hand:"opt",form:"wheeled",torso:"rec",lift:"rec",height:85,dance:"no"},
+      reasons:{
+        head:"转头和注视能建立自然的交流感，也方便在多人环境中确认服务对象。",
+        face:"建议有基础表情，但不必做复杂机械脸；可靠性和清洁维护更重要。",
+        llm:"语音是主要入口，需要多轮理解；但健康、用药和安全建议必须由规则/人工兜底。",
+        screen:"小中屏用于视频通话、提醒和操作确认即可；大屏在家庭空间里笨重且易碰倒。",
+        hand:"灵巧手先谨慎：优先软体/简单夹爪解决取杯、递物；高自由度手部易损且安全风险高。",
+        form:"家庭平地优先轮式；只有楼梯是明确刚需时才考虑轮足/双足，并接受更高成本与风险。",
+        torso:"轻微躯干旋转可扩大取物范围，但必须做好夹点和线缆保护。",
+        lift:"升降对桌面、床旁和地面取物很有价值，但要重点做防夹和断电保持。",
+        dance:"不建议。家庭空间狭窄、用户脆弱，娱乐收益无法覆盖安全风险。"
+      },
+      risks:["用药、健康和安全建议不能由 LLM 自由生成，必须有规则和人工兜底。","防倾倒、防夹、断电保持和急停比功能数量更重要。","摄像头、语音和家庭数据必须满足隐私合规与最小化采集。"],
+      main:"安全、隐私、断电保护优先。轮式、混合式语音、轻量升降通常比双足和灵巧手更现实。"
+    },
+    stage:{
+      name:"舞台 / 品牌表演", icon:"演", short:"视觉冲击可以适度牺牲通用效率",
+      height:160, heightRange:"140–180 cm", heightMin:140, heightMax:180, heightReason:"舞台需要远距离可见性，140–180cm 更有存在感；但高重心双足的动态稳定和防摔成本更高。",
+      persona:{audience:"观众、媒体、品牌客户", task:"演出、互动、品牌传播、引流", env:"舞台或展区，地面相对平整", interaction:"表演、遥控、少量语音", distance:"3～10 米，群体观看", objects:"道具、舞台装置", scale:"单台或少量", constraints:"安全围栏、急停、动作编排、场地适配"},
+      config:{head:"must",face:"must",llm:"opt",screen:"opt",hand:"opt",form:"biped",torso:"must",lift:"must",height:160,dance:"must"},
+      reasons:{
+        head:"头转和眼神方向是舞台动作的一部分，能显著增强角色感和观众注意力。",
+        face:"表情屏是低成本高表现力的角色界面，适合舞台和品牌传播。",
+        llm:"可选用于现场互动问答；表演主线必须可编排、可回放、可急停。",
+        screen:"可做视觉背景或信息展示，但不要影响整机重心和演员动作。",
+        hand:"可选多指手做造型和简单互动；舞台动作优先保证可靠和耐摔。",
+        form:"如果人形外观和双足步态本身是卖点，可以选双足；否则轮式/隐藏轮式更稳。",
+        torso:"躯干旋转是舞台动作的重要表现维度，建议保留。",
+        lift:"升降可制造姿态变化和视觉层次，但必须考虑动态稳定性和负载。",
+        dance:"核心卖点。优先做预置安全动作，不要追求任意动态舞蹈。"
+      },
+      risks:["安全围栏、急停、场地摩擦和人员距离是硬约束。","舞蹈动作要验证动态平衡、电池瞬时功率和关节寿命。","双足摔倒风险需要通过动作限幅、保护和运营流程兜底。"],
+      main:"视觉冲击可以适度牺牲通用效率，但安全围栏、急停和动作可靠性不能省。"
+    },
+    research:{
+      name:"科研 / 通用人形平台", icon:"研", short:"通用性优先，不追求短期 ROI",
+      height:155, heightRange:"120–180 cm", heightMin:120, heightMax:180, heightReason:"120–180cm 更接近人类尺度，便于研究人机交互和通用操作；但重心、成本和维护也随之上升。",
+      persona:{audience:"高校、研究机构、算法团队", task:"通用操作、移动、算法验证", env:"实验室和多样化测试环境", interaction:"开发接口、遥操作、语音", distance:"不固定", objects:"任意物体、工具和场景", scale:"单台或少量", constraints:"开发效率、可维护性、预算、开放接口"},
+      config:{head:"must",face:"opt",llm:"rec",screen:"opt",hand:"must",form:"biped",torso:"must",lift:"rec",height:155,dance:"opt"},
+      reasons:{
+        head:"头部多自由度可支持主动感知、注视和人机交互研究，是通用平台的重要接口。",
+        face:"可选。科研更关注传感器和接口，面部表达不是通用能力。",
+        llm:"推荐用于任务规划、人机交互和工具调用研究，但必须与底层控制隔离。",
+        screen:"可选。开发者通常用外部工作站，机身屏不是核心。",
+        hand:"需要灵巧手研究精细操作和通用抓取；同时要接受成本、维护和可靠性挑战。",
+        form:"双足用于研究通用移动和人类环境适应；不以短期商用 ROI 为目标。",
+        torso:"躯干旋转扩展工作空间和全身操作能力，是通用人形平台的重要自由度。",
+        lift:"升降可扩展操作高度和全身姿态空间，按研究目标配置。",
+        dance:"可选，用于全身控制展示，但不是通用平台的核心指标。"
+      },
+      risks:["不要用商用可靠性标准要求早期科研样机，但安全急停不能省。","灵巧手和双足会显著提高维护成本，需要配套测试和备件。","大模型与底层控制的接口要可观测、可回放、可限制权限。"],
+      main:"通用性优先，不追求短期 ROI；但安全急停、可维护性和开放接口仍是底线。"
+    }
+  };
+
+
+  const HEIGHT_PRESETS = [
+    {name:"30–60 迷你", value:45, min:30, max:59},
+    {name:"60–90 儿童", value:75, min:60, max:89},
+    {name:"90–120 台面", value:105, min:90, max:119},
+    {name:"120–160 成人", value:145, min:120, max:159},
+    {name:"160–190 人形", value:175, min:160, max:190}
+  ];
+
+  function getHeightBand(height){
+    if(height < 60) return {index:0, label:"迷你尺度", advice:"亲和、低压迫，适合桌面、小型机器狗或儿童互动；但视野低、够不到桌面，在人群中容易被忽略或绊倒。"};
+    if(height < 90) return {index:1, label:"儿童尺度", advice:"更容易与儿童平视，适合教育、陪伴和家庭；成人服务时会显得可爱但不够专业，常需低头互动。"};
+    if(height < 120) return {index:2, label:"台面服务尺度", advice:"可接近桌台和柜台，适合配送、桌面交互和轻服务；成人平视感一般，屏幕高度要单独设计。"};
+    if(height < 160) return {index:3, label:"成人服务尺度", advice:"更容易与成人平视，适合迎宾、导览和零售；但重心、成本和跌倒风险上升，需要重新做稳定性验证。"};
+    return {index:4, label:"人形尺度", advice:"存在感和可达高度最强，适合舞台、研究和高位操作；但高重心、高成本、高安全风险，儿童场景需谨慎。"};
+  }
+
+  const state = {
+    scene:"guide",
+    config:null,
+    activeScene:null
+  };
+
+  const glossary = [
+    ["AMR","移动与形态","自主移动机器人，能在环境中自主定位、导航和避障的轮式底盘。"],
+    ["自由度","机器人结构","机器人能独立运动的关节方向数量，例如头部偏航、俯仰各算一个自由度。"],
+    ["DOF","机器人结构","Degrees of Freedom，自由度的英文缩写。"],
+    ["云台","感知与结构","可带动摄像头或传感器转动的两轴/三轴支架。"],
+    ["轮足混合","移动与形态","同时具备轮式效率和足式越障能力的底盘形态。"],
+    ["非结构化环境","场景与任务","通道、物体和地形不断变化，无法只靠固定规则覆盖的环境。"],
+    ["末端执行器","机器人结构","装在机械臂末端、直接完成抓取或操作的工具，如夹爪、吸盘、灵巧手。"],
+    ["视觉伺服","感知与控制","用摄像头实时反馈来修正机械臂或底盘动作的控制方式。"],
+    ["力控","感知与控制","通过测量和控制接触力来完成插拔、拧转、柔性抓取等操作。"],
+    ["触觉反馈","感知与控制","让机器人感知接触位置、压力、滑动等信息的能力。"],
+    ["灵巧手","机器人结构","具有多根手指和较多关节，可完成精细抓取与操作的末端执行器。"],
+    ["双足","移动与形态","用两条腿行走的移动形态，适应楼梯和人类环境，但控制与成本更高。"],
+    ["大语言模型","AI 与软件","用大规模文本训练、能理解和生成自然语言的模型，简称 LLM。"],
+    ["LLM","AI 与软件","Large Language Model，大语言模型的英文缩写。"],
+    ["ASR","AI 与软件","Automatic Speech Recognition，把语音转成文字的自动语音识别。"],
+    ["TTS","AI 与软件","Text To Speech，把文字合成语音的技术。"],
+    ["MVP","项目与商业","Minimum Viable Product，最小可行产品；先用最小配置验证核心价值。"],
+    ["ROI","项目与商业","Return on Investment，投资回报率；衡量投入与收益的关系。"],
+    ["MTBF","项目与商业","Mean Time Between Failures，平均无故障时间，衡量设备可靠性。"],
+    ["具身智能","AI 与软件","让智能体通过身体在真实环境中感知、行动和学习的技术方向。"],
+    ["急停","安全与运维","在危险时立即切断动力或进入安全状态的装置/机制。"],
+    ["自锁","安全与运维","机构在断电或停止驱动后仍能保持位置的特性。"],
+    ["人机协作","场景与任务","人与机器人在共享空间中共同完成任务，需要额外安全策略。"],
+    ["拟人化","体验与设计","让机器人具备类人的外观、动作或表达方式，以提升接受度和信任感。"]
+  ];
+
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+  function levelLabel(key, value){
+    return key === "form" ? FORMS[value].label : LEVELS[value].label;
+  }
+  function levelCls(key, value){
+    return key === "form" ? "form" : value;
+  }
+
+  function renderSceneGrid(){
+    const grid = $("#sceneGrid");
+    grid.innerHTML = Object.entries(SCENES).map(([key, s]) => `
+      <button class="scene-card ${key===state.scene?"active":""}" type="button" data-scene="${key}" role="tab" aria-selected="${key===state.scene}">
+        <div class="scene-icon">${s.icon}</div>
+        <b>${s.name}</b>
+        <small>${s.short}</small>
+        <span class="scene-check">已载入 →</span>
+      </button>
+    `).join("");
+    $$(".scene-card", grid).forEach(btn => {
+      btn.addEventListener("click", () => applyScene(btn.dataset.scene));
+    });
+  }
+
+  function renderPortrait(){
+    const s = SCENES[state.scene];
+    $("#portraitTitle").textContent = s.name + " · 场景画像";
+    const labels = [
+      ["服务对象","audience"],["核心任务","task"],["环境","env"],["交互方式","interaction"],
+      ["距离与时长","distance"],["操作对象","objects"],["部署规模","scale"],["硬约束","constraints"],["推荐高度","heightRange"]
+    ];
+    $("#portraitGrid").innerHTML = labels.map(([label,key]) => `
+      <div class="portrait-item"><small>${label}</small><span>${key === "heightRange" ? s.heightRange : s.persona[key]}</span></div>
+    `).join("");
+  }
+
+  function renderHeightPresets(){
+    $("#heightPresets").innerHTML = HEIGHT_PRESETS.map(p => `
+      <button class="height-preset" type="button" data-height="${p.value}" data-min="${p.min}" data-max="${p.max}">${p.name}</button>
+    `).join("");
+    $$("#heightPresets .height-preset").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        state.config.height = Number(btn.dataset.height);
+        updateHeightPanel();
+        renderSummary();
+        enhanceTerms();
+      });
+    });
+  }
+
+  function updateHeightPanel(){
+    const h = Number(state.config.height);
+    const s = SCENES[state.scene];
+    const band = getHeightBand(h);
+    const slider = $("#heightSlider");
+    slider.value = h;
+    $("#heightValue").textContent = h;
+    $("#heightBandTag").textContent = band.label;
+    $("#heightRangeTag").textContent = "推荐 " + s.heightRange;
+    const outOfRange = h < s.heightMin || h > s.heightMax;
+    $("#heightRangeTag").style.background = outOfRange ? "#fff3df" : "#fff";
+    $("#heightRangeTag").style.borderColor = outOfRange ? "#f0c67a" : "#c9e9e4";
+    $("#heightRangeTag").style.color = outOfRange ? "#8a5b00" : "#087e74";
+    $("#heightAdviceText").textContent = band.advice + " 对本场景：" + s.heightReason + (outOfRange ? " 当前高度已偏离该场景推荐范围，请确认这是有意的产品定位。" : "");
+    $$("#heightBandbar span").forEach((bar,i)=>bar.classList.toggle("active", i === band.index));
+    $$("#heightPresets .height-preset").forEach(btn=>{
+      const active = h >= Number(btn.dataset.min) && h <= Number(btn.dataset.max);
+      btn.classList.toggle("active", active);
+    });
+  }
+
+  function renderMatrix(){
+    const tbody = $("#matrixBody");
+    tbody.innerHTML = Object.entries(SCENES).map(([key,s])=>{
+      const c = s.config;
+      const cell = (k) => {
+        if(k === "form") return `<span class="dot rec"></span>${FORMS[c.form].short}`;
+        return `<span class="dot ${c[k]}"></span>${LEVELS[c[k]].label}`;
+      };
+      const rotationLift = [
+        c.torso === "must" ? "旋转必选" : c.torso === "rec" ? "旋转推荐" : c.torso === "no" ? "旋转不建议" : "旋转可选",
+        c.lift === "must" ? "升降必选" : c.lift === "rec" ? "升降推荐" : c.lift === "no" ? "升降不建议" : "升降可选"
+      ].join("<br>");
+      return `<tr>
+        <td><button class="load-scene" type="button" data-load-scene="${key}">${s.name}</button></td>
+        <td>${cell("form")}</td>
+        <td><span class="dot" style="background:#0d8d7e"></span>${s.heightRange}</td>
+        <td>${cell("head")}</td>
+        <td>${cell("face")}</td>
+        <td>${cell("llm")}</td>
+        <td>${cell("screen")}</td>
+        <td>${cell("hand")}</td>
+        <td>${rotationLift}</td>
+        <td>${cell("dance")}</td>
+        <td class="table-muted">${s.short}</td>
+      </tr>`;
+    }).join("");
+    $$("[data-load-scene]", tbody).forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyScene(btn.dataset.loadScene);
+        $("#config").scrollIntoView({behavior:"smooth",block:"start"});
+      });
+    });
+  }
+
+  function renderCaps(){
+    $("#capGrid").innerHTML = CAPS.map(cap=>{
+      const isForm = !!cap.form;
+      const options = isForm ? FORM_OPTIONS : LEVELS;
+      const value = state.config[cap.key];
+      const badgeCls = isForm ? "form" : value;
+      const badgeText = isForm ? FORMS[value].label : LEVELS[value].label;
+      const segs = Object.entries(options).map(([val,opt])=>`
+        <button type="button" data-key="${cap.key}" data-level="${val}" class="${value===val?"active":""}">${opt.label}</button>
+      `).join("");
+      return `<article class="cap-card ${isForm?"form-card":""}" data-cap="${cap.key}">
+        <div class="cap-top">
+          <div class="cap-title-line">
+            <div class="cap-icon">${cap.icon}</div>
+            <div><div class="cap-num">CAPABILITY ${cap.num}</div><div class="cap-title">${cap.title}</div></div>
+          </div>
+          <span class="cap-badge ${badgeCls}" data-badge>${badgeText}</span>
+        </div>
+        <p class="cap-question">${cap.q}</p>
+        <div class="rule-cols">
+          <div class="rule-box yes"><b>适合选</b>${cap.yes}</div>
+          <div class="rule-box no"><b>可以省</b>${cap.no}</div>
+        </div>
+        <div class="cap-reason"><b>当前场景建议：</b>${SCENES[state.scene].reasons[cap.key]}</div>
+        <div class="seg" role="group" aria-label="${cap.title}配置">${segs}</div>
+      </article>`;
+    }).join("");
+    $$("#capGrid .seg button").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        state.config[btn.dataset.key] = btn.dataset.level;
+        syncCapCard(btn.dataset.key);
+        renderSummary();
+        updateCustomFlags();
+        enhanceTerms();
+      });
+    });
+    updateCustomFlags();
+  }
+
+  function syncCapCard(key){
+    const card = $(`.cap-card[data-cap="${key}"]`);
+    if(!card) return;
+    const cap = CAPS.find(c=>c.key===key);
+    const val = state.config[key];
+    $$(".seg button", card).forEach(b=>b.classList.toggle("active", b.dataset.level===val));
+    const badge = $("[data-badge]", card);
+    badge.className = "cap-badge " + (cap.form ? "form" : val);
+    badge.textContent = cap.form ? FORMS[val].label : LEVELS[val].label;
+  }
+
+  function updateCustomFlags(){
+    const def = SCENES[state.scene].config;
+    CAPS.forEach(cap=>{
+      const card = $(`.cap-card[data-cap="${cap.key}"]`);
+      if(!card) return;
+      card.classList.toggle("customized", state.config[cap.key] !== def[cap.key]);
+      if(!$(".custom-flag", card)){
+        const flag = document.createElement("span");
+        flag.className = "custom-flag";
+        flag.textContent = "已微调";
+        $(".cap-top", card).appendChild(flag);
+      }
+    });
+  }
+
+  function getDynamicRisks(){
+    const c = state.config;
+    const s = SCENES[state.scene];
+    const out = [];
+    const h = Number(c.height);
+    if(h < s.heightMin || h > s.heightMax){
+      out.push(`当前高度 ${h}cm 不在该场景推荐的 ${s.heightRange} 内，可能影响平视交流、台面可达性或整机稳定性。`);
+    }
+    if(h >= 150 && (c.form === "biped" || c.form === "hybrid")){
+      out.push("高机身叠加双足/轮足会显著抬高重心，必须验证急停、转身和舞蹈动作下的抗倾倒能力。");
+    }
+    if(h < 90 && (state.scene === "guide" || state.scene === "retail")){
+      out.push("低于 90cm 的机身会让成人持续低头互动，大屏观看角度和导览存在感也会下降。");
+    }
+    if(h > 120 && state.scene === "education"){
+      out.push("超过 120cm 的教育陪伴机器人可能让低龄儿童产生压迫感，需要优先验证儿童视角和跌倒保护。");
+    }
+    if((c.head === "must" || c.head === "rec") && (c.screen === "must" || c.screen === "rec")){
+      out.push("头部转动叠加较大屏幕会放大颈部负载和重心问题，需验证结构寿命与行走稳定性。");
+    }
+    if(c.hand === "must" || c.hand === "rec"){
+      out.push("灵巧手必须配套手眼视觉、力控和碰撞保护，否则“能抓”不等于“能稳定完成任务”。");
+    }
+    if(c.form === "biped" || c.form === "hybrid"){
+      out.push("双足/轮足需要明确的楼梯或复杂地形刚需，并承担更高的控制、摔倒和续航成本。");
+    }
+    if(c.lift === "must" || c.lift === "rec"){
+      out.push("升降机构要做自锁、防夹、限位和断电保持，负载变化后仍需保证整机稳定。");
+    }
+    if(c.dance === "must" || c.dance === "rec" || c.dance === "opt"){
+      out.push("舞蹈/大幅度动作必须限定场地、速度与动作幅度，并配置急停和运营人员。");
+    }
+    if(c.llm === "must" || c.llm === "rec"){
+      out.push("在线 LLM 必须有断网兜底、内容审核和权限边界，不能直接进入实时控制闭环。");
+    }
+    if(c.torso === "must" || c.torso === "rec"){
+      out.push("躯干旋转要提前设计线缆走线和夹点防护，否则会成为长期可靠性问题。");
+    }
+    return out;
+  }
+
+  function buildSummarySentence(){
+    const c = state.config;
+    const parts = [`${c.height}cm 机身`, FORMS[c.form].short + "底盘"];
+    const add = (key, label) => {
+      if(c[key] === "must") parts.push(label);
+      else if(c[key] === "rec") parts.push("建议" + label);
+    };
+    add("head","可转头");
+    add("face","表情屏");
+    add("llm","在线大模型对话");
+    if(c.screen === "must") parts.push("大屏");
+    else if(c.screen === "rec") parts.push("中屏/平板");
+    if(c.hand === "must") parts.push("灵巧手");
+    else if(c.hand === "rec") parts.push("简单夹爪/软体手");
+    if(c.torso === "must" || c.torso === "rec") parts.push("躯干旋转");
+    if(c.lift === "must" || c.lift === "rec") parts.push("升降");
+    if(c.dance === "must") parts.push("舞蹈表演");
+    else if(c.dance === "rec") parts.push("预置舞蹈动作");
+    return parts.join(" + ");
+  }
+
+  function renderSummary(){
+    const c = state.config;
+    const s = SCENES[state.scene];
+    $("#sceneTag").textContent = "当前：" + s.name;
+    $("#summaryForm").textContent = FORMS[c.form].label;
+    $("#summaryDesc").textContent = "推荐组合：" + buildSummarySentence() + "。";
+    const heightInRange = c.height >= s.heightMin && c.height <= s.heightMax;
+    const heightChip = `<span class="chip ${heightInRange ? "form" : "opt"}">目标高度 · ${c.height}cm / 推荐 ${s.heightRange}</span>`;
+    $("#summaryChips").innerHTML = heightChip + CAPS.map(cap=>{
+      const val = c[cap.key];
+      const cls = cap.form ? "form" : val;
+      const label = cap.form ? FORMS[val].short : LEVELS[val].label;
+      return `<span class="chip ${cls}">${cap.title} · ${label}</span>`;
+    }).join("");
+    $("#summaryMain").textContent = s.main;
+    const risks = [...new Set([...getDynamicRisks(), ...s.risks])].slice(0,5);
+    $("#riskList").innerHTML = risks.map(r=>`<li>${r}</li>`).join("");
+  }
+
+  function applyScene(key){
+    state.scene = key;
+    state.config = {...SCENES[key].config};
+    $("#sceneGrid").querySelectorAll(".scene-card").forEach(card=>{
+      const active = card.dataset.scene === key;
+      card.classList.toggle("active", active);
+      card.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    renderPortrait();
+    updateHeightPanel();
+    renderCaps();
+    renderSummary();
+    enhanceTerms();
+  }
+
+  function resetScene(){
+    state.config = {...SCENES[state.scene].config};
+    updateHeightPanel();
+    renderCaps();
+    renderSummary();
+    enhanceTerms();
+    toast("已恢复当前场景默认配置");
+  }
+
+  function configAsText(){
+    const c = state.config;
+    const s = SCENES[state.scene];
+    const lines = [
+      "机器人场景选型结论",
+      "场景：" + s.name,
+      "目标高度：" + c.height + "cm（场景推荐 " + s.heightRange + "）",
+      "推荐组合：" + buildSummarySentence(),
+      "核心提醒：" + s.main,
+      "",
+      "九项能力："
+    ];
+    CAPS.forEach(cap=>{
+      lines.push(`- ${cap.title}：${cap.form ? FORMS[c[cap.key]].label : LEVELS[c[cap.key]].label}`);
+    });
+    lines.push("", "主要风险：");
+    [...new Set([...getDynamicRisks(), ...s.risks])].slice(0,5).forEach(r=>lines.push("- " + r));
+    return lines.join("\n");
+  }
+
+  function configAsJSON(){
+    const c = state.config;
+    const s = SCENES[state.scene];
+    return JSON.stringify({
+      generatedAt:new Date().toISOString(),
+      scene:s.name,
+      height:{valueCm:c.height, recommendedRange:s.heightRange, band:getHeightBand(c.height).label},
+      recommendation:buildSummarySentence(),
+      main:s.main,
+      capabilities:Object.fromEntries(CAPS.map(cap=>[cap.key,{
+        title:cap.title,
+        level:c[cap.key],
+        label:cap.form ? FORMS[c[cap.key]].label : LEVELS[c[cap.key]].label,
+        sceneReason:s.reasons[cap.key]
+      }])),
+      risks:[...new Set([...getDynamicRisks(), ...s.risks])]
+    }, null, 2);
+  }
+
+  function formatCapValue(cap, value){
+    return cap.form ? FORMS[value].label : LEVELS[value].label;
+  }
+
+  function buildRequirementText(){
+    const c = state.config;
+    const s = SCENES[state.scene];
+    const def = s.config;
+    const personaLabels = [
+      ["服务对象", s.persona.audience],
+      ["核心任务", s.persona.task],
+      ["环境", s.persona.env],
+      ["交互方式", s.persona.interaction],
+      ["距离与时长", s.persona.distance],
+      ["操作对象", s.persona.objects],
+      ["部署规模", s.persona.scale],
+      ["硬约束", s.persona.constraints]
+    ];
+    const changes = [];
+    if(Number(c.height) !== Number(def.height)){
+      changes.push(`- 机身高度：${def.height}cm（场景默认） → ${c.height}cm（当前需求）`);
+    }
+    CAPS.forEach(cap=>{
+      if(c[cap.key] !== def[cap.key]){
+        changes.push(`- ${cap.title}：${formatCapValue(cap, def[cap.key])}（场景默认） → ${formatCapValue(cap, c[cap.key])}（当前需求）`);
+      }
+    });
+    const withinHeight = c.height >= s.heightMin && c.height <= s.heightMax;
+    const risks = [...new Set([...getDynamicRisks(), ...s.risks])];
+    const lines = [
+      "# 机器人定制化需求单",
+      "",
+      "> 由「机器人场景选型决策台」自动生成",
+      `> 生成时间：${new Date().toLocaleString("zh-CN", {hour12:false})}`,
+      `> 场景：${s.name}`,
+      "",
+      "## 1. 需求摘要",
+      "",
+      `- 目标机身高度：**${c.height}cm**（场景推荐：${s.heightRange}${withinHeight ? "" : "，当前已偏离推荐范围"}）`,
+      `- 高度带：${getHeightBand(c.height).label}`,
+      `- 推荐组合：${buildSummarySentence()}`,
+      `- 核心提醒：${s.main}`,
+      "",
+      "## 2. 场景画像",
+      ""
+    ];
+    personaLabels.forEach(([label,value])=>lines.push(`- **${label}**：${value}`));
+    lines.push(
+      "",
+      "## 3. 九项能力需求",
+      "",
+      "| 能力 | 场景默认 | 当前需求 | 是否变更 |",
+      "|---|---|---|---|"
+    );
+    CAPS.forEach(cap=>{
+      const changed = c[cap.key] !== def[cap.key];
+      lines.push(`| ${cap.title} | ${formatCapValue(cap, def[cap.key])} | ${formatCapValue(cap, c[cap.key])} | ${changed ? "已定制" : "—"} |`);
+    });
+    lines.push(
+      "",
+      "## 4. 定制化变更记录",
+      "",
+      ...(changes.length ? changes : ["- 当前没有改动场景默认配置。"]),
+      "",
+      "## 5. 高度与交互提示",
+      "",
+      `- ${getHeightBand(c.height).advice}`,
+      `- 本场景高度判断：${s.heightReason}`,
+      "",
+      "## 6. 风险与待验证项",
+      ""
+    );
+    risks.forEach(r=>lines.push(`- ${r}`));
+    lines.push(
+      "",
+      "## 7. 下一步建议",
+      "",
+      "- 用目标用户做一次高度与视线 A/B 验证。",
+      "- 对必选模块确认成本、重量、功耗和维护方案。",
+      "- 对高风险模块补齐安全验证、失效策略和人工接管方案。",
+      "- 在样机阶段验证任务成功率、交互体验、稳定性和 MTBF。",
+      ""
+    );
+    return lines.join("\n");
+  }
+
+  function exportRequirements(){
+    const d = new Date();
+    const stamp = [
+      d.getFullYear(),
+      String(d.getMonth()+1).padStart(2,"0"),
+      String(d.getDate()).padStart(2,"0"),
+      "-",
+      String(d.getHours()).padStart(2,"0"),
+      String(d.getMinutes()).padStart(2,"0")
+    ].join("");
+    const blob = new Blob([buildRequirementText()], {type:"text/markdown;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `robot-requirements-${state.scene}-${stamp}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+    toast("需求单已导出（Markdown）");
+  }
+
+  function downloadJSON(){
+    const blob = new Blob([configAsJSON()], {type:"application/json;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "robot-config-" + state.scene + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+    toast("已下载配置 JSON");
+  }
+
+  async function copyConfig(){
+    const text = configAsText();
+    try{
+      await navigator.clipboard.writeText(text);
+      toast("选型结论已复制");
+    }catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      toast("选型结论已复制");
+    }
+  }
+
+  let toastTimer;
+  function toast(msg){
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>el.classList.remove("show"), 1800);
+  }
+
+  // TOC collapse / memory
+  const tocToggle = $("#tocToggle");
+  const collapseKey = "dsh-report-sidebar-collapsed";
+  function setTocCollapsed(collapsed, remember=true){
+    document.body.classList.toggle("toc-collapsed", collapsed);
+    tocToggle.textContent = collapsed ? "显示目录" : "隐藏目录";
+    tocToggle.setAttribute("aria-pressed", collapsed ? "false" : "true");
+    if(remember) localStorage.setItem(collapseKey, collapsed ? "1" : "0");
+  }
+  try{
+    const saved = localStorage.getItem(collapseKey);
+    if(saved === "1") setTocCollapsed(true, false);
+  }catch(e){}
+  tocToggle.addEventListener("click", ()=>setTocCollapsed(!document.body.classList.contains("toc-collapsed")));
+
+  // Scroll spy
+  const sectionIds = ["overview","inputs","config","matrix","method","glossary"];
+  const tocLinks = $$(".toc-list a");
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        tocLinks.forEach(a=>a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+      }
+    });
+  }, {rootMargin:"-18% 0px -70% 0px", threshold:0});
+  sectionIds.forEach(id=>{ const el = document.getElementById(id); if(el) observer.observe(el); });
+
+  // Terms / glossary
+  const tooltip = $("#tooltip");
+  let activeTerm = null;
+  function showTip(el){
+    const term = el.dataset.term || "";
+    const entry = glossary.find(g=>g[0]===term);
+    if(!entry) return;
+    activeTerm = el;
+    tooltip.innerHTML = `<b>${entry[0]} · ${entry[1]}</b>${entry[2]}`;
+    tooltip.classList.add("show");
+    tooltip.setAttribute("aria-hidden","false");
+    const r = el.getBoundingClientRect();
+    const tw = Math.min(300, window.innerWidth - 28);
+    tooltip.style.maxWidth = tw + "px";
+    tooltip.style.left = "0px";
+    tooltip.style.top = "0px";
+    const tr = tooltip.getBoundingClientRect();
+    let left = Math.min(Math.max(14, r.left + r.width/2 - tr.width/2), window.innerWidth - tr.width - 14);
+    let top = r.bottom + 9;
+    if(top + tr.height > window.innerHeight - 12) top = Math.max(12, r.top - tr.height - 9);
+    tooltip.style.left = left + "px";
+    tooltip.style.top = top + "px";
+  }
+  function hideTip(){
+    activeTerm = null;
+    tooltip.classList.remove("show");
+    tooltip.setAttribute("aria-hidden","true");
+  }
+  document.addEventListener("mouseover", e=>{
+    const t = e.target.closest(".term");
+    if(t) showTip(t);
+  });
+  document.addEventListener("mouseout", e=>{
+    const t = e.target.closest(".term");
+    if(t && !t.contains(e.relatedTarget)) hideTip();
+  });
+  document.addEventListener("focusin", e=>{
+    const t = e.target.closest(".term");
+    if(t) showTip(t);
+  });
+  document.addEventListener("focusout", e=>{
+    if(e.target.closest(".term")) hideTip();
+  });
+  document.addEventListener("click", e=>{
+    const t = e.target.closest(".term");
+    if(t){
+      if(activeTerm === t) hideTip();
+      else showTip(t);
+    }
+  });
+  window.addEventListener("scroll", hideTip, {passive:true});
+  window.addEventListener("resize", hideTip);
+
+  const preferredTerms = glossary.map(g=>g[0]).sort((a,b)=>b.length-a.length);
+  function wrapTerms(root){
+    const used = new Set($$(".term", root).map(el=>el.dataset.term));
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node){
+        const p = node.parentElement;
+        if(!p) return NodeFilter.FILTER_REJECT;
+        if(p.closest("script,style,button,a,input,select,textarea,code,.term,.no-terms")) return NodeFilter.FILTER_REJECT;
+        if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const textNodes = [];
+    while(walker.nextNode()) textNodes.push(walker.currentNode);
+    textNodes.forEach(node=>{
+      let rest = node.nodeValue;
+      const frag = document.createDocumentFragment();
+      let changed = false;
+      while(rest){
+        let best = null;
+        preferredTerms.forEach(term=>{
+          if(used.has(term)) return;
+          const idx = rest.indexOf(term);
+          if(idx >= 0 && (!best || idx < best.idx || (idx === best.idx && term.length > best.term.length))){
+            best = {term, idx};
+          }
+        });
+        if(!best) break;
+        if(best.idx > 0) frag.appendChild(document.createTextNode(rest.slice(0, best.idx)));
+        const span = document.createElement("span");
+        span.className = "term";
+        span.tabIndex = 0;
+        span.dataset.term = best.term;
+        span.textContent = best.term;
+        frag.appendChild(span);
+        used.add(best.term);
+        changed = true;
+        rest = rest.slice(best.idx + best.term.length);
+      }
+      if(changed){
+        if(rest) frag.appendChild(document.createTextNode(rest));
+        node.replaceWith(frag);
+      }
+    });
+  }
+
+  function renderGlossary(){
+    const root = document.querySelector("main");
+    const used = new Set($$(".term", root).map(el=>el.dataset.term));
+    const groups = {};
+    glossary.forEach(([term,cat,desc])=>{
+      if(!used.has(term)) return;
+      (groups[cat] ||= []).push([term,desc]);
+    });
+    const grid = $("#glossaryGrid");
+    const entries = Object.entries(groups);
+    if(!entries.length){
+      grid.innerHTML = '<div class="glossary-group"><p>本页暂未出现可解释术语。</p></div>';
+      return;
+    }
+    grid.innerHTML = entries.map(([cat,items])=>`
+      <div class="glossary-group">
+        <h3>${cat}</h3>
+        ${items.map(([term,desc])=>`<p><b>${term}</b>：${desc}</p>`).join("")}
+      </div>
+    `).join("");
+  }
+
+  function enhanceTerms(){
+    wrapTerms(document.querySelector("main"));
+    renderGlossary();
+  }
+
+  // Init
+  renderSceneGrid();
+  renderMatrix();
+  renderHeightPresets();
+  state.activeScene = state.scene;
+  state.config = {...SCENES[state.scene].config};
+  renderPortrait();
+  updateHeightPanel();
+  renderCaps();
+  renderSummary();
+  $("#heightSlider").addEventListener("input", e=>{
+    state.config.height = Number(e.target.value);
+    updateHeightPanel();
+    renderSummary();
+    enhanceTerms();
+  });
+  $("#resetBtn").addEventListener("click", resetScene);
+  $("#exportReqBtn").addEventListener("click", exportRequirements);
+  $("#copyBtn").addEventListener("click", copyConfig);
+  $("#downloadBtn").addEventListener("click", downloadJSON);
+  $("#printBtn").addEventListener("click", ()=>window.print());
+  enhanceTerms();
+
+  // Keyboard: T toggles TOC, ignore typing and modifier keys.
+  document.addEventListener("keydown", e=>{
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target.tagName || "").toLowerCase();
+    if(tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+    if(e.key === "t" || e.key === "T"){
+      setTocCollapsed(!document.body.classList.contains("toc-collapsed"));
+    }
+  });
+
+  // Smooth internal links
+  $$('a[href^="#"]').forEach(a=>{
+    a.addEventListener("click", e=>{
+      const target = document.querySelector(a.getAttribute("href"));
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:"smooth", block:"start"});
+        history.pushState(null, "", a.getAttribute("href"));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

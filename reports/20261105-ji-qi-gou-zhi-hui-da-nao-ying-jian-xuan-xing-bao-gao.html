@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>机器狗智慧大脑硬件选型报告 | RDK X5 / RK3576 / RV1126B / Raspberry Pi 5</title>
+<style>
+  :root{
+    --bg:#f4f7fb; --surface:#ffffff; --surface-2:#eef3f9; --ink:#172033; --muted:#5e6b80;
+    --line:#dde5ef; --navy:#0b1730; --blue:#2f6bff; --cyan:#12c8c3; --violet:#7c5cff;
+    --green:#15a36d; --amber:#d88912; --red:#d64545;
+    --shadow:0 16px 44px rgba(17,33,64,.09); --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 500px at 8% -10%, rgba(47,107,255,.13), transparent 60%),
+      radial-gradient(700px 450px at 94% 8%, rgba(18,200,195,.10), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(900px 480px at 80% 10%, rgba(18,200,195,.18), transparent 58%),
+      radial-gradient(700px 420px at 16% 110%, rgba(124,92,255,.22), transparent 60%),
+      linear-gradient(135deg,#081225 0%,#0d1c3b 56%,#102448 100%);
+    color:#f8fbff; padding:74px 0 92px;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 82%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:46px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);border-radius:999px;color:#b9d5ff;font-size:13px;font-weight:700;letter-spacing:.08em}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(18,200,195,.16)}
+  h1{margin:22px 0 18px;font-size:clamp(34px,5.2vw,62px);line-height:1.12;letter-spacing:-.045em;font-weight:850}
+  .hero h1 .grad{background:linear-gradient(90deg,#8bb7ff 0%,#57e0d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:700px;color:#c7d3e6;font-size:17px;margin:0 0 28px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);font-size:13px;color:#e7f0ff;font-weight:600}
+  .badge.good{color:#8ef0c6;border-color:rgba(21,163,109,.35);background:rgba(21,163,109,.13)}
+  .badge.warn{color:#ffd797;border-color:rgba(216,137,18,.35);background:rgba(216,137,18,.13)}
+  .hero-card{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.15);border-radius:26px;padding:24px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.22)}
+  .hero-card h3{margin:0 0 16px;font-size:14px;letter-spacing:.12em;color:#aec6e8;text-transform:uppercase}
+  .hero-metric{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+  .hero-metric:last-child{border-bottom:0;padding-bottom:0}
+  .hero-metric span{color:#b8c7dd;font-size:14px}
+  .hero-metric strong{font-size:18px;letter-spacing:-.02em}
+  .hl-blue{color:#8bb7ff}.hl-cyan{color:#57e0d8}.hl-green{color:#8ef0c6}.hl-amber{color:#ffd797}
+  .nav-shell{position:sticky;top:0;z-index:50;background:rgba(244,247,251,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.02em}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#fff;font-size:15px;box-shadow:0 8px 18px rgba(47,107,255,.22)}
+  .nav-links{display:flex;align-items:center;gap:21px;font-size:14px;color:var(--muted);font-weight:600}
+  .nav-links a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+  .nav-links a:hover{color:var(--ink);border-color:var(--blue)}
+  .print-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(17,32,51,.04);transition:.2s}
+  .print-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(17,32,51,.08)}
+  main{padding:42px 0 72px}
+  section{scroll-margin-top:90px;margin-bottom:34px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+  .section-kicker{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--blue);text-transform:uppercase;margin-bottom:7px}
+  h2{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.035em;margin:0}
+  .section-desc{max-width:680px;color:var(--muted);font-size:14.5px;margin:8px 0 0}
+  .grid{display:grid;gap:18px}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .stat-card{position:relative;overflow:hidden}
+  .stat-card::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-44px;top:-54px;background:linear-gradient(135deg,rgba(47,107,255,.10),rgba(18,200,195,.10))}
+  .stat-label{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .stat-value{font-size:30px;font-weight:850;letter-spacing:-.045em;line-height:1.15;margin:10px 0 5px}
+  .stat-note{font-size:13px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+  .pill.green{color:#087a4f;background:#e5f8ef;border:1px solid #bdeed8}
+  .pill.amber{color:#8c5c00;background:#fff6e2;border:1px solid #f4dfb1}
+  .pill.red{color:#a52c2c;background:#ffeded;border:1px solid #f6caca}
+  .pill.blue{color:#174eb8;background:#eaf1ff;border:1px solid #c8d8ff}
+  .pill.violet{color:#5e3dd1;background:#f0ecff;border:1px solid #d8ccff}
+  .table-card{padding:0;overflow:hidden}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:900px;font-size:13.5px}
+  th,td{padding:15px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f3f7fc;color:#465570;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:850;position:sticky;top:62px;z-index:2}
+  tbody tr:hover{background:#fbfdff}
+  td strong{font-weight:800}
+  .cell-sub{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+  .board-card{position:relative;overflow:hidden;padding-top:26px}
+  .board-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--accent,var(--blue))}
+  .board-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:6px}
+  .board-name{font-size:20px;font-weight:850;letter-spacing:-.03em;margin:0}
+  .board-sub{color:var(--muted);font-size:13px;margin-top:3px}
+  .board-body{color:#415067;font-size:14px;margin:15px 0 0}
+  .pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .mini-panel{background:var(--surface-2);border-radius:14px;padding:13px 14px;font-size:12.8px;line-height:1.65}
+  .mini-panel h4{margin:0 0 7px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .mini-panel ul{margin:0;padding-left:17px}.mini-panel li{margin:4px 0}
+  .verdict{margin-top:16px;padding-top:15px;border-top:1px solid var(--line);font-size:13.5px}
+  .verdict strong{color:var(--ink)}
+  .score-row{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;margin:11px 0;font-size:12.5px;color:var(--muted)}
+  .bar{height:8px;background:#e9eef6;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+  .bar i.warn{background:linear-gradient(90deg,#e9a53d,#e2852b)}
+  .bar i.bad{background:linear-gradient(90deg,#e46b6b,#d64545)}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
+  .flow-step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(17,33,64,.05)}
+  .flow-step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px}
+  .flow-num{width:30px;height:30px;border-radius:10px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-weight:850;font-size:13px;margin-bottom:14px}
+  .flow-step h3{font-size:15px;margin:0 0 6px;letter-spacing:-.02em}
+  .flow-step p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.65}
+  .callout{border-radius:18px;padding:20px 22px;border:1px solid #c8d8ff;background:linear-gradient(135deg,#eef4ff,#f7fbff);color:#1d3766}
+  .callout.warn{border-color:#f4dfb1;background:linear-gradient(135deg,#fff8e8,#fffdf7);color:#6f4a00}
+  .callout h3{margin:0 0 7px;font-size:16px;letter-spacing:-.02em}
+  .callout p{margin:0;font-size:13.8px}
+  .checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:17px}
+  .check{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:13px;color:#3e4d65}
+  .check .box{flex:0 0 19px;width:19px;height:19px;border:1.5px solid #b8c6d9;border-radius:6px;margin-top:2px;background:linear-gradient(#fff,#f7faff)}
+  .check strong{display:block;color:var(--ink);font-size:13.2px;margin-bottom:1px}
+  .model-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .kv{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .kv:last-child{border-bottom:0}.kv span{color:var(--muted)}.kv strong{text-align:right}
+  .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .split-hero{display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:stretch}
+  .final-card{background:linear-gradient(135deg,#0b1730,#132a55);color:#f4f8ff;border:0}
+  .final-card h3{margin:0 0 13px;font-size:21px;letter-spacing:-.03em}
+  .final-card p{margin:0 0 12px;color:#bfcee5;font-size:14px}
+  .final-list{display:grid;gap:9px;margin-top:16px}
+  .final-item{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:12px;font-size:13px}
+  .final-item span{color:#afc2dd}.final-item strong{text-align:right}
+  footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted);font-size:12.5px}
+  .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+  .footer-inner p{margin:4px 0}
+  .tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .tag{font-size:11.5px;padding:4px 8px;background:#eef3f9;border:1px solid var(--line);border-radius:999px;color:#52627b}
+  .top-btn{position:fixed;right:22px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.5);background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px rgba(47,107,255,.28);font-size:18px;opacity:0;pointer-events:none;transition:.25s}
+  .top-btn.show{opacity:1;pointer-events:auto}
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr}.grid-4{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:1fr}.grid-2,.model-grid{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr 1fr}.flow-step:nth-child(2)::after{display:none}.nav-links{display:none}
+  }
+  @media (max-width:640px){
+    .wrap{width:min(100% - 26px,1180px)}.hero{padding:52px 0 64px}
+    .grid-4,.split-hero,.checklist,.pros-cons,.flow{grid-template-columns:1fr}
+    .flow-step::after{display:none!important}.hero-card{padding:18px}.card{padding:18px}
+    th{position:static}.section-head{display:block}.footer-inner{display:block}.print-btn{display:none}
+  }
+  @media print{
+    body{background:#fff}.nav-shell,.top-btn,.print-btn{display:none!important}
+    .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:34px 0}
+    section{break-inside:avoid}.card,.table-card{box-shadow:none}th{position:static}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-inner,.stat-card,.board-card{animation:rise .6s ease both}
+  .stat-card:nth-child(2){animation-delay:.05s}.stat-card:nth-child(3){animation-delay:.1s}.stat-card:nth-child(4){animation-delay:.15s}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> EMBODIED AI HARDWARE SELECTION</div>
+      <h1>机器狗<span class="grad">智慧大脑</span><br>硬件选型报告</h1>
+      <p>面向语音交互、本地小模型、ROS2 与 Python 编程的端侧计算平台对比。覆盖 RDK X5、RK3576 Mini、RV1126B 与 Raspberry Pi 5，并重点评估 Qwen3.5-4B 量化模型的本地部署可行性。</p>
+      <div class="badges">
+        <span class="badge good">✓ 6 TOPS 门槛筛选</span>
+        <span class="badge good">✓ 麦克风 / 扬声器接口</span>
+        <span class="badge warn">⚠ 4B 模型需实机验证</span>
+        <span class="badge">ROS2 · Python · 机器人控制</span>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="关键结论">
+      <h3>Quick Verdict</h3>
+      <div class="hero-metric"><span>满足 AI ≥ 6 TOPS</span><strong class="hl-green">RDK X5 / RK3576</strong></div>
+      <div class="hero-metric"><span>机器人集成首选</span><strong class="hl-blue">RDK X5</strong></div>
+      <div class="hero-metric"><span>4B 本地推理最有望</span><strong class="hl-cyan">RK3576 16GB</strong></div>
+      <div class="hero-metric"><span>Python / ROS 最稳</span><strong class="hl-amber">Raspberry Pi 5</strong></div>
+    </aside>
+  </div>
+</header>
+
+<div class="nav-shell">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark">◆</span><span>Robot Brain Selector</span></a>
+    <nav class="nav-links" aria-label="文档导航">
+      <a href="#summary">核心结论</a><a href="#compare">参数对比</a><a href="#boards">板卡分析</a>
+      <a href="#model">模型评估</a><a href="#decision">选型路径</a><a href="#checklist">验证清单</a>
+    </nav>
+    <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <section id="summary">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">01 · Executive Summary</div>
+        <h2>先看结论：算力达标 ≠ 模型能跑</h2>
+        <p class="section-desc">AI TOPS 是 NPU 的峰值算力指标，不等于大语言模型的实际 tokens/s。对于 Qwen3.5-4B 这类新架构模型，厂商工具链的模型支持程度往往比 TOPS 数字更关键。</p>
+      </div>
+    </div>
+    <div class="grid grid-4">
+      <article class="card stat-card"><div class="stat-label">严格阈值</div><div class="stat-value">≥ 6 TOPS</div><div class="stat-note">RDK X5 与 RK3576 达标；RV1126B 与 Pi 5 不达标</div></article>
+      <article class="card stat-card"><div class="stat-label">最强机器人生态</div><div class="stat-value">RDK X5</div><div class="stat-note">10 TOPS · 音频 I/O · CAN FD · Ubuntu 22.04</div></article>
+      <article class="card stat-card"><div class="stat-label">4B 最有望</div><div class="stat-value">RK3576</div><div class="stat-note">6 TOPS · 可上 16GB · RKLLM 工具链</div></article>
+      <article class="card stat-card"><div class="stat-label">软件最稳</div><div class="stat-value">Pi 5 16GB</div><div class="stat-note">ROS2 / Python 最佳，但无 NPU，4B 推理偏慢</div></article>
+    </div>
+    <div style="height:18px"></div>
+    <div class="callout warn">
+      <h3>关键提醒</h3>
+      <p>四块板卡中，没有一块可以无条件保证「Qwen3.5-4B + NPU 加速 + ROS2 + 实时语音」全部流畅运行。若 4B 是硬指标，请把“卖家能否提供实机部署数据”作为第一筛选条件。</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">02 · Specification Matrix</div>
+        <h2>四块板卡核心参数对比</h2>
+        <p class="section-desc">“RK3576 Mini”是板卡泛称，不同厂商在内存、音频接口、USB 数量和供电设计上差异较大，下表以 SoC 能力与典型板卡形态整理。</p>
+      </div>
+    </div>
+    <div class="card table-card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>RDK X5</th><th>RK3576 Mini</th><th>RV1126B</th><th>Raspberry Pi 5</th></tr></thead>
+          <tbody>
+            <tr><td><strong>CPU</strong></td><td>8× Cortex-A55 @ 1.5GHz</td><td>4× Cortex-A72 @ 2.2GHz<br>+ 4× Cortex-A53</td><td>4× Cortex-A53 + MCU</td><td>4× Cortex-A76 @ 2.4GHz</td></tr>
+            <tr><td><strong>AI 加速</strong></td><td><span class="pill green">BPU 10 TOPS</span></td><td><span class="pill green">NPU 6 TOPS</span></td><td><span class="pill red">NPU 3 TOPS</span></td><td><span class="pill red">无独立 NPU</span></td></tr>
+            <tr><td><strong>GPU</strong></td><td>32 GFLOPs 级</td><td>Mali-G52 MC3</td><td>2D 图形引擎</td><td>VideoCore VII</td></tr>
+            <tr><td><strong>内存</strong></td><td>4GB / 8GB LPDDR4</td><td>8GB / 16GB，具体看板卡<br><span class="cell-sub">SoC 支持 LPDDR4/4x/LPDDR5</span></td><td>通常较小，具体看板卡<br><span class="cell-sub">嵌入式视觉定位</span></td><td>4GB / 8GB / 16GB LPDDR4X</td></tr>
+            <tr><td><strong>音频接口</strong></td><td>3.5mm 音频输入/输出<br>+ USB 音频</td><td>多路 SAI / I2S；板卡可能带 3.5mm 或 USB</td><td>集成 2×ADC + 1×DAC；是否引出看板卡</td><td>无 3.5mm 模拟音频<br>需 USB 或 I2S</td></tr>
+            <tr><td><strong>USB / 扩展</strong></td><td>4× USB 3.0 Host、CAN FD、GPIO、I2C、SPI、I2S</td><td>USB 3.0、PCIe、SATA、CAN FD、SAI</td><td>USB 3.0/2.0、2×CAN、SDIO</td><td>2×USB 3.0、2×USB 2.0、PCIe、GPIO、I2S</td></tr>
+            <tr><td><strong>操作系统</strong></td><td>Ubuntu 22.04</td><td>Linux / Ubuntu，厂商 BSP 差异大</td><td>嵌入式 Linux SDK 为主</td><td>Raspberry Pi OS / Ubuntu</td></tr>
+            <tr><td><strong>ROS / Python</strong></td><td>ROS2 可装，机器人生态较好；Python 正常</td><td>ROS2 可装，依赖板厂支持；Python 正常</td><td>不推荐，交叉编译成本高；Python 环境可能不完整</td><td>ROS2 生态最成熟；Python 兼容性最好</td></tr>
+            <tr><td><strong>Qwen3.5-4B 可行性</strong></td><td><span class="pill amber">有条件 / 8GB 偏紧</span><br>BPU 支持不确定，CPU 回退偏慢</td><td><span class="pill blue">四块中最有希望</span><br>需 RKLLM 支持与 16GB 内存</td><td><span class="pill red">不推荐</span><br>官方定位 2B 以内</td><td><span class="pill amber">CPU 可跑但慢</span><br>无 6 TOPS NPU</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="boards">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">03 · Board Deep Dive</div>
+        <h2>逐板分析：优势、短板与适用场景</h2>
+        <p class="section-desc">评分仅用于快速比较，不代表绝对性能。最终以具体板卡、散热、供电、驱动和模型转换实测为准。</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <article class="card board-card" style="--accent:#2f6bff">
+        <div class="board-top"><div><h3 class="board-name">RDK X5</h3><div class="board-sub">机器人集成最均衡 · 10 TOPS</div></div><span class="pill green">AI 达标</span></div>
+        <div class="score-row"><span>AI 算力</span><div class="bar"><i style="width:92%"></i></div><strong>9.2</strong></div>
+        <div class="score-row"><span>音频扩展</span><div class="bar"><i style="width:90%"></i></div><strong>9.0</strong></div>
+        <div class="score-row"><span>ROS / 机器人</span><div class="bar"><i style="width:88%"></i></div><strong>8.8</strong></div>
+        <div class="score-row"><span>4B 模型</span><div class="bar"><i class="warn" style="width:52%"></i></div><strong>5.2</strong></div>
+        <p class="board-body">8 核 A55、10 TOPS BPU、原生 3.5mm 音频输入输出、4 个 USB 3.0、CAN FD、Ubuntu 22.04，几乎是为机器人开发准备的接口组合。对麦克风阵列、USB 音箱和机器狗控制器都很友好。</p>
+        <div class="pros-cons">
+          <div class="mini-panel"><h4>优势</h4><ul><li>10 TOPS，纸面算力最高</li><li>音频 I/O 与 USB 接口齐全</li><li>CAN FD 方便接运动控制器</li><li>Ubuntu + ROS2 生态较好</li></ul></div>
+          <div class="mini-panel"><h4>短板</h4><ul><li>最大仅 8GB 内存</li><li>BPU 对新 LLM 支持不确定</li><li>CPU 回退时推理偏慢</li><li>Qwen3.5-4B 同时跑 ASR/TTS 偏紧</li></ul></div>
+        </div>
+        <div class="verdict"><strong>结论：</strong>如果核心目标是机器狗语音交互与 ROS 控制，且模型可接受 0.8B～2B，RDK X5 是四块中最均衡的选择。</div>
+      </article>
+
+      <article class="card board-card" style="--accent:#7c5cff">
+        <div class="board-top"><div><h3 class="board-name">RK3576 Mini</h3><div class="board-sub">6 TOPS + 16GB · 4B 最有希望</div></div><span class="pill violet">条件推荐</span></div>
+        <div class="score-row"><span>AI 算力</span><div class="bar"><i style="width:72%"></i></div><strong>7.2</strong></div>
+        <div class="score-row"><span>音频扩展</span><div class="bar"><i style="width:78%"></i></div><strong>7.8</strong></div>
+        <div class="score-row"><span>ROS / 机器人</span><div class="bar"><i class="warn" style="width:64%"></i></div><strong>6.4</strong></div>
+        <div class="score-row"><span>4B 模型</span><div class="bar"><i style="width:82%"></i></div><strong>8.2</strong></div>
+        <p class="board-body">4×A72 + 4×A53 的 CPU 组合比 RDK X5 更适合通用计算，6 TOPS NPU 可配合 RKLLM 部署大模型。若板卡提供 16GB 内存，是四块中运行 Qwen3.5-4B 文本模型最有希望的平台。</p>
+        <div class="pros-cons">
+          <div class="mini-panel"><h4>优势</h4><ul><li>满足 6 TOPS 指标</li><li>16GB 版本内存更从容</li><li>RKLLM 可做 NPU 推理</li><li>USB3 / PCIe / SATA / CAN</li></ul></div>
+          <div class="mini-panel"><h4>短板</h4><ul><li>Mini 板卡规格差异极大</li><li>Qwen3.5-4B 支持需实测</li><li>ROS2 非官方原生</li><li>散热与供电设计要仔细选</li></ul></div>
+        </div>
+        <div class="verdict"><strong>结论：</strong>若 Qwen3.5-4B 是硬指标，应优先考察 RK3576 16GB 版；但必须要求卖家提供 RKLLM 跑通 Qwen3.5-4B 的实测视频与性能数据。</div>
+      </article>
+
+      <article class="card board-card" style="--accent:#d64545">
+        <div class="board-top"><div><h3 class="board-name">RV1126B</h3><div class="board-sub">AI 视觉芯片 · 3 TOPS</div></div><span class="pill red">不推荐主脑</span></div>
+        <div class="score-row"><span>AI 算力</span><div class="bar"><i class="bad" style="width:38%"></i></div><strong>3.8</strong></div>
+        <div class="score-row"><span>音频扩展</span><div class="bar"><i class="warn" style="width:60%"></i></div><strong>6.0</strong></div>
+        <div class="score-row"><span>ROS / 机器人</span><div class="bar"><i class="bad" style="width:28%"></i></div><strong>2.8</strong></div>
+        <div class="score-row"><span>4B 模型</span><div class="bar"><i class="bad" style="width:18%"></i></div><strong>1.8</strong></div>
+        <p class="board-body">RV1126B 的定位是 4K AI 视觉处理器：4×A53 + MCU、3 TOPS NPU、集成 2×ADC + 1×DAC 音频 codec、双 CAN。它适合摄像头、视觉识别和低功耗前端，但官方明确面向 2B 以内模型。</p>
+        <div class="pros-cons">
+          <div class="mini-panel"><h4>优势</h4><ul><li>低功耗视觉方案</li><li>集成音频 codec</li><li>双 CAN，适合嵌入式</li><li>AI-ISP 有特色</li></ul></div>
+          <div class="mini-panel"><h4>短板</h4><ul><li>3 TOPS 不满足门槛</li><li>官方定位 2B 以内</li><li>Python / ROS2 生态弱</li><li>内存通常较小</li></ul></div>
+        </div>
+        <div class="verdict"><strong>结论：</strong>可作为机器狗的视觉协处理器或音频采集前端，但不适合作为运行 Qwen3.5-4B、ROS2 与完整 Python 环境的主脑。</div>
+      </article>
+
+      <article class="card board-card" style="--accent:#15a36d">
+        <div class="board-top"><div><h3 class="board-name">Raspberry Pi 5</h3><div class="board-sub">软件生态最成熟 · 无 NPU</div></div><span class="pill amber">软件优先</span></div>
+        <div class="score-row"><span>AI 算力</span><div class="bar"><i class="warn" style="width:42%"></i></div><strong>4.2</strong></div>
+        <div class="score-row"><span>音频扩展</span><div class="bar"><i style="width:84%"></i></div><strong>8.4</strong></div>
+        <div class="score-row"><span>ROS / 机器人</span><div class="bar"><i style="width:96%"></i></div><strong>9.6</strong></div>
+        <div class="score-row"><span>4B 模型</span><div class="bar"><i class="warn" style="width:48%"></i></div><strong>4.8</strong></div>
+        <p class="board-body">树莓派 5 的 4×A76 CPU 是四块中单核性能最强的，16GB 内存可运行 Qwen3.5-4B Q4 文本模型，Python、Ubuntu、ROS2、USB 音频外设兼容性最好。代价是没有 NPU，推理只能走 CPU。</p>
+        <div class="pros-cons">
+          <div class="mini-panel"><h4>优势</h4><ul><li>16GB 内存版本</li><li>ROS2 / Python 最易用</li><li>USB 麦克风与音箱兼容好</li><li>资料多、调试成本低</li></ul></div>
+          <div class="mini-panel"><h4>短板</h4><ul><li>无 NPU，不满足 6 TOPS</li><li>4B 推理速度有限</li><li>无 3.5mm 模拟音频</li><li>不适合流畅多轮对话</li></ul></div>
+        </div>
+        <div class="verdict"><strong>结论：</strong>适合快速做原型和 ROS2 软件验证。能跑 4B，但更推荐用于 ASR/TTS/控制逻辑，把大模型推理交给更强的算力平台或云端。</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="model">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">04 · Model Feasibility</div>
+        <h2>Qwen3.5-4B 量化模型资源评估</h2>
+        <p class="section-desc">Qwen3.5-4B 是带视觉编码器的新一代小模型，对端侧部署来说，内存、上下文长度与工具链支持比单纯的 TOPS 更关键。</p>
+      </div>
+    </div>
+    <div class="model-grid">
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:18px;letter-spacing:-.02em">量化文件大小参考</h3>
+        <div class="kv"><span>Q3_K_M</span><strong>约 2.14 GiB</strong></div>
+        <div class="kv"><span>Q4_K_M</span><strong>约 2.55 GiB</strong></div>
+        <div class="kv"><span>Q5_K_M</span><strong>约 2.93 GiB</strong></div>
+        <div class="kv"><span>Q8_0</span><strong>约 4.17 GiB</strong></div>
+        <div class="kv"><span>视觉投影 mmproj</span><strong>另加约 0.63 GiB</strong></div>
+        <p class="note">以上为文本侧权重参考；实际内存还要叠加运行时、KV cache、ASR/TTS、ROS2、Python 和系统占用。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:18px;letter-spacing:-.02em">内存与上下文建议</h3>
+        <div class="kv"><span>8GB 内存</span><strong>可跑文本 Q4，但偏紧</strong></div>
+        <div class="kv"><span>16GB 内存</span><strong>推荐，余量更充足</strong></div>
+        <div class="kv"><span>视觉多模态</span><strong>8GB 很紧，建议 16GB+</strong></div>
+        <div class="kv"><span>默认 262K 上下文</span><strong>端侧不现实</strong></div>
+        <div class="kv"><span>建议上下文</span><strong>2K～8K</strong></div>
+        <div class="callout" style="margin-top:18px;padding:15px 16px">
+          <h3 style="font-size:14px">语音指令不需要 4B</h3>
+          <p style="font-size:13px">“前进 / 往前 / 向前走”属于意图分类，0.8B～2B 模型即可胜任。4B 更适合开放式对话或复杂任务规划。</p>
+        </div>
+      </div>
+    </div>
+    <div style="height:18px"></div>
+    <div class="callout">
+      <h3>部署方式建议</h3>
+      <p><strong>RK3576：</strong>优先验证 RKLLM 转换与 NPU 推理。<strong>RDK X5：</strong>确认 BPU 工具链是否支持 Qwen3.5 架构；否则使用 CPU + llama.cpp 回退。<strong>树莓派 5：</strong>使用 llama.cpp / Ollama 的 GGUF 文本模型，限制上下文并做量化。<strong>RV1126B：</strong>不纳入 4B 方案。</p>
+    </div>
+  </section>
+
+  <section id="decision">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">05 · Decision Guide</div>
+        <h2>按需求选，不要只按 TOPS 选</h2>
+        <p class="section-desc">先确定模型规模、实时性要求和开发优先级，再决定硬件。对语音机器人而言，音频链路与软件生态往往比峰值算力更影响体验。</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-num">1</div><h3>Qwen3.5-4B 是硬指标？</h3><p>是 → 考察 RK3576 16GB，要求实机 RKLLM 数据。否 → 继续下一步。</p></div>
+      <div class="flow-step"><div class="flow-num">2</div><h3>机器人接口与 ROS 优先？</h3><p>是 → RDK X5：10 TOPS、音频 I/O、CAN FD、Ubuntu 22.04。</p></div>
+      <div class="flow-step"><div class="flow-num">3</div><h3>Python / ROS2 稳定优先？</h3><p>是 → 树莓派 5 16GB：生态最成熟，接受 CPU 4B 推理较慢。</p></div>
+      <div class="flow-step"><div class="flow-num">4</div><h3>只需视觉前端？</h3><p>是 → RV1126B 可作为协处理器；不要作为语音主脑。</p></div>
+    </div>
+    <div style="height:18px"></div>
+    <div class="split-hero">
+      <div class="card">
+        <h3 style="margin:0 0 14px;font-size:19px;letter-spacing:-.03em">最终推荐组合</h3>
+        <div class="kv"><span>机器人语音主控 + 2B 模型</span><strong>RDK X5 8GB</strong></div>
+        <div class="kv"><span>4B 文本模型 + 16GB</span><strong>RK3576 Mini 16GB（需实测）</strong></div>
+        <div class="kv"><span>Python / ROS2 原型验证</span><strong>Raspberry Pi 5 16GB</strong></div>
+        <div class="kv"><span>视觉协处理</span><strong>RV1126B</strong></div>
+        <div class="kv"><span>音频外设</span><strong>USB 麦克风阵列 + USB 音箱</strong></div>
+        <p class="note">无论选哪块板，都建议优先使用带硬件 AEC 的 USB 麦克风阵列，并通过 USB 音频接口连接扬声器。机器人行走噪声大时，机械减振与麦克风位置比单纯提高算力更重要。</p>
+      </div>
+      <div class="card final-card">
+        <h3>Buyer's Rule</h3>
+        <p>不要只看“10 TOPS”或“6 TOPS”的标称值。对 LLM 端侧部署，真正要问的是：</p>
+        <div class="final-list">
+          <div class="final-item"><span>模型是否已适配？</span><strong>必须实测</strong></div>
+          <div class="final-item"><span>量化格式？</span><strong>Q4 / W4A16</strong></div>
+          <div class="final-item"><span>tokens/s？</span><strong>看真实数据</strong></div>
+          <div class="final-item"><span>内存占用？</span><strong>含 KV cache</strong></div>
+          <div class="final-item"><span>音频驱动？</span><strong>ALSA / USB UAC</strong></div>
+          <div class="final-item"><span>ROS2 镜像？</span><strong>板厂支持</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">06 · Pre-purchase Checklist</div>
+        <h2>购买前验证清单</h2>
+        <p class="section-desc">建议把下表直接发给板卡卖家，要求逐项提供实测结果或文档链接。</p>
+      </div>
+    </div>
+    <div class="checklist">
+      <div class="check"><span class="box"></span><span><strong>内存版本</strong>是否为 16GB？8GB 版跑 4B 是否内存紧张？</span></div>
+      <div class="check"><span class="box"></span><span><strong>模型支持</strong>RKLLM / BPU 工具链是否支持 Qwen3.5-4B？</span></div>
+      <div class="check"><span class="box"></span><span><strong>实测性能</strong>Q4 量化下的 tokens/s、首 token 延迟、内存峰值。</span></div>
+      <div class="check"><span class="box"></span><span><strong>上下文长度</strong>2K / 4K / 8K 上下文下的显存或内存占用。</span></div>
+      <div class="check"><span class="box"></span><span><strong>音频驱动</strong>USB 麦克风阵列能否被 ALSA 识别？是否支持 16kHz 采集？</span></div>
+      <div class="check"><span class="box"></span><span><strong>扬声器输出</strong>USB 声卡或 I2S 功放是否可用？是否有底噪/爆音？</span></div>
+      <div class="check"><span class="box"></span><span><strong>ROS2 支持</strong>是否有可用 Ubuntu 镜像？ROS2 版本与安装文档。</span></div>
+      <div class="check"><span class="box"></span><span><strong>机器人接口</strong>CAN FD / UART / GPIO 是否引出？是否隔离？</span></div>
+      <div class="check"><span class="box"></span><span><strong>供电与散热</strong>输入电压范围、峰值电流、满载温度与风扇方案。</span></div>
+      <div class="check"><span class="box"></span><span><strong>长期供应</strong>板卡生命周期、Ubuntu 镜像维护、售后与社区活跃度。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="callout warn">
+      <h3>文档口径说明</h3>
+      <p>本报告依据公开资料与常见板卡形态整理，用于硬件选型初筛。RK3576 Mini 并非统一标准型号，实际参数以具体板卡为准；Qwen3.5-4B 的部署可行性以厂商工具链和实机测试为准。AI TOPS 为峰值算力指标，不等同于大模型 tokens/s。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <strong style="color:var(--ink)">机器狗智慧大脑硬件选型报告</strong>
+      <p>语音交互 · 本地小模型 · ROS2 · Python · 端侧部署</p>
+      <div class="tagrow"><span class="tag">RDK X5</span><span class="tag">RK3576</span><span class="tag">RV1126B</span><span class="tag">Raspberry Pi 5</span><span class="tag">Qwen3.5-4B</span></div>
+    </div>
+    <div style="text-align:right">
+      <p>建议：先验证模型与音频链路，再确定算力平台。</p>
+      <p>Generated for robot hardware selection · v1.0</p>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => { topBtn.classList.toggle('show', window.scrollY > 520); }, {passive:true});
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const linkMap = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        links.forEach(a => a.style.color = '');
+        const active = linkMap.get(entry.target.id);
+        if(active) active.style.color = 'var(--ink)';
+      }
+    });
+  }, {rootMargin:'-25% 0px -60% 0px', threshold:0.01});
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
