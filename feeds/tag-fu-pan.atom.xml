@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 复盘</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-fu-pan.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:40:49.661045+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>机器人场景选型决策台</title><link href="https://shaohaiyang.github.io/articles/20261124-ji-qi-ren-chang-jing-xuan-xing-jue-ce-kuang-jia.html" rel="alternate"/><published>2026-11-24T12:00:00+08:00</published><updated>2026-12-19T09:40:49.661045+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-11-24:/articles/20261124-ji-qi-ren-chang-jing-xuan-xing-jue-ce-kuang-jia.html</id><summary type="html">&lt;p&gt;R 机器人场景选型决策台 场景任务 → 自由度 → 形态 → 配置组合 目录 T 键切换 1. 00核心判断 2. 01场景任务拆解 3. 02九项能力决策 4. 03场景组合对照 5. 04评分与实施路径 6. 05术语表 使用方式： 先选场景，再设定目标高度，并按需要微调九项能力。页面会实时给出推荐组合与风险提示。 Robot Configuration…&lt;/p&gt;</summary><content type="html">&lt;p&gt;R
+机器人场景选型决策台
+场景任务 → 自由度 → 形态 → 配置组合
+&lt;strong&gt;目录&lt;/strong&gt; T 键切换
+  1. 00核心判断
+  2. 01场景任务拆解
+  3. 02九项能力决策
+  4. 03场景组合对照
+  5. 04评分与实施路径
+  6. 05术语表&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;使用方式：&lt;/strong&gt; 先选场景，再设定目标高度，并按需要微调九项能力。页面会实时给出推荐组合与风险提示。
+Robot Configuration Playbook&lt;/p&gt;
+&lt;h1 id="_1"&gt;不要先选机器人，&lt;/h1&gt;
+&lt;p&gt;先选对场景里的任务闭环。
+同一个“服务机器人”需求，可能是展厅讲解，也可能是仓储搬运。任务不同，头部、表情、屏幕、灵巧手、底盘、高度和升降的答案完全不同。下面这套决策台把硬件问题翻译成场景问题。
+场景决定任务，任务决定自由度，自由度决定形态。
+能不动的就不动，能轮式就不双足，能用专用末端就不上灵巧手，能用屏幕表情就不做机械脸。
+1&lt;strong&gt;拆场景&lt;/strong&gt; 对象、任务、环境、交互、约束
+2&lt;strong&gt;定能力&lt;/strong&gt; 必须有 / 最好有 / 可以有
+3&lt;strong&gt;定形态与尺度&lt;/strong&gt; 轮式、双足、轮足与目标高度
+4&lt;strong&gt;做减法&lt;/strong&gt; 用替代方案砍掉高成本模块
+!&lt;/p&gt;
+&lt;h3 id="_2"&gt;先记住这一句&lt;/h3&gt;
+&lt;p&gt;每个自由度都要有不可替代的理由。如果一项能力不能显著提升任务成功率、交互质量或品牌价值，就应该从商用配置里删掉，而不是“先加上再说”。
+Step 01 · Scenario Inputs&lt;/p&gt;
+&lt;h2 id="8-1"&gt;先拆 8 个场景输入，再定 1 个高度约束&lt;/h2&gt;
+&lt;p&gt;不要用“教育行业”“服务行业”这种标签做选型。场景是一组可验证的任务、环境和约束条件；高度则是机器人或机器狗最容易被低估的体验变量。
+8 个场景问题 + 1 个高度约束
+Height Constraint · 体型尺度 &lt;strong&gt;目标站立高度&lt;/strong&gt;
+&lt;strong&gt;145&lt;/strong&gt; cm
+30cm 迷你90cm 儿童尺度120cm 台面服务190cm 人形尺度
+&lt;strong&gt;测量口径：&lt;/strong&gt; 正常站立时最高点，不含伸展手臂。机器狗建议同时标注肩高和头部/传感器最高点，避免用“身高”混淆。
+成人服务尺度 推荐 130–160 cm
+这个高度更容易与成人平视，适合迎宾、导览和柜台服务；但重心、成本和跌倒风险也会上升。
+&lt;strong&gt;场景画像&lt;/strong&gt; 选中左侧场景后自动更新
+Step 02 · Capability Configurator&lt;/p&gt;
+&lt;h2 id="_3"&gt;九项能力，逐项做减法&lt;/h2&gt;
+&lt;p&gt;每张卡片先给判断标准，再给当前场景建议。你可以继续手动微调，推荐结论会实时重算。
+当前：展厅导览 / 迎宾&lt;/p&gt;
+&lt;h3 id="_4"&gt;这一单最该盯住的风险&lt;/h3&gt;
+&lt;p&gt;Step 03 · Scenario Matrix&lt;/p&gt;
+&lt;h2 id="_5"&gt;典型场景组合对照&lt;/h2&gt;
+&lt;p&gt;先看行业默认答案，再用九项能力卡做微调。点击场景名可直接载入上方配置。
+红=必选 · 蓝=推荐 · 黄=可选 · 灰=不建议&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;场景&lt;/th&gt;
+&lt;th&gt;底盘形态&lt;/th&gt;
+&lt;th&gt;推荐高度&lt;/th&gt;
+&lt;th&gt;头部转动&lt;/th&gt;
+&lt;th&gt;眼睛/嘴巴&lt;/th&gt;
+&lt;th&gt;在线 LLM&lt;/th&gt;
+&lt;th&gt;大屏&lt;/th&gt;
+&lt;th&gt;灵巧手&lt;/th&gt;
+&lt;th&gt;旋转/升降&lt;/th&gt;
+&lt;th&gt;跳舞&lt;/th&gt;
+&lt;th&gt;结论&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Recommendation / 推荐组合
+轮式优先
+Step 04 · Scoring &amp;amp; Rollout&lt;/p&gt;
+&lt;h2 id="_6"&gt;用评分法把争议变成共识&lt;/h2&gt;
+&lt;p&gt;不要用“客户想要”做唯一依据。把必要性、频率、成本和风险放在同一张表里，才能砍掉伪需求。
+可落地 · 可复盘 · 可验收&lt;/p&gt;
+&lt;h3 id="_7"&gt;模块优先级公式&lt;/h3&gt;
+&lt;p&gt;只有“任务必要性高、频率高、替代方案差”的模块，才进入必配清单。
+优先级 =
+任务必要性 × 使用频率
+÷（成本 + 重量功耗 + 安全风险 + 维护复杂度）&lt;/p&gt;
+&lt;h3 id="_8"&gt;每个模块先问四个问题&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;01 任务&lt;/strong&gt; 没有它，核心任务还能完成吗？
+&lt;strong&gt;02 替代&lt;/strong&gt; 有没有更便宜、更可靠的替代方案？
+&lt;strong&gt;03 频率&lt;/strong&gt; 使用频率有多高？
+&lt;strong&gt;04 风险&lt;/strong&gt; 失效后的安全后果和维护成本有多大？
+✓
+先做 MVP：轮式底盘 + 头转 + 表情屏 + 语音交互 + 简单夹爪，通常能覆盖大多数室内服务场景。
+01&lt;strong&gt;需求调研&lt;/strong&gt; 任务清单、指标、环境地图、用户旅程
+02&lt;strong&gt;必要性评分&lt;/strong&gt; 必须有、最好有、可以有；频率、成本、风险
+03&lt;strong&gt;原型 A/B&lt;/strong&gt; 固定头 vs 转头；大屏 vs 平板；轮式 vs 双足
+04&lt;strong&gt;模块化预留&lt;/strong&gt; 电源、通信、安装点和安全策略统一
+05&lt;strong&gt;验收复盘&lt;/strong&gt; 任务成功率、时间、MTBF、体验、安全、成本
+!&lt;/p&gt;
+&lt;h3 id="_9"&gt;不要为“像人”买单&lt;/h3&gt;
+&lt;p&gt;灵巧手、双足、跳舞都是高风险高成本项。只有场景明确需要、且有运营和安全方案时再上；否则它们会变成演示很热闹、商用很脆弱的配置。
+Appendix · Glossary&lt;/p&gt;
+&lt;h2 id="_10"&gt;术语表&lt;/h2&gt;
+&lt;p&gt;页面中带虚线下划线的术语均可悬停、聚焦或点击查看解释。这里只列出页面真正出现的术语。
+机器人场景选型决策台 · 单文件交互版 · v1.0 · 2026-11-24 决策原则：先任务，后形态；先减法，后加法。&lt;/p&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/><category term="方法论"/><category term="复盘"/></entry></feed>

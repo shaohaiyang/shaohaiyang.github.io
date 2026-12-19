@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh_cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑 · 海洋@悟空的技术博客</title>
+  <meta name="description" content="UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。...">
+  <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="海洋@悟空的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
+  
+<meta name="description" content="UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。..."><meta name="keywords" content="机器人"><meta name="keywords" content="具身智能"><meta name="keywords" content="AI"><meta name="keywords" content="算力"><meta name="keywords" content="云计算"><meta name="keywords" content="基础设施"></head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://shaohaiyang.github.io/">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>海洋@悟空的技术博客</strong>
+<small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+          <a href="https://shaohaiyang.github.io/">首页</a>
+          <a href="https://shaohaiyang.github.io/archives.html">文章归档</a>
+          <a href="https://shaohaiyang.github.io/tags.html">标签</a>
+          <a href="https://shaohaiyang.github.io/resume.html">个人简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+<article class="post">
+  <header class="post-header">
+    <p class="eyebrow">技术文章</p>
+    <h1>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</h1>
+    <div class="post-meta">
+      <time datetime="2026-12-04T12:00:00+08:00">2026-12-04</time>
+        <span>·</span><a href="https://shaohaiyang.github.io/category/ai-ji-chu-she-shi.html">AI 基础设施</a>
+        <span>·</span><span>海洋@悟空</span>
+    </div>
+  </header>
+
+  <div class="post-content">
+    <p>UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI</p>
+<h1 id="go2-air">Go2 Air 语音控制</h1>
+<p>架构与网络拓扑
+不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 <code>unitree_webrtc_connect</code>，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。
+<strong>3 层</strong> 语音入口 / 桥接控制 / 机器人本体
+<strong>2 套</strong> LocalSTA 与 LocalAP 网络拓扑
+<strong>1 个</strong> 统一 RobotService 与安全状态机
+<strong>0 改造</strong> 本体外部安装，物理急停兜底
+总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地
+01 · OVERVIEW</p>
+<h2 id="esp32">先记住一句话：ESP32 负责“听和说”，桥接主机负责“控制机器人”</h2>
+<p>ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。
+关键边界
+!
+<strong>不要把大模型输出直接映射成任意 api_id。</strong> 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。
+1</p>
+<h3 id="esp32-s3">ESP32-S3 小智终端</h3>
+<p>唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。
+2</p>
+<h3 id="_1">桥接主机</h3>
+<p>运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。
+3</p>
+<h3 id="go2-air_1">Go2 Air 本体</h3>
+<p>保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。
+02 · SYSTEM ARCHITECTURE</p>
+<h2 id="_2">系统逻辑架构</h2>
+<p>从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。
+逻辑视图
+读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路
+<strong>桥接主机是核心：</strong> 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束</p>
+<h3 id="_3">桥接主机内部必须有的模块</h3>
+<ul>
+<li><strong>接入服务：</strong> HTTP / WebSocket / MQTT，把 ESP32 的 JSON 意图转换成内部调用。</li>
+<li><strong>意图解析：</strong> 动作白名单、参数范围、单位转换；拒绝“自由生成的控制指令”。</li>
+<li><strong>安全状态机：</strong> 速度限制、每条动作超时、失联看门狗、软件急停与物理急停。</li>
+<li><strong>RobotService：</strong> 把 Move / StopMove / 预设动作 / 状态查询封装成稳定高层 API。</li>
+<li><strong>StateStore：</strong> 缓存 <code>LOW_STATE</code>、<code>BMS_STATE</code>、<code>sportmodestate</code>，检查数据新鲜度。</li>
+</ul>
+<h3 id="_4">两条云端链路</h3>
+<ul>
+<li><strong>ESP32 ↔ 小智云：</strong> ASR / LLM / TTS / Function Call，HTTPS/WSS 443。</li>
+<li><strong>桥接 ↔ yushu 云：</strong> 登录、设备列表、<code>dev.key</code>、公钥、TURN、<code>webrtc-connect</code>，HTTPS 443。</li>
+<li><strong>本地控制：</strong> ESP32 → 桥接使用 MQTT/WS/HTTP；桥接 → Go2 使用 WebRTC。</li>
+</ul>
+<p>03 · NETWORK TOPOLOGY A</p>
+<h2 id="alocalsta">方案 A：LocalSTA 同一局域网</h2>
+<p>推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。
+推荐
+图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口
+<strong>推荐原因：</strong> 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改</p>
+<table>
+<thead>
+<tr>
+<th>链路</th>
+<th>协议 / 端口</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 → 路由器</td>
+<td>Wi-Fi 2.4GHz，WPA2/WPA3</td>
+<td>接入局域网；ESP32 通常只支持 2.4GHz</td>
+</tr>
+<tr>
+<td>ESP32 → 桥接主机</td>
+<td><code>MQTT :1883</code> / <code>WS :8765</code> / <code>HTTP :8080</code></td>
+<td>传 JSON 意图、动作参数和执行回执；端口可配置</td>
+</tr>
+<tr>
+<td>桥接主机 → Go2 Air</td>
+<td>SDP：<code>TCP 9991</code>（新）/ <code>8081</code>（旧）</td>
+<td><code>con_notify</code> / <code>con_ing</code> 或旧版 <code>/offer</code> 信令</td>
+</tr>
+<tr>
+<td>桥接主机 → Go2 Air</td>
+<td>DataChannel：DTLS/SCTP</td>
+<td><code>topic</code> / <code>api_id</code> 请求响应、状态订阅、心跳</td>
+</tr>
+<tr>
+<td>桥接主机 → Go2 Air</td>
+<td>媒体：SRTP / ICE 动态 UDP</td>
+<td>视频、音频、LiDAR 等媒体流；防火墙需放行对应 UDP</td>
+</tr>
+<tr>
+<td>所有设备 → 云</td>
+<td>HTTPS / WSS <code>443</code></td>
+<td>小智云 ASR/LLM/TTS，yushu 云账号/密钥/TURN</td>
+</tr>
+<tr>
+<td>官方 App → Go2 Air</td>
+<td>WebRTC</td>
+<td>同一时间通常只允许一个 WebRTC 客户端，桥接运行时关闭官方 App</td>
+</tr>
+</tbody>
+</table>
+<p>04 · NETWORK TOPOLOGY B</p>
+<h2 id="blocalap">方案 B：LocalAP 双网卡 / 桥接热点</h2>
+<p>回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。
+回退方案
+重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧
+<strong>关键约束：</strong> Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi</p>
+<h3 id="localap">LocalAP 的推荐网络布局</h3>
+<ul>
+<li>桥接主机 <code>wlan0</code> 连接 Go2 AP：<code>192.168.12.10/24</code>。</li>
+<li>桥接主机 <code>wlan1 / hostapd</code> 为 ESP32 提供热点：<code>192.168.50.1/24</code>。</li>
+<li>ESP32 地址：<code>192.168.50.50/24</code>。</li>
+<li>桥接主机 <code>eth0 / USB 4G</code> 提供 Internet，并给 <code>192.168.50.0/24</code> 做 NAT。</li>
+</ul>
+<h3 id="_5">常见失败点</h3>
+<ul>
+<li>桥接主机把默认路由切到了 Go2 AP，导致小智云不可达。</li>
+<li>一块 Wi-Fi 网卡不能同时做 STA + AP。</li>
+<li>Go2 热点和桥接热点使用相同 2.4GHz 信道，互相干扰。</li>
+<li>官方 App 与桥接程序同时连接，导致 <code>sdp: reject</code> 或 DataChannel 超时。</li>
+</ul>
+<p>05 · COMMAND SEQUENCE</p>
+<h2 id="_6">一次语音控制的完整链路</h2>
+<p>从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。
+安全优先
+1</p>
+<h3 id="_7">用户说话</h3>
+<p>“向前走一点” → 唤醒词、VAD、麦克风采集。
+2</p>
+<h3 id="_8">小智理解</h3>
+<p>音频送小智云，ASR → LLM → Function Call。
+3</p>
+<h3 id="_9">结构化意图</h3>
+<p><code>{"action":"move","vx":0.2,"duration_ms":800}</code>
+4</p>
+<h3 id="_10">桥接安全校验</h3>
+<p>白名单、限速、连接状态、急停标志、状态新鲜度。
+5</p>
+<h3 id="webrtc">WebRTC 下发</h3>
+<p>DataChannel 请求：<code>SPORT_MOD</code> + <code>api_id=Move</code>。
+6</p>
+<h3 id="_11">执行与反馈</h3>
+<p>校验 <code>status.code=0</code>；800ms 后自动 StopMove；TTS 播报。
+安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。
+06 · PROTOCOL &amp; PORTS</p>
+<h2 id="_12">协议与端口速查</h2>
+<p>现场部署时按这张表检查网络放行、服务监听和机器人连接参数。
+部署检查</p>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>默认 / 示例</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Go2 本地信令</td>
+<td><code>TCP 9991</code> / <code>TCP 8081</code></td>
+<td>9991 为 <code>con_notify</code>/<code>con_ing</code>；8081 为旧固件 <code>/offer</code></td>
+</tr>
+<tr>
+<td>Go2 DataChannel</td>
+<td>DTLS / SCTP</td>
+<td>承载 validation、heartbeat、topic 订阅、请求响应</td>
+</tr>
+<tr>
+<td>音视频媒体</td>
+<td>SRTP / ICE 动态 UDP</td>
+<td>防火墙需允许桥接主机与 Go2 之间的动态 UDP 回程</td>
+</tr>
+<tr>
+<td>ESP32 ↔ 桥接</td>
+<td><code>1883</code> / <code>8765</code> / <code>8080</code></td>
+<td>MQTT / WebSocket / HTTP，均为可配置示例端口</td>
+</tr>
+<tr>
+<td>云服务</td>
+<td>HTTPS / WSS <code>443</code></td>
+<td>小智云 ASR/LLM/TTS；yushu 云登录、密钥、TURN</td>
+</tr>
+<tr>
+<td>Go2 密钥</td>
+<td><code>aes_128_key</code></td>
+<td><code>data2=3</code> 固件需要；错误密钥会触发 <code>AesKeyRejectedError</code></td>
+</tr>
+<tr>
+<td>官方 App</td>
+<td>互斥</td>
+<td>同一时间通常只允许一个 WebRTC 客户端；桥接占用时先关闭 App</td>
+</tr>
+</tbody>
+</table>
+<p>07 · SAFETY &amp; DELIVERY</p>
+<h2 id="_13">安全与落地清单</h2>
+<p>这是“可演示”与“可交付”之间必须补齐的部分。
+上线前检查</p>
+<h3 id="_14">软件安全</h3>
+<ul>
+<li>大模型只能调用白名单动作，不能直接生成任意 <code>api_id</code>。</li>
+<li>每个移动命令都有速度上限和最长持续时间，默认自动 StopMove。</li>
+<li>ESP32 / 桥接失联看门狗触发停车。</li>
+<li>急停命令使用独立优先级，不能被普通任务阻塞。</li>
+<li>检查 <code>LOW_STATE</code> 状态新鲜度和电量，异常时拒绝动作。</li>
+<li>记录语音意图、下发命令、机器人回执和错误码，便于复盘。</li>
+</ul>
+<h3 id="_15">硬件与网络</h3>
+<ul>
+<li>3D 打印支架或扎带固定 ESP32 / 桥接主机，不遮挡相机、LiDAR、散热口和天线。</li>
+<li>独立电池 + 保险丝 + 物理开关；不直接从机器人内部飞线取电。</li>
+<li>Go2、ESP32、桥接主机网络互通；云访问链路必须提前实测。</li>
+<li>放行 TCP 9991/8081、1883/8765/8080 和 WebRTC 动态 UDP。</li>
+<li>先做“停下 / 站立 / 打招呼 / 前进 0.5 秒”四个动作的真机回归。</li>
+<li>在空旷场地测试，并保留物理急停或独立断电手段。</li>
+</ul>
+  </div>
+
+  <footer class="post-footer">
+      <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ji-qi-ren.html">#机器人</a><a href="https://shaohaiyang.github.io/tag/ju-shen-zhi-neng.html">#具身智能</a><a href="https://shaohaiyang.github.io/tag/ai.html">#AI</a><a href="https://shaohaiyang.github.io/tag/suan-li.html">#算力</a><a href="https://shaohaiyang.github.io/tag/yun-ji-suan.html">#云计算</a><a href="https://shaohaiyang.github.io/tag/ji-chu-she-shi.html">#基础设施</a>      </div>
+    <p><a href="https://shaohaiyang.github.io/">← 返回文章列表</a></p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 海洋@悟空 · 用 Pelican 构建</p>
+      <p class="footer-links">
+          <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

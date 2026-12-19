@@ -1,5 +1,215 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 基础设施</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-ji-chu-she-shi.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:33:29.931627+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>5 台超融合服务器 + FW/LB 与网络设备选型清单</title><link href="https://shaohaiyang.github.io/articles/20261014-5tai-fu-wu-qi-xuan-xing-qing-dan.html" rel="alternate"/><published>2026-10-14T12:00:00+08:00</published><updated>2026-12-19T09:33:29.931627+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-14:/articles/20261014-5tai-fu-wu-qi-xuan-xing-qing-dan.html</id><summary type="html">&lt;p&gt;用途：替换现有 20 台服务器 （2 台数据库 + 18 台业务相关服务器）｜ 架构：5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机 ｜ 图片存量：34TB ｜图片日增：20GB/天 ｜机房月租：5,500 元/月 ｜ 版本：V1.4 服务器总数 7台（5 超融合 + 2 FW/LB 网关） 单机 CPU 96T约 48C/96T 单机内存…&lt;/p&gt;</summary><content type="html">&lt;p&gt;用途：替换现有 &lt;strong&gt;20 台服务器&lt;/strong&gt; （2 台数据库 + 18 台业务相关服务器）｜ 架构：&lt;strong&gt;5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机&lt;/strong&gt; ｜ 图片存量：&lt;strong&gt;34TB&lt;/strong&gt; ｜图片日增：&lt;strong&gt;20GB/天&lt;/strong&gt; ｜机房月租：&lt;strong&gt;5,500 元/月&lt;/strong&gt; ｜ 版本：V1.4
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 基础设施</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-ji-chu-she-shi.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:44:51.953589+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title><link href="https://shaohaiyang.github.io/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html" rel="alternate"/><published>2026-12-04T12:00:00+08:00</published><updated>2026-12-19T09:44:51.953589+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-04:/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html</id><summary type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。 3 层 语音入口 / 桥接控制 / 机器人本体…&lt;/p&gt;</summary><content type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI&lt;/p&gt;
+&lt;h1 id="go2-air"&gt;Go2 Air 语音控制&lt;/h1&gt;
+&lt;p&gt;架构与网络拓扑
+不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 &lt;code&gt;unitree_webrtc_connect&lt;/code&gt;，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。
+&lt;strong&gt;3 层&lt;/strong&gt; 语音入口 / 桥接控制 / 机器人本体
+&lt;strong&gt;2 套&lt;/strong&gt; LocalSTA 与 LocalAP 网络拓扑
+&lt;strong&gt;1 个&lt;/strong&gt; 统一 RobotService 与安全状态机
+&lt;strong&gt;0 改造&lt;/strong&gt; 本体外部安装，物理急停兜底
+总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地
+01 · OVERVIEW&lt;/p&gt;
+&lt;h2 id="esp32"&gt;先记住一句话：ESP32 负责“听和说”，桥接主机负责“控制机器人”&lt;/h2&gt;
+&lt;p&gt;ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。
+关键边界
+!
+&lt;strong&gt;不要把大模型输出直接映射成任意 api_id。&lt;/strong&gt; 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。
+1&lt;/p&gt;
+&lt;h3 id="esp32-s3"&gt;ESP32-S3 小智终端&lt;/h3&gt;
+&lt;p&gt;唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。
+2&lt;/p&gt;
+&lt;h3 id="_1"&gt;桥接主机&lt;/h3&gt;
+&lt;p&gt;运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。
+3&lt;/p&gt;
+&lt;h3 id="go2-air_1"&gt;Go2 Air 本体&lt;/h3&gt;
+&lt;p&gt;保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。
+02 · SYSTEM ARCHITECTURE&lt;/p&gt;
+&lt;h2 id="_2"&gt;系统逻辑架构&lt;/h2&gt;
+&lt;p&gt;从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。
+逻辑视图
+读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路
+&lt;strong&gt;桥接主机是核心：&lt;/strong&gt; 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束&lt;/p&gt;
+&lt;h3 id="_3"&gt;桥接主机内部必须有的模块&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;接入服务：&lt;/strong&gt; HTTP / WebSocket / MQTT，把 ESP32 的 JSON 意图转换成内部调用。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;意图解析：&lt;/strong&gt; 动作白名单、参数范围、单位转换；拒绝“自由生成的控制指令”。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;安全状态机：&lt;/strong&gt; 速度限制、每条动作超时、失联看门狗、软件急停与物理急停。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RobotService：&lt;/strong&gt; 把 Move / StopMove / 预设动作 / 状态查询封装成稳定高层 API。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;StateStore：&lt;/strong&gt; 缓存 &lt;code&gt;LOW_STATE&lt;/code&gt;、&lt;code&gt;BMS_STATE&lt;/code&gt;、&lt;code&gt;sportmodestate&lt;/code&gt;，检查数据新鲜度。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_4"&gt;两条云端链路&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;ESP32 ↔ 小智云：&lt;/strong&gt; ASR / LLM / TTS / Function Call，HTTPS/WSS 443。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;桥接 ↔ yushu 云：&lt;/strong&gt; 登录、设备列表、&lt;code&gt;dev.key&lt;/code&gt;、公钥、TURN、&lt;code&gt;webrtc-connect&lt;/code&gt;，HTTPS 443。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;本地控制：&lt;/strong&gt; ESP32 → 桥接使用 MQTT/WS/HTTP；桥接 → Go2 使用 WebRTC。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;03 · NETWORK TOPOLOGY A&lt;/p&gt;
+&lt;h2 id="alocalsta"&gt;方案 A：LocalSTA 同一局域网&lt;/h2&gt;
+&lt;p&gt;推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。
+推荐
+图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口
+&lt;strong&gt;推荐原因：&lt;/strong&gt; 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;链路&lt;/th&gt;
+&lt;th&gt;协议 / 端口&lt;/th&gt;
+&lt;th&gt;作用&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;ESP32 → 路由器&lt;/td&gt;
+&lt;td&gt;Wi-Fi 2.4GHz，WPA2/WPA3&lt;/td&gt;
+&lt;td&gt;接入局域网；ESP32 通常只支持 2.4GHz&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ESP32 → 桥接主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;MQTT :1883&lt;/code&gt; / &lt;code&gt;WS :8765&lt;/code&gt; / &lt;code&gt;HTTP :8080&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;传 JSON 意图、动作参数和执行回执；端口可配置&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;桥接主机 → Go2 Air&lt;/td&gt;
+&lt;td&gt;SDP：&lt;code&gt;TCP 9991&lt;/code&gt;（新）/ &lt;code&gt;8081&lt;/code&gt;（旧）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;con_notify&lt;/code&gt; / &lt;code&gt;con_ing&lt;/code&gt; 或旧版 &lt;code&gt;/offer&lt;/code&gt; 信令&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;桥接主机 → Go2 Air&lt;/td&gt;
+&lt;td&gt;DataChannel：DTLS/SCTP&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;topic&lt;/code&gt; / &lt;code&gt;api_id&lt;/code&gt; 请求响应、状态订阅、心跳&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;桥接主机 → Go2 Air&lt;/td&gt;
+&lt;td&gt;媒体：SRTP / ICE 动态 UDP&lt;/td&gt;
+&lt;td&gt;视频、音频、LiDAR 等媒体流；防火墙需放行对应 UDP&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;所有设备 → 云&lt;/td&gt;
+&lt;td&gt;HTTPS / WSS &lt;code&gt;443&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;小智云 ASR/LLM/TTS，yushu 云账号/密钥/TURN&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;官方 App → Go2 Air&lt;/td&gt;
+&lt;td&gt;WebRTC&lt;/td&gt;
+&lt;td&gt;同一时间通常只允许一个 WebRTC 客户端，桥接运行时关闭官方 App&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;04 · NETWORK TOPOLOGY B&lt;/p&gt;
+&lt;h2 id="blocalap"&gt;方案 B：LocalAP 双网卡 / 桥接热点&lt;/h2&gt;
+&lt;p&gt;回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。
+回退方案
+重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧
+&lt;strong&gt;关键约束：&lt;/strong&gt; Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi&lt;/p&gt;
+&lt;h3 id="localap"&gt;LocalAP 的推荐网络布局&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;桥接主机 &lt;code&gt;wlan0&lt;/code&gt; 连接 Go2 AP：&lt;code&gt;192.168.12.10/24&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;桥接主机 &lt;code&gt;wlan1 / hostapd&lt;/code&gt; 为 ESP32 提供热点：&lt;code&gt;192.168.50.1/24&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;ESP32 地址：&lt;code&gt;192.168.50.50/24&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;桥接主机 &lt;code&gt;eth0 / USB 4G&lt;/code&gt; 提供 Internet，并给 &lt;code&gt;192.168.50.0/24&lt;/code&gt; 做 NAT。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_5"&gt;常见失败点&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;桥接主机把默认路由切到了 Go2 AP，导致小智云不可达。&lt;/li&gt;
+&lt;li&gt;一块 Wi-Fi 网卡不能同时做 STA + AP。&lt;/li&gt;
+&lt;li&gt;Go2 热点和桥接热点使用相同 2.4GHz 信道，互相干扰。&lt;/li&gt;
+&lt;li&gt;官方 App 与桥接程序同时连接，导致 &lt;code&gt;sdp: reject&lt;/code&gt; 或 DataChannel 超时。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;05 · COMMAND SEQUENCE&lt;/p&gt;
+&lt;h2 id="_6"&gt;一次语音控制的完整链路&lt;/h2&gt;
+&lt;p&gt;从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。
+安全优先
+1&lt;/p&gt;
+&lt;h3 id="_7"&gt;用户说话&lt;/h3&gt;
+&lt;p&gt;“向前走一点” → 唤醒词、VAD、麦克风采集。
+2&lt;/p&gt;
+&lt;h3 id="_8"&gt;小智理解&lt;/h3&gt;
+&lt;p&gt;音频送小智云，ASR → LLM → Function Call。
+3&lt;/p&gt;
+&lt;h3 id="_9"&gt;结构化意图&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;{"action":"move","vx":0.2,"duration_ms":800}&lt;/code&gt;
+4&lt;/p&gt;
+&lt;h3 id="_10"&gt;桥接安全校验&lt;/h3&gt;
+&lt;p&gt;白名单、限速、连接状态、急停标志、状态新鲜度。
+5&lt;/p&gt;
+&lt;h3 id="webrtc"&gt;WebRTC 下发&lt;/h3&gt;
+&lt;p&gt;DataChannel 请求：&lt;code&gt;SPORT_MOD&lt;/code&gt; + &lt;code&gt;api_id=Move&lt;/code&gt;。
+6&lt;/p&gt;
+&lt;h3 id="_11"&gt;执行与反馈&lt;/h3&gt;
+&lt;p&gt;校验 &lt;code&gt;status.code=0&lt;/code&gt;；800ms 后自动 StopMove；TTS 播报。
+安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。
+06 · PROTOCOL &amp;amp; PORTS&lt;/p&gt;
+&lt;h2 id="_12"&gt;协议与端口速查&lt;/h2&gt;
+&lt;p&gt;现场部署时按这张表检查网络放行、服务监听和机器人连接参数。
+部署检查&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;元素&lt;/th&gt;
+&lt;th&gt;默认 / 示例&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Go2 本地信令&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;TCP 9991&lt;/code&gt; / &lt;code&gt;TCP 8081&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;9991 为 &lt;code&gt;con_notify&lt;/code&gt;/&lt;code&gt;con_ing&lt;/code&gt;；8081 为旧固件 &lt;code&gt;/offer&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Go2 DataChannel&lt;/td&gt;
+&lt;td&gt;DTLS / SCTP&lt;/td&gt;
+&lt;td&gt;承载 validation、heartbeat、topic 订阅、请求响应&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;音视频媒体&lt;/td&gt;
+&lt;td&gt;SRTP / ICE 动态 UDP&lt;/td&gt;
+&lt;td&gt;防火墙需允许桥接主机与 Go2 之间的动态 UDP 回程&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ESP32 ↔ 桥接&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;1883&lt;/code&gt; / &lt;code&gt;8765&lt;/code&gt; / &lt;code&gt;8080&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;MQTT / WebSocket / HTTP，均为可配置示例端口&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;云服务&lt;/td&gt;
+&lt;td&gt;HTTPS / WSS &lt;code&gt;443&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;小智云 ASR/LLM/TTS；yushu 云登录、密钥、TURN&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Go2 密钥&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;aes_128_key&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;data2=3&lt;/code&gt; 固件需要；错误密钥会触发 &lt;code&gt;AesKeyRejectedError&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;官方 App&lt;/td&gt;
+&lt;td&gt;互斥&lt;/td&gt;
+&lt;td&gt;同一时间通常只允许一个 WebRTC 客户端；桥接占用时先关闭 App&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;07 · SAFETY &amp;amp; DELIVERY&lt;/p&gt;
+&lt;h2 id="_13"&gt;安全与落地清单&lt;/h2&gt;
+&lt;p&gt;这是“可演示”与“可交付”之间必须补齐的部分。
+上线前检查&lt;/p&gt;
+&lt;h3 id="_14"&gt;软件安全&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;大模型只能调用白名单动作，不能直接生成任意 &lt;code&gt;api_id&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;每个移动命令都有速度上限和最长持续时间，默认自动 StopMove。&lt;/li&gt;
+&lt;li&gt;ESP32 / 桥接失联看门狗触发停车。&lt;/li&gt;
+&lt;li&gt;急停命令使用独立优先级，不能被普通任务阻塞。&lt;/li&gt;
+&lt;li&gt;检查 &lt;code&gt;LOW_STATE&lt;/code&gt; 状态新鲜度和电量，异常时拒绝动作。&lt;/li&gt;
+&lt;li&gt;记录语音意图、下发命令、机器人回执和错误码，便于复盘。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_15"&gt;硬件与网络&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;3D 打印支架或扎带固定 ESP32 / 桥接主机，不遮挡相机、LiDAR、散热口和天线。&lt;/li&gt;
+&lt;li&gt;独立电池 + 保险丝 + 物理开关；不直接从机器人内部飞线取电。&lt;/li&gt;
+&lt;li&gt;Go2、ESP32、桥接主机网络互通；云访问链路必须提前实测。&lt;/li&gt;
+&lt;li&gt;放行 TCP 9991/8081、1883/8765/8080 和 WebRTC 动态 UDP。&lt;/li&gt;
+&lt;li&gt;先做“停下 / 站立 / 打招呼 / 前进 0.5 秒”四个动作的真机回归。&lt;/li&gt;
+&lt;li&gt;在空旷场地测试，并保留物理急停或独立断电手段。&lt;/li&gt;
+&lt;/ul&gt;</content><category term="AI 基础设施"/><category term="机器人"/><category term="具身智能"/><category term="AI"/><category term="算力"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>5 台超融合服务器 + FW/LB 与网络设备选型清单</title><link href="https://shaohaiyang.github.io/articles/20261014-5tai-fu-wu-qi-xuan-xing-qing-dan.html" rel="alternate"/><published>2026-10-14T12:00:00+08:00</published><updated>2026-12-19T09:33:29.931627+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-14:/articles/20261014-5tai-fu-wu-qi-xuan-xing-qing-dan.html</id><summary type="html">&lt;p&gt;用途：替换现有 20 台服务器 （2 台数据库 + 18 台业务相关服务器）｜ 架构：5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机 ｜ 图片存量：34TB ｜图片日增：20GB/天 ｜机房月租：5,500 元/月 ｜ 版本：V1.4 服务器总数 7台（5 超融合 + 2 FW/LB 网关） 单机 CPU 96T约 48C/96T 单机内存…&lt;/p&gt;</summary><content type="html">&lt;p&gt;用途：替换现有 &lt;strong&gt;20 台服务器&lt;/strong&gt; （2 台数据库 + 18 台业务相关服务器）｜ 架构：&lt;strong&gt;5 台超融合 + 2 台 FW/LB 网关 + 2 台全光交换机&lt;/strong&gt; ｜ 图片存量：&lt;strong&gt;34TB&lt;/strong&gt; ｜图片日增：&lt;strong&gt;20GB/天&lt;/strong&gt; ｜机房月租：&lt;strong&gt;5,500 元/月&lt;/strong&gt; ｜ 版本：V1.4
 服务器总数
 7台（5 超融合 + 2 FW/LB 网关）
 单机 CPU

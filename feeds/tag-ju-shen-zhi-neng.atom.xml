@@ -1,5 +1,539 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 具身智能</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-ju-shen-zhi-neng.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:33:30.099621+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>各机型操作快捷键速查表（配套《速查卡》v1.1）</title><link href="https://shaohaiyang.github.io/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html" rel="alternate"/><published>2026-12-01T12:00:00+08:00</published><updated>2026-12-09T10:32:44.723591+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-01:/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html</id><summary type="html">&lt;p&gt;用途：把每台设备的遥控器/App/语音/接口按键集中到一张表，现场可直接对照操作。 重要说明：按键因固件版本、遥控器批次、App 版本不同可能变化；下表来自各厂商官方文档/产品说明书，但最终以机身贴纸、遥控器丝印、官方 App“按键说明”和随机手册为准。首次操作须有熟练人员在场。 通用约定 --- 1. yushu G1（双足人形） 来源：yushu《G…&lt;/p&gt;</summary><content type="html">&lt;blockquote&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 具身智能</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-ju-shen-zhi-neng.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:44:51.953589+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>展台机器人表演流程与操作手册 v1.0</title><link href="https://shaohaiyang.github.io/articles/20261209-gong-si-qian-tai-zhan-tai-ji-qi-ren-biao-yan-liu-cheng-yu-cao-zuo-shou-ce.html" rel="alternate"/><published>2026-12-09T12:00:00+08:00</published><updated>2026-12-19T09:40:49.685045+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-09:/articles/20261209-gong-si-qian-tai-zhan-tai-ji-qi-ren-biao-yan-liu-cheng-yu-cao-zuo-shou-ce.html</id><summary type="html">&lt;p&gt;展台机器人表演流程与操作手册 2 人控 6 机 · 客户参观场次版 · v1.0（2026-12-10） 依据《机器人和狗的操作.xlsb.xlsx》原始按键记录整理 完整轮次 20 分钟 精简轮次 10 分钟 A 主讲+App / B 手柄+场务 可打印 · 可投屏 一、核心打法：别让 6 台机器人同时演 两个人盯 6 台机器，同时全开必然翻车。用 "静态…&lt;/p&gt;</summary><content type="html">&lt;h1 id="_1"&gt;展台机器人表演流程与操作手册&lt;/h1&gt;
+&lt;p&gt;2 人控 6 机 · 客户参观场次版 · v1.0（2026-12-10） 依据《机器人和狗的操作.xlsb.xlsx》原始按键记录整理
+完整轮次 20 分钟 精简轮次 10 分钟 A 主讲+App / B 手柄+场务 可打印 · 可投屏&lt;/p&gt;
+&lt;h2 id="6"&gt;一、核心打法：别让 6 台机器人同时演&lt;/h2&gt;
+&lt;p&gt;两个人盯 6 台机器，同时全开必然翻车。用 &lt;strong&gt;"静态待机 + 单点主角轮换"&lt;/strong&gt; ：非主角的机器人保持站立/趴好待机，一次只推一台上台，演完立即退回待机。&lt;/p&gt;
+&lt;h3 id="a-app"&gt;操作员 A · 主讲 / App 主控 手机端&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;全程讲解报幕，控制节奏和围观动线&lt;/li&gt;
+&lt;li&gt;操作 &lt;strong&gt;手机 App 类&lt;/strong&gt; ：yushu Go2、qiyuan Q1、songyan小布米、yuejiang X1 的牵引/跟随&lt;/li&gt;
+&lt;li&gt;邀请客户上手、引导拍照时机&lt;/li&gt;
+&lt;li&gt;手边固定放 1 台已联网手机，不用来回换设备&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="b"&gt;操作员 B · 手柄主控 / 场务 手柄端&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;操作 &lt;strong&gt;手柄类&lt;/strong&gt; ：yuejiang X1、zhiyuan D1 Pro、宇数手柄版&lt;/li&gt;
+&lt;li&gt;负责全部开机、配对、BGM、清场、关机&lt;/li&gt;
+&lt;li&gt;盯电量、盯安全距离、盯qiyuan姿势&lt;/li&gt;
+&lt;li&gt;手柄提前按设备分好，贴标签，不混用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_2"&gt;人员—设备对应表（谁操控哪几台）&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;负责人&lt;/th&gt;
+&lt;th&gt;台数&lt;/th&gt;
+&lt;th&gt;全程独立操控&lt;/th&gt;
+&lt;th&gt;协控 / 附加职责&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;操作员 A&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;手机 App&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;3 台&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;① yushu Go2 air（yushuGo）&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;② qiyuan Q1（App + 语音）&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;③ songyan小布米（App）&lt;/td&gt;
+&lt;td&gt;协控yuejiang X1 的 App 部分：牵引 / 跟随 / 动作库 / 趴下&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;外加：全程讲解报幕、邀请客户互动、手边固定 1 台已联网手机&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;操作员 B&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;手柄&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;2 台&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;① zhiyuan D1 Pro（手柄特技）&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;② 宇数机器人·手柄版（鼓掌 / 舞蹈）&lt;/td&gt;
+&lt;td&gt;协控yuejiang X1 的手柄部分：跳舞 / 跳跃 / 打招呼 / 摔倒恢复&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;备用：gaoqing Mini Pi（原表多出的那台）&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;外加：全部 6 台的开关机、配对、BGM、清场、安全、关机归位&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;共管 1 台&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;yuejiang Rover X1&lt;/strong&gt; —— A 管 App（牵引/跟随），B 管手柄（跳舞/空翻）。&lt;strong&gt;全场唯一的交接点&lt;/strong&gt; ：A 喊"切跟随 / 切牵引"，B 保持手柄待命不再按；A 喊"跳舞"，B 接手。&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;数字看着不均衡（A 3 台 vs B 2 台），但 B 扛了全部开关机、清场和安全管理，A 扛了全程讲解——工作量是平的。yuejiang X1 是唯一需要两人打配合的机器，开场彩排必须专门练这一段的交接口令。
+&lt;strong&gt;三条铁律：&lt;/strong&gt; ① qiyuan全程保持站立，绝不当客户面演"起身"和"折叠关机"； ② 宇数手柄版只做原地动作，禁止走跑（走路震楼）； ③ 任何空翻/前扑/倒立前，B 必须先清出 2 米安全圈。&lt;/p&gt;
+&lt;h2 id="_3"&gt;二、机器人速查卡（按键照抄原表）&lt;/h2&gt;
+&lt;p&gt;yuejiang Rover X1（小影）
+手柄+App互动主力
+&lt;strong&gt;看家&lt;/strong&gt; BGM 跳舞、前空翻、人形跟随、牵绳模式
+&lt;strong&gt;手柄&lt;/strong&gt;&lt;code&gt;RT+↓&lt;/code&gt;跳舞 &lt;code&gt;RT+→&lt;/code&gt;跳跃 &lt;code&gt;RT+↑&lt;/code&gt;打招呼 &lt;code&gt;RT+Y&lt;/code&gt;摔倒恢复
+&lt;strong&gt;开机&lt;/strong&gt; 电源短按1s→长按5s，等约30s站立；先按 &lt;code&gt;LT+B&lt;/code&gt; 判断姿势
+&lt;strong&gt;App&lt;/strong&gt; 登录 &lt;strong&gt;INFFNI ROVER&lt;/strong&gt; → 遥控中心 → 行走模式 / 趴下 / &lt;strong&gt;动作库&lt;/strong&gt; / &lt;strong&gt;牵引&lt;/strong&gt; / &lt;strong&gt;跟随&lt;/strong&gt; / 奔跑 / 越障
+&lt;strong&gt;收场&lt;/strong&gt; 长按 &lt;code&gt;5秒 LT+B&lt;/code&gt; 回退姿态 → 关机（短按电源1次，再长按至腿灯黄灯亮松手）
+zhiyuan D1 Pro
+手柄特技担当
+&lt;strong&gt;看家&lt;/strong&gt; 前空翻（原表记"后空翻"）、向前跳、向上跳、打招呼、双腿站立
+&lt;strong&gt;配对&lt;/strong&gt; 手柄 USB 插机器人 → 开机短按1s长按5s → &lt;strong&gt;长按手柄中间白键&lt;/strong&gt; 至白灯常亮+震动
+&lt;strong&gt;特技&lt;/strong&gt; 先 &lt;code&gt;start+back&lt;/code&gt; 进特技模式
+&lt;code&gt;RB+A&lt;/code&gt;向上跳 &lt;code&gt;RB+X&lt;/code&gt;向前跳
+&lt;code&gt;RB+B&lt;/code&gt;后空翻（客户说的"前空翻"）
+&lt;code&gt;RB+Y&lt;/code&gt;打招呼 &lt;code&gt;LB+A&lt;/code&gt;双腿站立
+&lt;strong&gt;收场&lt;/strong&gt;&lt;code&gt;LB+X&lt;/code&gt;阻尼 → &lt;code&gt;LB+RB&lt;/code&gt;趴下 → 关机
+原表"常规模式/原地模式"两栏是空的，别在这两个模式里找动作。
+yushu Go2 air
+App萌系拍照点
+&lt;strong&gt;看家&lt;/strong&gt; 跳舞、前扑、倒立、比心、拜年（最灵活）
+&lt;strong&gt;开机&lt;/strong&gt; 腹部朝下四肢对折趴好，电池开关朝上插入 → 短按1s长按5s → 等约30s站立
+&lt;strong&gt;App&lt;/strong&gt; 手机装 &lt;strong&gt;yushuGo&lt;/strong&gt; → 找到 Go 连接 → AP 直连（推荐，自动生成密码）→ 点 GO! 操控
+&lt;strong&gt;操控&lt;/strong&gt; 左摇杆前后左右 / 右摇杆左右旋转
+&lt;strong&gt;收场&lt;/strong&gt; 点趴下键 → 等趴好 → 短按1s长按5s关机 → 提上支架
+左摇杆失效 = 开了避障，关界面右上角瞄准图标。跳舞务必留足空间。
+qiyuan Q1（启仔）
+语音+App姿势雷区
+&lt;strong&gt;看家&lt;/strong&gt; 开机即可语音互动、话唠、手牵手、动作库丰富
+&lt;strong&gt;开机&lt;/strong&gt; 摆成折叠/躺下姿态 → 短按1s长按5s → App 联网 → 点"站起"或喊"启仔启仔，站起来"
+&lt;strong&gt;语音&lt;/strong&gt; "启仔启仔，进入折叠姿态" / "启仔启仔，关机"（强制关机=长按电源10s）
+&lt;strong&gt;收场&lt;/strong&gt; 标准：喊折叠 → 动作完成后短按1s长按5s；或语音关机
+起身和折叠关机姿势难看。&lt;strong&gt;提前站好，关机移到幕后&lt;/strong&gt; ，电量低于 50% 就别排进场次。
+songyan 小布米
+App待挖新玩法
+&lt;strong&gt;看家&lt;/strong&gt; 跳舞、图像识别（其余特色少）
+&lt;strong&gt;开机&lt;/strong&gt; 摆折叠/躺下姿态 → 短按1s长按5s → App 联网 → 点"站起"
+&lt;strong&gt;操控&lt;/strong&gt; 左摇杆前后左右 / 右摇杆左右旋转
+&lt;strong&gt;收场&lt;/strong&gt; 点收纳键 → 等收纳完成 → 短按1s长按5s关机 → 提上支架
+&lt;strong&gt;建议新玩法：&lt;/strong&gt; ① 图像识别"猜猜看"——客户出示手机/工牌/产品，识别后播报或跳舞回应；② 跟跳 PK——客户做动作，布米模仿；③ 入口迎宾岗——识别到人靠近就跳舞问候。
+宇数机器人（手柄版 · 最贵那台）
+只做原地压轴
+&lt;strong&gt;看家&lt;/strong&gt; 鼓掌、查尔斯舞/各类舞蹈、握手、飞吻、挥手
+&lt;strong&gt;开机&lt;/strong&gt; 短按1s长按5s → 等约30s站立 → 先按 &lt;code&gt;L2+B&lt;/code&gt; 判断姿势
+&lt;strong&gt;互动&lt;/strong&gt;&lt;code&gt;SELECT+A&lt;/code&gt;握手 &lt;code&gt;SELECT+Y&lt;/code&gt;高举挥手 &lt;code&gt;双击Y&lt;/code&gt;胸前挥手 &lt;code&gt;双击X&lt;/code&gt;飞吻 &lt;code&gt;双击A&lt;/code&gt;鼓掌
+&lt;strong&gt;舞蹈&lt;/strong&gt; 先长按 &lt;code&gt;5秒 R1+B&lt;/code&gt; 进舞蹈模式；&lt;code&gt;R1+↑&lt;/code&gt;舞蹈1 &lt;code&gt;R1+←&lt;/code&gt;舞蹈2 &lt;code&gt;R1+→&lt;/code&gt;舞蹈3；&lt;code&gt;双击START&lt;/code&gt;紧急停舞
+&lt;strong&gt;收场&lt;/strong&gt; 回退姿态：座椅 &lt;code&gt;长按5秒 L2+←&lt;/code&gt; / 蹲姿 &lt;code&gt;长按5秒 L2+A&lt;/code&gt; → 关机
+走路"震楼"。&lt;strong&gt;全程禁止走跑/越障演示&lt;/strong&gt; ，只做原地鼓掌+舞蹈，放在远离玻璃和灯架的实心地砖上。
+&lt;strong&gt;表里还有一台你没提到的设备：gaoqing Mini Pi。&lt;/strong&gt; 手柄 USB 插入 → 开机 → 长按中间白键配对；&lt;code&gt;LT+RT+Start&lt;/code&gt; 起立，&lt;code&gt;LT+RT+LB&lt;/code&gt; 解锁关节/结束演示。客户问起或临时凑数可用。
+&lt;strong&gt;需要现场核实 4 件事：&lt;/strong&gt; ① D1 Pro 到底是前空翻还是后空翻（原表写"后空翻 RB+B"，你的描述是前空翻）；② 你说的"罗技遥控器"原表里只写"手柄"，是不是同一个；③ qiyuan和小布米的 App 名称原表为空；④ "查尔斯舞"对应哪段舞蹈，需现场试一遍确认。&lt;/p&gt;
+&lt;h2 id="t-35-t-0"&gt;三、开场前准备时间轴（T-35 到 T-0）&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;T-35B全部查电量；&lt;strong&gt;qiyuan电量必须 ≥50%&lt;/strong&gt; ，否则直接换机或改静态展品&lt;/li&gt;
+&lt;li&gt;T-32B&lt;strong&gt;qiyuan开机&lt;/strong&gt; ：摆折叠 → 短按1s长按5s → A 用 App 联网 → 点"站起"。&lt;strong&gt;站好后全程不动&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;T-28B&lt;strong&gt;小布米开机&lt;/strong&gt; ：摆折叠 → 开机 → 联网 → 点"站起"&lt;/li&gt;
+&lt;li&gt;T-25B&lt;strong&gt;Go2 开机&lt;/strong&gt; ：腹部朝下四肢对折趴好 → 电池开关朝上 → 开机 → 等30s站立 → A 用 yushuGo 以 AP 直连连上&lt;/li&gt;
+&lt;li&gt;T-20B&lt;strong&gt;yuejiang X1 开机&lt;/strong&gt; ：开机等30s站立 → &lt;code&gt;LT+B&lt;/code&gt; 判断姿势 → A 登录 INFFNI ROVER 连上&lt;/li&gt;
+&lt;li&gt;T-15B&lt;strong&gt;zhiyuan D1 Pro 开机&lt;/strong&gt; ：手柄 USB 插机器人 → 开机 → 长按白键配对至白灯常亮+震动 → &lt;code&gt;start+back&lt;/code&gt; 进特技模式待命&lt;/li&gt;
+&lt;li&gt;T-12B&lt;strong&gt;宇数手柄版开机&lt;/strong&gt; ：开机等30s → &lt;code&gt;L2+B&lt;/code&gt; 判断姿势 → &lt;code&gt;长按5秒 R1+B&lt;/code&gt; 进舞蹈模式待命&lt;/li&gt;
+&lt;li&gt;T-10A逐个确认 4 台 App 在线；把 BGM 拷好、蓝牙音箱就位、手机关弹通知&lt;/li&gt;
+&lt;li&gt;T-8B半圆形摆位：主角区在前，待机区在两侧；&lt;strong&gt;宇数手柄版放最后排实心地砖&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;T-5A+B静默彩排：每台各跑 1 个关键动作，确认按键/App 响应；&lt;strong&gt;不面对客户演&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;T-0A开场迎宾。B 退到侧场待命，手边放手柄和电源&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="run-of-show20"&gt;四、完整轮次 Run of Show（20 分钟）&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;时间&lt;/th&gt;
+&lt;th&gt;环节&lt;/th&gt;
+&lt;th&gt;主角&lt;/th&gt;
+&lt;th&gt;关键动作&lt;/th&gt;
+&lt;th&gt;操作员 A&lt;/th&gt;
+&lt;th&gt;操作员 B&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;0:00–2:00&lt;/td&gt;
+&lt;td&gt;迎宾暖场&lt;/td&gt;
+&lt;td&gt;全员待机&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;qiyuan发声&lt;/td&gt;
+&lt;td&gt;全员站立/趴好待机；qiyuan语音问候自然破冰&lt;/td&gt;
+&lt;td&gt;开场欢迎，引导客户围成半圈，说明接下来会轮流上场&lt;/td&gt;
+&lt;td&gt;快速巡检 6 机在线状态，音箱音量试好&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2:00–5:00&lt;/td&gt;
+&lt;td&gt;萌系开场&lt;/td&gt;
+&lt;td&gt;yushu Go2&lt;/td&gt;
+&lt;td&gt;跳舞 → 前扑 → 倒立 → &lt;strong&gt;比心&lt;/strong&gt; → &lt;strong&gt;拜年&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;App 主控，逐项报幕；比心/拜年时喊"来，合影了"&lt;/td&gt;
+&lt;td&gt;清场，留出 2 米；举手机帮客户拍合影&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5:00–8:00&lt;/td&gt;
+&lt;td&gt;特技担当&lt;/td&gt;
+&lt;td&gt;zhiyuan D1 Pro&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;RB+Y&lt;/code&gt;打招呼 → &lt;code&gt;RB+X&lt;/code&gt;向前跳 → &lt;code&gt;RB+B&lt;/code&gt;空翻 → &lt;code&gt;LB+A&lt;/code&gt;双腿站立&lt;/td&gt;
+&lt;td&gt;讲解"这是特技模式"，空翻前提醒后退一步&lt;/td&gt;
+&lt;td&gt;手柄主控；空翻前确认身后无人、无展架&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;8:00–12:00&lt;/td&gt;
+&lt;td&gt;互动主场&lt;/td&gt;
+&lt;td&gt;yuejiang X1&lt;/td&gt;
+&lt;td&gt;BGM 跳舞 &lt;code&gt;RT+↓&lt;/code&gt; → 前空翻/跳跃 &lt;code&gt;RT+→&lt;/code&gt; → App 切&lt;strong&gt;跟随&lt;/strong&gt; → 切&lt;strong&gt;牵引&lt;/strong&gt; （牵绳）&lt;/td&gt;
+&lt;td&gt;邀请一位客户牵绳、另一位被跟随；这是全场参与感最强的环节&lt;/td&gt;
+&lt;td&gt;手柄主控跳舞/跳跃；A 喊切换时，你在 App 里点跟随/牵引；放 BGM&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;12:00–14:00&lt;/td&gt;
+&lt;td&gt;话唠互动&lt;/td&gt;
+&lt;td&gt;qiyuan Q1&lt;/td&gt;
+&lt;td&gt;语音对话 + 手牵手 + 动作库随机挑 2 个&lt;/td&gt;
+&lt;td&gt;语音互动，请客户牵手；不要触发起身&lt;/td&gt;
+&lt;td&gt;盯电量；发现姿势要变立即用语音压住；必要时把qiyuan往侧后方挪&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;14:00–16:00&lt;/td&gt;
+&lt;td&gt;创意环节&lt;/td&gt;
+&lt;td&gt;小布米&lt;/td&gt;
+&lt;td&gt;跳舞 → &lt;strong&gt;图像识别猜猜看&lt;/strong&gt; （识别客户手机/工牌/产品）→ 跟跳 PK&lt;/td&gt;
+&lt;td&gt;请客户出题，把识别结果包装成互动笑点&lt;/td&gt;
+&lt;td&gt;递道具、控制客户与机器的距离；识别失败就切回跳舞救场&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;16:00–18:00&lt;/td&gt;
+&lt;td&gt;压轴静秀&lt;/td&gt;
+&lt;td&gt;宇数手柄版&lt;/td&gt;
+&lt;td&gt;舞蹈模式下 &lt;code&gt;双击A&lt;/code&gt;鼓掌 → &lt;code&gt;R1+↑&lt;/code&gt;舞蹈1 → &lt;strong&gt;现场确认的"查尔斯舞"&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;报幕"最贵的一台，只做原地表演"；提醒客户别靠太近&lt;/td&gt;
+&lt;td&gt;手柄主控；&lt;strong&gt;严禁走跑/越障&lt;/strong&gt; ；&lt;code&gt;双击START&lt;/code&gt;可紧急停舞&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;18:00–20:00&lt;/td&gt;
+&lt;td&gt;全家福&lt;/td&gt;
+&lt;td&gt;全员&lt;/td&gt;
+&lt;td&gt;Go2 拜年/比心 + 宇数鼓掌 + yuejiang打招呼 + qiyuan挥手&lt;/td&gt;
+&lt;td&gt;喊口令、排队形、组织大合影，顺势收尾引导参观&lt;/td&gt;
+&lt;td&gt;各机就位；&lt;strong&gt;把qiyuan先移到幕后&lt;/strong&gt; ，为关机做准备&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="10"&gt;精简轮次（10 分钟，客户停留短时用）&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;时间&lt;/th&gt;
+&lt;th&gt;主角&lt;/th&gt;
+&lt;th&gt;动作&lt;/th&gt;
+&lt;th&gt;A / B 分工&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;0:00–1:00&lt;/td&gt;
+&lt;td&gt;全员&lt;/td&gt;
+&lt;td&gt;qiyuan语音迎宾，其余待机&lt;/td&gt;
+&lt;td&gt;A 开场 / B 巡检&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;1:00–3:30&lt;/td&gt;
+&lt;td&gt;yushu Go2&lt;/td&gt;
+&lt;td&gt;跳舞 → 比心 → 拜年（拍照）&lt;/td&gt;
+&lt;td&gt;A App 主控 / B 清场拍照&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3:30–6:30&lt;/td&gt;
+&lt;td&gt;yuejiang X1&lt;/td&gt;
+&lt;td&gt;BGM 跳舞 → 前空翻 → 牵引/跟随&lt;/td&gt;
+&lt;td&gt;A 邀客户 / B 手柄+App 切换&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6:30–8:00&lt;/td&gt;
+&lt;td&gt;qiyuan&lt;/td&gt;
+&lt;td&gt;语音互动 + 手牵手&lt;/td&gt;
+&lt;td&gt;A 对话 / B 盯姿势电量&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;8:00–10:00&lt;/td&gt;
+&lt;td&gt;全员&lt;/td&gt;
+&lt;td&gt;合影，比心+鼓掌+挥手&lt;/td&gt;
+&lt;td&gt;A 口令 / B 移qiyuan到幕后&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;精简版里 D1 Pro、小布米、宇数手柄版保持待机不演，客户点名再临时加 1–2 分钟。&lt;/p&gt;
+&lt;h2 id="_4"&gt;五、收场与关机顺序&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;先挪qiyuan&lt;/strong&gt; ：客户注意力转到合影时，B 把qiyuan移到幕后/屏风后 → 喊"启仔启仔，进入折叠姿态"，或语音关机 → 长按电源收尾。&lt;strong&gt;别让客户看到折叠过程。&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;小布米&lt;/strong&gt; ：App 点收纳键 → 等收纳完成 → 短按1s长按5s关机 → 提上支架。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Go2&lt;/strong&gt; ：App 点趴下 → 等趴好 → 短按1s长按5s关机 → 提上支架。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;yuejiang X1&lt;/strong&gt; ：长按5秒 &lt;code&gt;LT+B&lt;/code&gt; 回退 → 电源短按1次，再长按至腿灯黄灯亮松手。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;zhiyuan D1 Pro&lt;/strong&gt; ：&lt;code&gt;LB+X&lt;/code&gt; 阻尼 → &lt;code&gt;LB+RB&lt;/code&gt; 趴下 → 关机。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;宇数手柄版&lt;/strong&gt; ：座椅 &lt;code&gt;长按5秒 L2+←&lt;/code&gt; / 蹲姿 &lt;code&gt;长按5秒 L2+A&lt;/code&gt; → 关机。&lt;/li&gt;
+&lt;li&gt;全部上支架、充电线接好、手柄归位贴标签，填电量记录。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="_5"&gt;六、应急与坑点清单&lt;/h2&gt;
+&lt;h3 id="_6"&gt;高频故障&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;左摇杆失效&lt;/strong&gt; ：绝大多数是开了避障，关掉 App 界面右上角瞄准图标&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;手柄连不上&lt;/strong&gt; ：重插 USB；长按中间白键到白灯常亮+手柄震动&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;qiyuan喊不动&lt;/strong&gt; ：走近一点、降低背景音乐音量再喊；不行就用 App 点站起/折叠&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;跳舞撞人&lt;/strong&gt; ：B 立即 &lt;code&gt;双击START&lt;/code&gt;（宇数）或 App 急停；Go2 先清场再跳&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;客户围观太近&lt;/strong&gt; ：A 口头请后退，B 用身体挡出安全线&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;空翻/前扑失误&lt;/strong&gt; ：切回打招呼/鼓掌等低风险动作救场，别在原动作上硬试第二次&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_7"&gt;绝对不要做的事&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;不要让宇数手柄版走跑、越障（震楼 + 位移不可控）&lt;/li&gt;
+&lt;li&gt;不要当客户面让qiyuan起身、折叠、关机&lt;/li&gt;
+&lt;li&gt;不要在qiyuan电量低于 50% 时安排它出场&lt;/li&gt;
+&lt;li&gt;不要在 D1 Pro 空翻时让客户站在正后方&lt;/li&gt;
+&lt;li&gt;不要把两台手柄混着拿（yuejiang LT 系、宇数 L2 系、zhiyuan LB/RB 系完全不同）&lt;/li&gt;
+&lt;li&gt;不要在客户面前现查按键表——彩排时把按键贴到手柄背面&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;依据《机器人和狗的操作.xlsb.xlsx》整理 · 待核实项已在正文标出 · 现场以实测为准&lt;/p&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title><link href="https://shaohaiyang.github.io/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html" rel="alternate"/><published>2026-12-04T12:00:00+08:00</published><updated>2026-12-19T09:44:51.953589+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-04:/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html</id><summary type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。 3 层 语音入口 / 桥接控制 / 机器人本体…&lt;/p&gt;</summary><content type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI&lt;/p&gt;
+&lt;h1 id="go2-air"&gt;Go2 Air 语音控制&lt;/h1&gt;
+&lt;p&gt;架构与网络拓扑
+不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 &lt;code&gt;unitree_webrtc_connect&lt;/code&gt;，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。
+&lt;strong&gt;3 层&lt;/strong&gt; 语音入口 / 桥接控制 / 机器人本体
+&lt;strong&gt;2 套&lt;/strong&gt; LocalSTA 与 LocalAP 网络拓扑
+&lt;strong&gt;1 个&lt;/strong&gt; 统一 RobotService 与安全状态机
+&lt;strong&gt;0 改造&lt;/strong&gt; 本体外部安装，物理急停兜底
+总体方案 系统架构 网络拓扑 A 网络拓扑 B 语音控制时序 协议与端口 安全与落地
+01 · OVERVIEW&lt;/p&gt;
+&lt;h2 id="esp32"&gt;先记住一句话：ESP32 负责“听和说”，桥接主机负责“控制机器人”&lt;/h2&gt;
+&lt;p&gt;ESP32-S3 通常不直接运行 yushu 的 WebRTC 协议栈。它负责唤醒、音频、ASR/LLM/TTS 和 Function Call；真正处理 SDP、RSA/AES、DTLS/SCTP、DataChannel 与 topic/api_id 的是桥接主机。
+关键边界
+!
+&lt;strong&gt;不要把大模型输出直接映射成任意 api_id。&lt;/strong&gt; 桥接层必须做动作白名单、限速、超时停车、连接状态检查和急停处理；移动命令建议默认带“到时自动 StopMove”。
+1&lt;/p&gt;
+&lt;h3 id="esp32-s3"&gt;ESP32-S3 小智终端&lt;/h3&gt;
+&lt;p&gt;唤醒词、麦克风/喇叭、VAD、小智 Agent、ASR/LLM/TTS、Function Call；通过 Wi-Fi 把结构化 JSON 发给桥接主机。
+2&lt;/p&gt;
+&lt;h3 id="_1"&gt;桥接主机&lt;/h3&gt;
+&lt;p&gt;运行 PC / 树莓派 / N100 上的 Python 服务：接入服务、意图解析、安全状态机、RobotService、yushuWebRTCConnection 和状态缓存。
+3&lt;/p&gt;
+&lt;h3 id="go2-air_1"&gt;Go2 Air 本体&lt;/h3&gt;
+&lt;p&gt;保持原厂固件：通过 WebRTC 服务端口、DataChannel、运动控制 topic 和状态 topic 执行动作；不拆机、不刷机、不改线束。
+02 · SYSTEM ARCHITECTURE&lt;/p&gt;
+&lt;h2 id="_2"&gt;系统逻辑架构&lt;/h2&gt;
+&lt;p&gt;从用户语音到机器人动作的完整软件链路，包含语音入口、云服务、桥接主机内部模块与 Go2 本体能力层。
+逻辑视图
+读图顺序：用户 → ESP32 小智 → 桥接主机 → Go2 Air；虚线为云端 / 可选 / 配置链路
+&lt;strong&gt;桥接主机是核心：&lt;/strong&gt; 接入服务 → 意图解析 → 安全状态机 → RobotService → yushuWebRTCConnection → Pub/Sub。 不拆机 · 不刷机 · 不改线束&lt;/p&gt;
+&lt;h3 id="_3"&gt;桥接主机内部必须有的模块&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;接入服务：&lt;/strong&gt; HTTP / WebSocket / MQTT，把 ESP32 的 JSON 意图转换成内部调用。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;意图解析：&lt;/strong&gt; 动作白名单、参数范围、单位转换；拒绝“自由生成的控制指令”。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;安全状态机：&lt;/strong&gt; 速度限制、每条动作超时、失联看门狗、软件急停与物理急停。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RobotService：&lt;/strong&gt; 把 Move / StopMove / 预设动作 / 状态查询封装成稳定高层 API。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;StateStore：&lt;/strong&gt; 缓存 &lt;code&gt;LOW_STATE&lt;/code&gt;、&lt;code&gt;BMS_STATE&lt;/code&gt;、&lt;code&gt;sportmodestate&lt;/code&gt;，检查数据新鲜度。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_4"&gt;两条云端链路&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;ESP32 ↔ 小智云：&lt;/strong&gt; ASR / LLM / TTS / Function Call，HTTPS/WSS 443。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;桥接 ↔ yushu 云：&lt;/strong&gt; 登录、设备列表、&lt;code&gt;dev.key&lt;/code&gt;、公钥、TURN、&lt;code&gt;webrtc-connect&lt;/code&gt;，HTTPS 443。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;本地控制：&lt;/strong&gt; ESP32 → 桥接使用 MQTT/WS/HTTP；桥接 → Go2 使用 WebRTC。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;03 · NETWORK TOPOLOGY A&lt;/p&gt;
+&lt;h2 id="alocalsta"&gt;方案 A：LocalSTA 同一局域网&lt;/h2&gt;
+&lt;p&gt;推荐方案：Go2 Air、ESP32 小智、桥接主机接入同一台有互联网出口的 Wi-Fi 路由器，所有设备位于同一 192.168.10.0/24 网段。
+推荐
+图中标注了 IP 示例、Wi-Fi 链路、控制端口、媒体传输方式与云端出口
+&lt;strong&gt;推荐原因：&lt;/strong&gt; 网络结构简单；ESP32 与小智云、桥接与 yushu 云都能通过同一路由器访问 Internet。 示例 IP 可按现场修改&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;链路&lt;/th&gt;
+&lt;th&gt;协议 / 端口&lt;/th&gt;
+&lt;th&gt;作用&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;ESP32 → 路由器&lt;/td&gt;
+&lt;td&gt;Wi-Fi 2.4GHz，WPA2/WPA3&lt;/td&gt;
+&lt;td&gt;接入局域网；ESP32 通常只支持 2.4GHz&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ESP32 → 桥接主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;MQTT :1883&lt;/code&gt; / &lt;code&gt;WS :8765&lt;/code&gt; / &lt;code&gt;HTTP :8080&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;传 JSON 意图、动作参数和执行回执；端口可配置&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;桥接主机 → Go2 Air&lt;/td&gt;
+&lt;td&gt;SDP：&lt;code&gt;TCP 9991&lt;/code&gt;（新）/ &lt;code&gt;8081&lt;/code&gt;（旧）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;con_notify&lt;/code&gt; / &lt;code&gt;con_ing&lt;/code&gt; 或旧版 &lt;code&gt;/offer&lt;/code&gt; 信令&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;桥接主机 → Go2 Air&lt;/td&gt;
+&lt;td&gt;DataChannel：DTLS/SCTP&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;topic&lt;/code&gt; / &lt;code&gt;api_id&lt;/code&gt; 请求响应、状态订阅、心跳&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;桥接主机 → Go2 Air&lt;/td&gt;
+&lt;td&gt;媒体：SRTP / ICE 动态 UDP&lt;/td&gt;
+&lt;td&gt;视频、音频、LiDAR 等媒体流；防火墙需放行对应 UDP&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;所有设备 → 云&lt;/td&gt;
+&lt;td&gt;HTTPS / WSS &lt;code&gt;443&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;小智云 ASR/LLM/TTS，yushu 云账号/密钥/TURN&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;官方 App → Go2 Air&lt;/td&gt;
+&lt;td&gt;WebRTC&lt;/td&gt;
+&lt;td&gt;同一时间通常只允许一个 WebRTC 客户端，桥接运行时关闭官方 App&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;04 · NETWORK TOPOLOGY B&lt;/p&gt;
+&lt;h2 id="blocalap"&gt;方案 B：LocalAP 双网卡 / 桥接热点&lt;/h2&gt;
+&lt;p&gt;回退方案：Go2 Air 使用自带热点；桥接主机用一块 Wi-Fi 网卡连接机器人，同时用上行网卡访问互联网，并为 ESP32 提供热点或路由。
+回退方案
+重点看三条网络方向：机器人侧、互联网侧、ESP32 接入侧
+&lt;strong&gt;关键约束：&lt;/strong&gt; Go2 AP 通常无互联网出口；桥接主机的默认路由必须指向上行网卡，不能指向 Go2 AP。 需要双网卡 / 4G / 第二块 Wi-Fi&lt;/p&gt;
+&lt;h3 id="localap"&gt;LocalAP 的推荐网络布局&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;桥接主机 &lt;code&gt;wlan0&lt;/code&gt; 连接 Go2 AP：&lt;code&gt;192.168.12.10/24&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;桥接主机 &lt;code&gt;wlan1 / hostapd&lt;/code&gt; 为 ESP32 提供热点：&lt;code&gt;192.168.50.1/24&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;ESP32 地址：&lt;code&gt;192.168.50.50/24&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;桥接主机 &lt;code&gt;eth0 / USB 4G&lt;/code&gt; 提供 Internet，并给 &lt;code&gt;192.168.50.0/24&lt;/code&gt; 做 NAT。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_5"&gt;常见失败点&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;桥接主机把默认路由切到了 Go2 AP，导致小智云不可达。&lt;/li&gt;
+&lt;li&gt;一块 Wi-Fi 网卡不能同时做 STA + AP。&lt;/li&gt;
+&lt;li&gt;Go2 热点和桥接热点使用相同 2.4GHz 信道，互相干扰。&lt;/li&gt;
+&lt;li&gt;官方 App 与桥接程序同时连接，导致 &lt;code&gt;sdp: reject&lt;/code&gt; 或 DataChannel 超时。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;05 · COMMAND SEQUENCE&lt;/p&gt;
+&lt;h2 id="_6"&gt;一次语音控制的完整链路&lt;/h2&gt;
+&lt;p&gt;从用户说话到机器人执行，再到 TTS 反馈；同时包含状态回传和超时自动停车。
+安全优先
+1&lt;/p&gt;
+&lt;h3 id="_7"&gt;用户说话&lt;/h3&gt;
+&lt;p&gt;“向前走一点” → 唤醒词、VAD、麦克风采集。
+2&lt;/p&gt;
+&lt;h3 id="_8"&gt;小智理解&lt;/h3&gt;
+&lt;p&gt;音频送小智云，ASR → LLM → Function Call。
+3&lt;/p&gt;
+&lt;h3 id="_9"&gt;结构化意图&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;{"action":"move","vx":0.2,"duration_ms":800}&lt;/code&gt;
+4&lt;/p&gt;
+&lt;h3 id="_10"&gt;桥接安全校验&lt;/h3&gt;
+&lt;p&gt;白名单、限速、连接状态、急停标志、状态新鲜度。
+5&lt;/p&gt;
+&lt;h3 id="webrtc"&gt;WebRTC 下发&lt;/h3&gt;
+&lt;p&gt;DataChannel 请求：&lt;code&gt;SPORT_MOD&lt;/code&gt; + &lt;code&gt;api_id=Move&lt;/code&gt;。
+6&lt;/p&gt;
+&lt;h3 id="_11"&gt;执行与反馈&lt;/h3&gt;
+&lt;p&gt;校验 &lt;code&gt;status.code=0&lt;/code&gt;；800ms 后自动 StopMove；TTS 播报。
+安全闭环：每条移动命令都必须有超时停车；如果收到“停下”、桥接与 ESP32 心跳中断或机器人状态异常，立即调用 StopMove / Damp，并优先于普通任务执行。
+06 · PROTOCOL &amp;amp; PORTS&lt;/p&gt;
+&lt;h2 id="_12"&gt;协议与端口速查&lt;/h2&gt;
+&lt;p&gt;现场部署时按这张表检查网络放行、服务监听和机器人连接参数。
+部署检查&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;元素&lt;/th&gt;
+&lt;th&gt;默认 / 示例&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Go2 本地信令&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;TCP 9991&lt;/code&gt; / &lt;code&gt;TCP 8081&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;9991 为 &lt;code&gt;con_notify&lt;/code&gt;/&lt;code&gt;con_ing&lt;/code&gt;；8081 为旧固件 &lt;code&gt;/offer&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Go2 DataChannel&lt;/td&gt;
+&lt;td&gt;DTLS / SCTP&lt;/td&gt;
+&lt;td&gt;承载 validation、heartbeat、topic 订阅、请求响应&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;音视频媒体&lt;/td&gt;
+&lt;td&gt;SRTP / ICE 动态 UDP&lt;/td&gt;
+&lt;td&gt;防火墙需允许桥接主机与 Go2 之间的动态 UDP 回程&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ESP32 ↔ 桥接&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;1883&lt;/code&gt; / &lt;code&gt;8765&lt;/code&gt; / &lt;code&gt;8080&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;MQTT / WebSocket / HTTP，均为可配置示例端口&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;云服务&lt;/td&gt;
+&lt;td&gt;HTTPS / WSS &lt;code&gt;443&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;小智云 ASR/LLM/TTS；yushu 云登录、密钥、TURN&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Go2 密钥&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;aes_128_key&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;data2=3&lt;/code&gt; 固件需要；错误密钥会触发 &lt;code&gt;AesKeyRejectedError&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;官方 App&lt;/td&gt;
+&lt;td&gt;互斥&lt;/td&gt;
+&lt;td&gt;同一时间通常只允许一个 WebRTC 客户端；桥接占用时先关闭 App&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;07 · SAFETY &amp;amp; DELIVERY&lt;/p&gt;
+&lt;h2 id="_13"&gt;安全与落地清单&lt;/h2&gt;
+&lt;p&gt;这是“可演示”与“可交付”之间必须补齐的部分。
+上线前检查&lt;/p&gt;
+&lt;h3 id="_14"&gt;软件安全&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;大模型只能调用白名单动作，不能直接生成任意 &lt;code&gt;api_id&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;每个移动命令都有速度上限和最长持续时间，默认自动 StopMove。&lt;/li&gt;
+&lt;li&gt;ESP32 / 桥接失联看门狗触发停车。&lt;/li&gt;
+&lt;li&gt;急停命令使用独立优先级，不能被普通任务阻塞。&lt;/li&gt;
+&lt;li&gt;检查 &lt;code&gt;LOW_STATE&lt;/code&gt; 状态新鲜度和电量，异常时拒绝动作。&lt;/li&gt;
+&lt;li&gt;记录语音意图、下发命令、机器人回执和错误码，便于复盘。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="_15"&gt;硬件与网络&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;3D 打印支架或扎带固定 ESP32 / 桥接主机，不遮挡相机、LiDAR、散热口和天线。&lt;/li&gt;
+&lt;li&gt;独立电池 + 保险丝 + 物理开关；不直接从机器人内部飞线取电。&lt;/li&gt;
+&lt;li&gt;Go2、ESP32、桥接主机网络互通；云访问链路必须提前实测。&lt;/li&gt;
+&lt;li&gt;放行 TCP 9991/8081、1883/8765/8080 和 WebRTC 动态 UDP。&lt;/li&gt;
+&lt;li&gt;先做“停下 / 站立 / 打招呼 / 前进 0.5 秒”四个动作的真机回归。&lt;/li&gt;
+&lt;li&gt;在空旷场地测试，并保留物理急停或独立断电手段。&lt;/li&gt;
+&lt;/ul&gt;</content><category term="AI 基础设施"/><category term="机器人"/><category term="具身智能"/><category term="AI"/><category term="算力"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>各机型操作快捷键速查表（配套《速查卡》v1.1）</title><link href="https://shaohaiyang.github.io/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html" rel="alternate"/><published>2026-12-01T12:00:00+08:00</published><updated>2026-12-09T10:32:44.723591+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-01:/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html</id><summary type="html">&lt;p&gt;用途：把每台设备的遥控器/App/语音/接口按键集中到一张表，现场可直接对照操作。 重要说明：按键因固件版本、遥控器批次、App 版本不同可能变化；下表来自各厂商官方文档/产品说明书，但最终以机身贴纸、遥控器丝印、官方 App“按键说明”和随机手册为准。首次操作须有熟练人员在场。 通用约定 --- 1. yushu G1（双足人形） 来源：yushu《G…&lt;/p&gt;</summary><content type="html">&lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;用途&lt;/strong&gt;：把每台设备的遥控器/App/语音/接口按键集中到一张表，现场可直接对照操作。
 &lt;strong&gt;重要说明&lt;/strong&gt;：按键因&lt;strong&gt;固件版本、遥控器批次、App 版本&lt;/strong&gt;不同可能变化；下表来自各厂商官方文档/产品说明书，但&lt;strong&gt;最终以机身贴纸、遥控器丝印、官方 App“按键说明”和随机手册为准&lt;/strong&gt;。首次操作须有熟练人员在场。&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -1578,7 +2112,1813 @@
 &lt;/ol&gt;
 &lt;blockquote&gt;
 &lt;p&gt;免责声明：本修订稿基于公开资料核对，不能替代厂商随机手册与现场培训。按键、菜单与参数以设备实物及官方最新文档为准；作业安全由现场负责人最终确认。&lt;/p&gt;
-&lt;/blockquote&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>绝影 X30 / X30 Pro 二次开发与实机操作说明</title><link href="https://shaohaiyang.github.io/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html" rel="alternate"/><published>2026-10-27T12:00:00+08:00</published><updated>2026-12-19T09:26:23.886670+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-27:/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html</id><summary type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2. 操作总览 3. 设备、网络与端口 4.…&lt;/p&gt;</summary><content type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理
+&lt;/blockquote&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>48款具身机器人产业地图</title><link href="https://shaohaiyang.github.io/articles/20261127-48kuan-ju-shen-ji-qi-ren-chan-ye-di-tu.html" rel="alternate"/><published>2026-11-27T12:00:00+08:00</published><updated>2026-12-19T09:40:49.665045+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-11-27:/articles/20261127-48kuan-ju-shen-ji-qi-ren-chan-ye-di-tu.html</id><summary type="html">&lt;p&gt;按品类、品牌、价格带和场景快速翻阅机器人产品资料；点击任意卡片查看完整硬件参数、价格说明和二次开发信息。 数据以公开资料和既有整理表为基础。对未公开或无法确认的字段保留“未公开/待确认”，不做推测。 更新日期：2026-11-13 数据版本：48 个品牌型号 用途：内部产品研究与销售/采购初筛 交互：搜索 · 筛选 · 分组 · 详情 阅读提示： 本页不是厂…&lt;/p&gt;</summary><content type="html">&lt;p&gt;按品类、品牌、价格带和场景快速翻阅机器人产品资料；点击任意卡片查看完整硬件参数、价格说明和二次开发信息。
+数据以公开资料和既有整理表为基础。对未公开或无法确认的字段保留“未公开/待确认”，不做推测。
+更新日期：2026-11-13 数据版本：48 个品牌型号 用途：内部产品研究与销售/采购初筛 交互：搜索 · 筛选 · 分组 · 详情
+&lt;strong&gt;阅读提示：&lt;/strong&gt; 本页不是厂商官方报价单。价格可能是公开起售价、价格区间下限或项目报价；硬件参数可能随版本/配置变化。任何采购、回收、报价或对外宣传前，请通过厂商官网、授权渠道、SN 和合同再次核验。空白和“未公开”不代表该功能不存在。
+搜索品牌 / 型号 / 场景 / 参数
+品类全部品类
+品牌全部品牌
+价格带全部价格10万以下10–30万30–60万60–100万100万以上价格未公开
+地图分组按品类按品牌按价格带按二次开发状态
+仅看有公开二次开发接口 仅看资料完整度≥50% 仅看有公开价格
+产业地图
+点击品类磁贴可快速筛选&lt;/p&gt;
+&lt;h2 id="_1"&gt;&lt;/h2&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>机器人场景选型决策台</title><link href="https://shaohaiyang.github.io/articles/20261124-ji-qi-ren-chang-jing-xuan-xing-jue-ce-kuang-jia.html" rel="alternate"/><published>2026-11-24T12:00:00+08:00</published><updated>2026-12-19T09:40:49.661045+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-11-24:/articles/20261124-ji-qi-ren-chang-jing-xuan-xing-jue-ce-kuang-jia.html</id><summary type="html">&lt;p&gt;R 机器人场景选型决策台 场景任务 → 自由度 → 形态 → 配置组合 目录 T 键切换 1. 00核心判断 2. 01场景任务拆解 3. 02九项能力决策 4. 03场景组合对照 5. 04评分与实施路径 6. 05术语表 使用方式： 先选场景，再设定目标高度，并按需要微调九项能力。页面会实时给出推荐组合与风险提示。 Robot Configuration…&lt;/p&gt;</summary><content type="html">&lt;p&gt;R
+机器人场景选型决策台
+场景任务 → 自由度 → 形态 → 配置组合
+&lt;strong&gt;目录&lt;/strong&gt; T 键切换
+  1. 00核心判断
+  2. 01场景任务拆解
+  3. 02九项能力决策
+  4. 03场景组合对照
+  5. 04评分与实施路径
+  6. 05术语表&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;使用方式：&lt;/strong&gt; 先选场景，再设定目标高度，并按需要微调九项能力。页面会实时给出推荐组合与风险提示。
+Robot Configuration Playbook&lt;/p&gt;
+&lt;h1 id="_1"&gt;不要先选机器人，&lt;/h1&gt;
+&lt;p&gt;先选对场景里的任务闭环。
+同一个“服务机器人”需求，可能是展厅讲解，也可能是仓储搬运。任务不同，头部、表情、屏幕、灵巧手、底盘、高度和升降的答案完全不同。下面这套决策台把硬件问题翻译成场景问题。
+场景决定任务，任务决定自由度，自由度决定形态。
+能不动的就不动，能轮式就不双足，能用专用末端就不上灵巧手，能用屏幕表情就不做机械脸。
+1&lt;strong&gt;拆场景&lt;/strong&gt; 对象、任务、环境、交互、约束
+2&lt;strong&gt;定能力&lt;/strong&gt; 必须有 / 最好有 / 可以有
+3&lt;strong&gt;定形态与尺度&lt;/strong&gt; 轮式、双足、轮足与目标高度
+4&lt;strong&gt;做减法&lt;/strong&gt; 用替代方案砍掉高成本模块
+!&lt;/p&gt;
+&lt;h3 id="_2"&gt;先记住这一句&lt;/h3&gt;
+&lt;p&gt;每个自由度都要有不可替代的理由。如果一项能力不能显著提升任务成功率、交互质量或品牌价值，就应该从商用配置里删掉，而不是“先加上再说”。
+Step 01 · Scenario Inputs&lt;/p&gt;
+&lt;h2 id="8-1"&gt;先拆 8 个场景输入，再定 1 个高度约束&lt;/h2&gt;
+&lt;p&gt;不要用“教育行业”“服务行业”这种标签做选型。场景是一组可验证的任务、环境和约束条件；高度则是机器人或机器狗最容易被低估的体验变量。
+8 个场景问题 + 1 个高度约束
+Height Constraint · 体型尺度 &lt;strong&gt;目标站立高度&lt;/strong&gt;
+&lt;strong&gt;145&lt;/strong&gt; cm
+30cm 迷你90cm 儿童尺度120cm 台面服务190cm 人形尺度
+&lt;strong&gt;测量口径：&lt;/strong&gt; 正常站立时最高点，不含伸展手臂。机器狗建议同时标注肩高和头部/传感器最高点，避免用“身高”混淆。
+成人服务尺度 推荐 130–160 cm
+这个高度更容易与成人平视，适合迎宾、导览和柜台服务；但重心、成本和跌倒风险也会上升。
+&lt;strong&gt;场景画像&lt;/strong&gt; 选中左侧场景后自动更新
+Step 02 · Capability Configurator&lt;/p&gt;
+&lt;h2 id="_3"&gt;九项能力，逐项做减法&lt;/h2&gt;
+&lt;p&gt;每张卡片先给判断标准，再给当前场景建议。你可以继续手动微调，推荐结论会实时重算。
+当前：展厅导览 / 迎宾&lt;/p&gt;
+&lt;h3 id="_4"&gt;这一单最该盯住的风险&lt;/h3&gt;
+&lt;p&gt;Step 03 · Scenario Matrix&lt;/p&gt;
+&lt;h2 id="_5"&gt;典型场景组合对照&lt;/h2&gt;
+&lt;p&gt;先看行业默认答案，再用九项能力卡做微调。点击场景名可直接载入上方配置。
+红=必选 · 蓝=推荐 · 黄=可选 · 灰=不建议&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;场景&lt;/th&gt;
+&lt;th&gt;底盘形态&lt;/th&gt;
+&lt;th&gt;推荐高度&lt;/th&gt;
+&lt;th&gt;头部转动&lt;/th&gt;
+&lt;th&gt;眼睛/嘴巴&lt;/th&gt;
+&lt;th&gt;在线 LLM&lt;/th&gt;
+&lt;th&gt;大屏&lt;/th&gt;
+&lt;th&gt;灵巧手&lt;/th&gt;
+&lt;th&gt;旋转/升降&lt;/th&gt;
+&lt;th&gt;跳舞&lt;/th&gt;
+&lt;th&gt;结论&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Recommendation / 推荐组合
+轮式优先
+Step 04 · Scoring &amp;amp; Rollout&lt;/p&gt;
+&lt;h2 id="_6"&gt;用评分法把争议变成共识&lt;/h2&gt;
+&lt;p&gt;不要用“客户想要”做唯一依据。把必要性、频率、成本和风险放在同一张表里，才能砍掉伪需求。
+可落地 · 可复盘 · 可验收&lt;/p&gt;
+&lt;h3 id="_7"&gt;模块优先级公式&lt;/h3&gt;
+&lt;p&gt;只有“任务必要性高、频率高、替代方案差”的模块，才进入必配清单。
+优先级 =
+任务必要性 × 使用频率
+÷（成本 + 重量功耗 + 安全风险 + 维护复杂度）&lt;/p&gt;
+&lt;h3 id="_8"&gt;每个模块先问四个问题&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;01 任务&lt;/strong&gt; 没有它，核心任务还能完成吗？
+&lt;strong&gt;02 替代&lt;/strong&gt; 有没有更便宜、更可靠的替代方案？
+&lt;strong&gt;03 频率&lt;/strong&gt; 使用频率有多高？
+&lt;strong&gt;04 风险&lt;/strong&gt; 失效后的安全后果和维护成本有多大？
+✓
+先做 MVP：轮式底盘 + 头转 + 表情屏 + 语音交互 + 简单夹爪，通常能覆盖大多数室内服务场景。
+01&lt;strong&gt;需求调研&lt;/strong&gt; 任务清单、指标、环境地图、用户旅程
+02&lt;strong&gt;必要性评分&lt;/strong&gt; 必须有、最好有、可以有；频率、成本、风险
+03&lt;strong&gt;原型 A/B&lt;/strong&gt; 固定头 vs 转头；大屏 vs 平板；轮式 vs 双足
+04&lt;strong&gt;模块化预留&lt;/strong&gt; 电源、通信、安装点和安全策略统一
+05&lt;strong&gt;验收复盘&lt;/strong&gt; 任务成功率、时间、MTBF、体验、安全、成本
+!&lt;/p&gt;
+&lt;h3 id="_9"&gt;不要为“像人”买单&lt;/h3&gt;
+&lt;p&gt;灵巧手、双足、跳舞都是高风险高成本项。只有场景明确需要、且有运营和安全方案时再上；否则它们会变成演示很热闹、商用很脆弱的配置。
+Appendix · Glossary&lt;/p&gt;
+&lt;h2 id="_10"&gt;术语表&lt;/h2&gt;
+&lt;p&gt;页面中带虚线下划线的术语均可悬停、聚焦或点击查看解释。这里只列出页面真正出现的术语。
+机器人场景选型决策台 · 单文件交互版 · v1.0 · 2026-11-24 决策原则：先任务，后形态；先减法，后加法。&lt;/p&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/><category term="方法论"/><category term="复盘"/></entry><entry><title>二手机器人/机器狗回收验货流程（2026-11-09）</title><link href="https://shaohaiyang.github.io/articles/20261109-er-shou-ji-qi-ren-ji-qi-gou-hui-shou-yan-huo-liu-cheng.html" rel="alternate"/><published>2026-11-09T12:00:00+08:00</published><updated>2026-12-19T09:40:49.649045+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-11-09:/articles/20261109-er-shou-ji-qi-ren-ji-qi-gou-hui-shou-yan-huo-liu-cheng.html</id><summary type="html">&lt;p&gt;整理日期：2026-11-09 适用：人形机器人 / 四足机器人 版本：V1.0 二手机器人 / 机器狗回收验货流程 目录 一、四款产品基础档案 1. yushu G1 2. yushu Go2-W 3. zhiyuan机器人 灵犀 X2 4. zhiyuan kuotuo D1 系列四足机器人 二、二手回收总流程 第0步：先定交易结构 第1步：资料…&lt;/p&gt;</summary><content type="html">&lt;p&gt;整理日期：2026-11-09 适用：人形机器人 / 四足机器人 版本：V1.0&lt;/p&gt;
+&lt;h1 id="_1"&gt;二手机器人 / 机器狗回收验货流程&lt;/h1&gt;
+&lt;p&gt;目录
+  * 一、四款产品基础档案
+    * 1. yushu G1
+    * 2. yushu Go2-W
+    * 3. zhiyuan机器人 灵犀 X2
+    * 4. zhiyuan kuotuo D1 系列四足机器人
+  * 二、二手回收总流程
+    * 第0步：先定交易结构
+    * 第1步：资料预审（不到现场也能先淘汰一半）
+    * 第2步：远程视频初检
+    * 第3步：现场身份与权属核验
+    * 第4步：静态外观与结构检查
+    * 第5步：通电自检与软件检查
+    * 第6步：运动、负载与热管理测试
+    * 第7步：电池专项检测
+    * 第8步：传感器与标定检查
+    * 第9步：拆检与关键部件核验
+    * 第10步：估值与议价
+    * 第11步：合同与交付
+  * 三、一票否决清单
+  * 四、四款机型专项速查
+  * 五、验机工具清单：作用与使用场景
+  * 六、工具与验机环节对应表
+  * 七、金属探伤仪专项使用说明
+    * 1. 常见探伤方式
+    * 2. 标准操作步骤
+    * 3. 判读原则
+    * 4. 建议
+  * 八、最终建议&lt;/p&gt;
+&lt;p&gt;💡 提示：把鼠标移到带蓝色虚线的英文缩写上，会显示中文解释；手机上可轻点术语查看。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;缩写/术语&lt;/th&gt;
+&lt;th&gt;英文全称&lt;/th&gt;
+&lt;th&gt;中文解释&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;DOF&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Degree of Freedom&lt;/td&gt;
+&lt;td&gt;自由度，机器人关节可独立运动的维度数量&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;EDU&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Education / Developer Edition&lt;/td&gt;
+&lt;td&gt;教育/开发版，厂商常用的可二次开发版本命名&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;SDK&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Software Development Kit&lt;/td&gt;
+&lt;td&gt;软件开发工具包，用于调用机器人接口和开发应用&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;yushu SDK2&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;yushu Software Development Kit 2&lt;/td&gt;
+&lt;td&gt;yushu第二代机器人软件开发工具包&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;ROS&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Robot Operating System&lt;/td&gt;
+&lt;td&gt;机器人操作系统，机器人软件与算法开发框架&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;ROS2&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Robot Operating System 2&lt;/td&gt;
+&lt;td&gt;第二代机器人操作系统&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;SN&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Serial Number&lt;/td&gt;
+&lt;td&gt;设备序列号，用于核对出厂信息、维修记录和权属&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;BMS&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Battery Management System&lt;/td&gt;
+&lt;td&gt;电池管理系统，负责电池保护、均衡和状态监测&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;IMU&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Inertial Measurement Unit&lt;/td&gt;
+&lt;td&gt;惯性测量单元，测量加速度和角速度&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;CPU&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Central Processing Unit&lt;/td&gt;
+&lt;td&gt;中央处理器&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;AI&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Artificial Intelligence&lt;/td&gt;
+&lt;td&gt;人工智能&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;APP&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Application&lt;/td&gt;
+&lt;td&gt;应用程序，通常指手机或平板控制软件&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;IP67&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Ingress Protection 67&lt;/td&gt;
+&lt;td&gt;防护等级：6级防尘，7级短时浸水防护&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;RGB-D&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Red-Green-Blue + Depth&lt;/td&gt;
+&lt;td&gt;彩色图像加深度图像的相机方案&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;3D LiDAR&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Three-Dimensional Light Detection and Ranging&lt;/td&gt;
+&lt;td&gt;三维激光雷达&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;LiDAR&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Light Detection and Ranging&lt;/td&gt;
+&lt;td&gt;激光雷达，通过激光测距感知环境&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;TOF&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Time of Flight&lt;/td&gt;
+&lt;td&gt;飞行时间测距，通过光飞行时间获取距离&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;ToF&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Time of Flight&lt;/td&gt;
+&lt;td&gt;飞行时间测距，通过光飞行时间获取距离&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;PMSM&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Permanent Magnet Synchronous Motor&lt;/td&gt;
+&lt;td&gt;永磁同步电机&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;OTA&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Over-the-Air&lt;/td&gt;
+&lt;td&gt;远程固件升级&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;SLAM&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Simultaneous Localization and Mapping&lt;/td&gt;
+&lt;td&gt;同步定位与建图&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;VLA&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Vision-Language-Action&lt;/td&gt;
+&lt;td&gt;视觉-语言-动作模型&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;MTBF&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Mean Time Between Failures&lt;/td&gt;
+&lt;td&gt;平均无故障时间&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;ESD&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Electrostatic Discharge&lt;/td&gt;
+&lt;td&gt;静电放电，机器人电子件的防静电要求&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;CT&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Computed Tomography&lt;/td&gt;
+&lt;td&gt;计算机断层扫描，用于工业无损检测&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;TOPS&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Tera Operations Per Second&lt;/td&gt;
+&lt;td&gt;每秒万亿次操作，衡量AI算力&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;USB&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Universal Serial Bus&lt;/td&gt;
+&lt;td&gt;通用串行总线&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;UART&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Universal Asynchronous Receiver/Transmitter&lt;/td&gt;
+&lt;td&gt;通用异步收发器，一种串行通信接口&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;SBUS&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Serial Bus&lt;/td&gt;
+&lt;td&gt;一种遥控接收机串行总线协议&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;UWB&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Ultra-Wideband&lt;/td&gt;
+&lt;td&gt;超宽带定位技术&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;GPS&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Global Positioning System&lt;/td&gt;
+&lt;td&gt;全球定位系统&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;WiFi&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Wireless Fidelity&lt;/td&gt;
+&lt;td&gt;无线局域网技术&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Wi-Fi&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Wireless Fidelity&lt;/td&gt;
+&lt;td&gt;无线局域网技术&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;4G&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;4th Generation Mobile Communication&lt;/td&gt;
+&lt;td&gt;第四代移动通信&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;5G&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;5th Generation Mobile Communication&lt;/td&gt;
+&lt;td&gt;第五代移动通信&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Orin NX&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;NVIDIA Jetson Orin NX&lt;/td&gt;
+&lt;td&gt;英伟达Orin NX边缘AI计算模组&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Orin&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;NVIDIA Jetson Orin&lt;/td&gt;
+&lt;td&gt;英伟达边缘AI计算平台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;NX&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;NVIDIA Jetson Orin NX&lt;/td&gt;
+&lt;td&gt;英伟达Orin NX边缘计算模组&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;RealSense&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Intel RealSense&lt;/td&gt;
+&lt;td&gt;英特尔深度相机系列&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;D435i&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Intel RealSense D435i&lt;/td&gt;
+&lt;td&gt;英特尔RealSense D435i深度相机型号&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;AIMA&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;AgiBot AIMA Open Platform&lt;/td&gt;
+&lt;td&gt;zhiyuanAIMA开放平台，面向具身智能开发与生态合作&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;AGIQUAD&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;AgiBot Quadruped App/Platform&lt;/td&gt;
+&lt;td&gt;zhiyuan四足机器人控制与管理App/平台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Xyber-Edge&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Xyber Edge Controller&lt;/td&gt;
+&lt;td&gt;zhiyuan灵犀X2的小脑控制器/运动控制计算单元&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Xyber-DCU&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Xyber Domain Control Unit&lt;/td&gt;
+&lt;td&gt;zhiyuan灵犀X2的域控制器/中央计算与控制单元&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;PowerFlow&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;PowerFlow Joint Module&lt;/td&gt;
+&lt;td&gt;zhiyuan自研关节模组/关节动力平台&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;blockquote&gt;
+&lt;p&gt;适用对象：yushu G1、yushu Go2-W、zhiyuan灵犀 X2、zhiyuan kuotuo D1 系列。
+说明：下文“发布时间”指产品公开发布/量产上市时间，不等于某台设备的实际出厂日期。单台出厂日期必须通过铭牌、SN、原厂后台、主板日期码、电池日期码、发票和出库单交叉核验。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id="_2"&gt;一、四款产品基础档案&lt;/h2&gt;
+&lt;h3 id="1-yushu-g1"&gt;1. yushu G1&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;信息&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;厂商&lt;/td&gt;
+&lt;td&gt;yushu科技 yushu&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;首次发布&lt;/td&gt;
+&lt;td&gt;2024年5月13日&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;产品定位&lt;/td&gt;
+&lt;td&gt;小型/中尺寸通用人形机器人，科研教育、运动控制、开发者平台、展示&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;主要版本&lt;/td&gt;
+&lt;td&gt;G1 基础版、G1 EDU 开发版；后续还有 G1+、G1-D 等衍生型号&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;公开起售价&lt;/td&gt;
+&lt;td&gt;约9.9万元起；G1 EDU 价格更高&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;整机尺寸&lt;/td&gt;
+&lt;td&gt;站立约1320×450×200mm；折叠约690×450×300mm&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;重量&lt;/td&gt;
+&lt;td&gt;约35kg（含电池）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;自由度&lt;/td&gt;
+&lt;td&gt;基础版23 DOF；EDU版23–43 DOF&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;关节布局&lt;/td&gt;
+&lt;td&gt;单腿6 DOF、单臂5 DOF、腰部1 DOF；EDU可选额外腰部自由度&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;手部&lt;/td&gt;
+&lt;td&gt;基础版无手；EDU可选三指灵巧手7主动DOF+2腕部DOF，可选触觉传感器阵列&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;关节电机&lt;/td&gt;
+&lt;td&gt;低惯量高速内转子永磁同步电机&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;减速器/传动&lt;/td&gt;
+&lt;td&gt;关节集成减速器；官方未公开具体减速器品牌/型号&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;编码器&lt;/td&gt;
+&lt;td&gt;双编码器&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;驱动器&lt;/td&gt;
+&lt;td&gt;自研一体化关节驱动&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;膝关节最大扭矩&lt;/td&gt;
+&lt;td&gt;基础版90N·m；EDU版120N·m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;手臂负载&lt;/td&gt;
+&lt;td&gt;基础版约2kg；EDU版约3kg&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池&lt;/td&gt;
+&lt;td&gt;9000mAh智能电池，约2小时续航&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;本地算力&lt;/td&gt;
+&lt;td&gt;8核高性能CPU；EDU可选Orin等高算力模块&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;感知&lt;/td&gt;
+&lt;td&gt;深度相机+3D激光雷达、4麦克风阵列、5W扬声器&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;通信&lt;/td&gt;
+&lt;td&gt;WiFi 6、蓝牙5.2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;二次开发&lt;/td&gt;
+&lt;td&gt;基础版不开放；EDU支持二次开发，yushu SDK2/ROS/ROS2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;官方质保&lt;/td&gt;
+&lt;td&gt;基础版8个月；EDU版18个月（以官方保修条款为准）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;二手验货重点：&lt;/strong&gt;
+  * 必须确认是G1基础版还是G1 EDU。两者自由度、算力、SDK开放、质保期和残值差异巨大。
+  * 核对实际DOF数量：23还是43；有无灵巧手、腕部额外DOF、触觉传感器。
+  * 核对EDU高算力模块是否在原机配置内，是否被拆换。
+  * 重点检查膝关节、髋关节、踝关节、腰部关节和灵巧手。
+  * 检查3D激光雷达和深度相机是否原装、是否校准、镜面有无划伤。
+  * 检查电池仓、电池接口、充电器和BMS信息。
+  * 确认yushu账号是否解绑、SDK授权和固件升级权限是否可转移。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="2-yushu-go2-w"&gt;2. yushu Go2-W&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;信息&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;厂商&lt;/td&gt;
+&lt;td&gt;yushu科技 yushu&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;产品类型&lt;/td&gt;
+&lt;td&gt;轮足式四足机器人&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;公开销售/渠道铺货&lt;/td&gt;
+&lt;td&gt;约2025年上半年起；不同渠道上市时间不完全一致，单台以SN和铭牌为准&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;主要版本&lt;/td&gt;
+&lt;td&gt;标准版、智能版、激光智能版、EDU开发版等&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;整机尺寸&lt;/td&gt;
+&lt;td&gt;站立约700×430×500mm&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;重量&lt;/td&gt;
+&lt;td&gt;约18kg（含电池）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;关节&lt;/td&gt;
+&lt;td&gt;16个铝合金精密关节电机&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;最大关节扭矩&lt;/td&gt;
+&lt;td&gt;约45N·m（以最大关节计）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;负载&lt;/td&gt;
+&lt;td&gt;约8kg，最大约12kg&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;速度&lt;/td&gt;
+&lt;td&gt;0–2.5m/s&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;越障&lt;/td&gt;
+&lt;td&gt;最大攀爬落差约70cm，最大爬坡约35°&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;轮胎&lt;/td&gt;
+&lt;td&gt;7英寸充气轮胎，轮毂电机&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池&lt;/td&gt;
+&lt;td&gt;15000mAh长续航电池&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;续航&lt;/td&gt;
+&lt;td&gt;约1.5–3小时&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;本地算力&lt;/td&gt;
+&lt;td&gt;8核高性能CPU；可选Orin NX拓展坞（约40 TOPS级）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;感知&lt;/td&gt;
+&lt;td&gt;超广角3D激光雷达、高清广角相机；部分版本带RealSense D435i深度相机&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;通信&lt;/td&gt;
+&lt;td&gt;WiFi 6、4G、蓝牙&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;二次开发&lt;/td&gt;
+&lt;td&gt;支持，提供SDK/ROS接口&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;官方质保&lt;/td&gt;
+&lt;td&gt;12个月（以官方保修条款为准）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;二手验货重点：&lt;/strong&gt;
+  * 确认具体版本：标准版、智能版、激光智能版还是EDU版；不同版本传感器和算力差异大。
+  * 轮毂电机是核心：检查四个轮毂电机是否异响、发热、进水、线束破损。
+  * 检查7英寸充气轮胎磨损、鼓包、漏气、轮毂变形。
+  * 检查16个关节的间隙、异响、回零和限位。
+  * 检查3D激光雷达、深度相机、广角相机是否原装和校准正常。
+  * 检查15000mAh电池循环次数、压差、鼓包和续航。
+  * 检查机身是否进水、泥沙、腐蚀，尤其是轮毂和关节密封处。
+  * 确认是否带Orin NX拓展坞、机械臂、充电底座等选配。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="3-zhiyuan-x2"&gt;3. zhiyuan机器人 灵犀 X2&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;信息&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;厂商&lt;/td&gt;
+&lt;td&gt;zhiyuan机器人 AgiBot&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;首次发布&lt;/td&gt;
+&lt;td&gt;2025年3月11日&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;量产供应&lt;/td&gt;
+&lt;td&gt;约2025年8月底开始陆续供应&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2026焕新版&lt;/td&gt;
+&lt;td&gt;2026年11月6日发布&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;产品定位&lt;/td&gt;
+&lt;td&gt;双足人形机器人，交互服务、文娱商演、展馆文旅、导览导购、科研&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;主要版本&lt;/td&gt;
+&lt;td&gt;青春版、探索版、旗舰版；2026焕新版分青春焕新版、旗舰焕新版&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;自由度&lt;/td&gt;
+&lt;td&gt;初代约28 DOF；焕新版青春版30 DOF、旗舰版31个本体DOF；配灵巧手后最高约47 DOF&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;关节方案&lt;/td&gt;
+&lt;td&gt;PowerFlow准直驱关节；行星减速器、双编码器、自研矢量控制驱动器；具体供应商未公开&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;膝关节峰值扭矩&lt;/td&gt;
+&lt;td&gt;焕新版约120N·m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池&lt;/td&gt;
+&lt;td&gt;焕新版约500Wh；约2小时续航（0.5m/s连续行走）；充电约1.5小时&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;本地算力&lt;/td&gt;
+&lt;td&gt;公开资料提及Xyber-Edge小脑控制器、Xyber-DCU域控制器；不同版本算力配置不同&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;感知&lt;/td&gt;
+&lt;td&gt;RGB-D相机、3D激光雷达、麦克风阵列、头部触摸传感器等&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;手部&lt;/td&gt;
+&lt;td&gt;可选灵巧手；公开资料提及12主动+5被动DOF灵巧手及基于视觉的指尖传感器&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;二次开发&lt;/td&gt;
+&lt;td&gt;支持AgiBot Go、灵创平台、AIMA开放平台等；具体账号和授权需确认&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;参考价格&lt;/td&gt;
+&lt;td&gt;不同版本和批次差异大，青春版公开价约9.8万–16.8万元，旗舰版更高&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;二手验货重点：&lt;/strong&gt;
+  * 必须区分2025年初代和2026焕新版；DOF、电池、关节扭矩和软件版本不同。
+  * 核对本体DOF：28、30、31，以及是否带灵巧手、头部2 DOF。
+  * 检查双足髋、膝、踝关节，尤其是膝关节和谐波/行星减速器。
+  * 检查500Wh或早期电池版本的循环次数、压差、鼓包和续航。
+  * 检查RGB-D相机、3D激光雷达、麦克风、头部触摸传感器。
+  * 检查灵巧手手指、指尖传感器、腕部关节和驱动内置结构。
+  * 确认AgiBot账号、灵创平台素材、AIMA开发者权限、SDK和固件授权能否转移。
+  * 确认是否有原厂维修记录、关节更换记录和摔机记录。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="4-zhiyuan-kuotuo-d1"&gt;4. zhiyuan kuotuo D1 系列四足机器人&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;以下按“zhiyuan kuotuo D1 系列四足机器人”理解。若你指的是yushu D1-T 机械臂或其他品牌 D1，需要重新核对型号。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;信息&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;厂商&lt;/td&gt;
+&lt;td&gt;zhiyuan机器人 AgiBot / zhiyuan kuotuo&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Ultra 上线&lt;/td&gt;
+&lt;td&gt;2025年7月23日&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 系列发布&lt;/td&gt;
+&lt;td&gt;2025年8月18日，包含 D1 Pro、D1 Edu、D1 Ultra&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;后续型号&lt;/td&gt;
+&lt;td&gt;D1 Max、D1 MaxPro 等；2026年3月发布 D1 Max&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;产品定位&lt;/td&gt;
+&lt;td&gt;D1 Pro偏文娱商演/教育科研，D1 Edu偏教育科研，D1 Ultra偏行业特种，D1 Max偏重载行业&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;代表型号 D1 Edu&lt;/td&gt;
+&lt;td&gt;站立约635×360×420mm，重约15.5kg&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Edu 负载&lt;/td&gt;
+&lt;td&gt;约8kg&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Edu 速度&lt;/td&gt;
+&lt;td&gt;约3.5m/s&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Edu 关节扭矩&lt;/td&gt;
+&lt;td&gt;最大约48N·m&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Edu 续航&lt;/td&gt;
+&lt;td&gt;约1–2小时&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Edu 电池&lt;/td&gt;
+&lt;td&gt;43.2V，标称5Ah/额定4.6Ah&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Edu 算力&lt;/td&gt;
+&lt;td&gt;8核高性能CPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Edu 感知&lt;/td&gt;
+&lt;td&gt;IMU；接口含以太网、USB、电源、SBUS、UART&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Edu 参考价&lt;/td&gt;
+&lt;td&gt;约3.6万元级（渠道参考，实际以合同为准）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Ultra&lt;/td&gt;
+&lt;td&gt;行业级小型四足，最大负载约8kg，负载续航约1小时，空载约6km&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D1 Max&lt;/td&gt;
+&lt;td&gt;2026年发布，30kg载重、30km续航、IP67、最高约8m/s&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;二手验货重点：&lt;/strong&gt;
+  * 首先确认具体型号是D1 Pro、D1 Edu、D1 Ultra还是D1 Max。不同型号的价格、负载、续航和防护等级差异极大。
+  * 检查四条腿的髋、膝、踝关节电机、减速器和编码器。
+  * 检查IMU、足端力估计、关节限位和自动标定功能。
+  * 检查电池仓、电池接口、充电器、BMS和循环次数。
+  * 检查机身框架、足端脚垫、腿部连杆、线束和接头。
+  * 检查是否进水、进沙、摔伤、拆修、换过电机或减速器。
+  * 确认AGIQUAD Go账号、固件版本、开发者权限和SDK是否可转移。
+  * 对D1 Max还要检查IP67密封、重载结构和散热系统。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="_3"&gt;二、二手回收总流程&lt;/h2&gt;
+&lt;h3 id="0"&gt;第0步：先定交易结构&lt;/h3&gt;
+&lt;p&gt;先确认交易是以下哪一种：
+  * 企业闲置资产买断
+  * 样机/展示机转让
+  * 客户退回/退货机
+  * 抵债资产
+  * 工程残值/拆机件
+  * 融资租赁未结清设备
+  * 寄售/代卖
+  * 租赁公司退役机&lt;/p&gt;
+&lt;p&gt;不同来源的风险等级不同：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;来源&lt;/th&gt;
+&lt;th&gt;主要风险&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;公司闲置&lt;/td&gt;
+&lt;td&gt;可能有隐形故障、缺少配件、无原厂维保&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;样机/展示机&lt;/td&gt;
+&lt;td&gt;外观磨损、长时间通电、关节累计时长久&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;客户退回&lt;/td&gt;
+&lt;td&gt;可能是故障机、摔机、进水机或软件锁机&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;抵债资产&lt;/td&gt;
+&lt;td&gt;权属复杂，可能有抵押、查封、租赁未结清&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;工程残值&lt;/td&gt;
+&lt;td&gt;缺件、拆修、结构损伤，可能无法整机恢复&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;融资租赁&lt;/td&gt;
+&lt;td&gt;产权可能不属于卖家，未结清会被收回&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;租赁退役机&lt;/td&gt;
+&lt;td&gt;使用强度高、电池衰减严重、外观差&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h3 id="1"&gt;第1步：资料预审（不到现场也能先淘汰一半）&lt;/h3&gt;
+&lt;p&gt;要求卖方提供：
+  * 采购合同
+  * 发票
+  * 出库单/送货单
+  * 付款凭证
+  * 固定资产编号
+  * 机身铭牌照片
+  * SN序列号照片
+  * 原厂系统截图/后台信息
+  * 维修记录
+  * 电池循环次数截图
+  * 固件版本截图
+  * 账号绑定状态截图
+  * 抵押/融资租赁查询结果
+  * 质保剩余证明
+  * 软件授权/SDK许可证明
+  * 设备来源说明和所有权承诺函&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;重点核查：&lt;/strong&gt;
+  * 卖方是否就是合同买方或合法所有权人。
+  * 是否存在融资租赁、抵押、查封、分期未结清。
+  * 是否为租赁机、测试机、返修机、事故机。
+  * 是否缺少充电器、电池、遥控器、手柄、线束、标定板、包装箱。
+  * 是否有软件账号绑定、SDK授权、激活码、云平台权限。
+  * 原厂质保是否可转移，很多厂商不支持二手过户。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="2"&gt;第2步：远程视频初检&lt;/h3&gt;
+&lt;p&gt;要求卖方在视频中完成：
+  * 展示机身铭牌和SN
+  * 开机进入系统
+  * 展示固件版本和自检页面
+  * 逐个关节运动
+  * 展示电池信息和循环次数
+  * 展示充电过程
+  * 展示遥控器/APP连接
+  * 展示传感器画面
+  * 展示运行日志/错误日志
+  * 展示维修痕迹和外观细节&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;远程初检通过后再安排现场验机，避免无效差旅。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="3"&gt;第3步：现场身份与权属核验&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;核对铭牌、SN、合同、发票、出库单是否一致。&lt;/li&gt;
+&lt;li&gt;核对后台系统SN与机身SN是否一致。&lt;/li&gt;
+&lt;li&gt;拍摄铭牌、SN、主板、电池、电机、减速器、相机、雷达等关键部件照片。&lt;/li&gt;
+&lt;li&gt;要求卖方出具无抵押、无租赁、无查封、无盗抢、无纠纷承诺。&lt;/li&gt;
+&lt;li&gt;如为融资租赁设备，必须取得租赁公司结清证明和所有权转移文件。&lt;/li&gt;
+&lt;li&gt;通过原厂/授权服务商查询：&lt;/li&gt;
+&lt;li&gt;出厂日期&lt;/li&gt;
+&lt;li&gt;出厂配置&lt;/li&gt;
+&lt;li&gt;维修记录&lt;/li&gt;
+&lt;li&gt;是否召回&lt;/li&gt;
+&lt;li&gt;是否有锁机记录&lt;/li&gt;
+&lt;li&gt;是否已激活/绑定&lt;/li&gt;
+&lt;li&gt;质保剩余&lt;/li&gt;
+&lt;li&gt;若原厂不提供查询，至少核对主板日期码、电池生产日期、电机批次码、线束标签和固件构建日期。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id="4"&gt;第4步：静态外观与结构检查&lt;/h3&gt;
+&lt;h4 id="_4"&gt;通用检查&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;外壳裂纹、变形、掉漆、补漆、胶水修补。&lt;/li&gt;
+&lt;li&gt;螺丝是否拆卸过，螺纹是否滑牙。&lt;/li&gt;
+&lt;li&gt;结构件是否弯曲、焊接修复、裂纹。&lt;/li&gt;
+&lt;li&gt;关节是否有漏油、锈蚀、粉尘堆积。&lt;/li&gt;
+&lt;li&gt;线束是否破皮、改线、接头氧化、扎带异常。&lt;/li&gt;
+&lt;li&gt;散热风扇、风道、滤网是否堵塞。&lt;/li&gt;
+&lt;li&gt;充电口、USB、网口、调试口是否损坏。&lt;/li&gt;
+&lt;li&gt;传感器镜面是否有划痕、裂纹、污染。&lt;/li&gt;
+&lt;li&gt;足端/脚垫/轮胎磨损情况。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="_5"&gt;重点：减速器与关节&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;手动缓慢转动关节，感受是否有卡滞、异响、间隙。&lt;/li&gt;
+&lt;li&gt;检查谐波减速器回差，必要时用百分表/角度仪测量。&lt;/li&gt;
+&lt;li&gt;检查关节电机三相电阻是否平衡。&lt;/li&gt;
+&lt;li&gt;检查编码器是否报错、零位是否漂移。&lt;/li&gt;
+&lt;li&gt;检查关节温度传感器是否正常。&lt;/li&gt;
+&lt;li&gt;检查关节制动器是否可靠。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id="5"&gt;第5步：通电自检与软件检查&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;开机是否正常，启动时间是否过长。&lt;/li&gt;
+&lt;li&gt;自检是否全部通过。&lt;/li&gt;
+&lt;li&gt;是否有历史错误码、故障码、保护记录。&lt;/li&gt;
+&lt;li&gt;固件版本是否为官方版本，是否被改过。&lt;/li&gt;
+&lt;li&gt;是否有越狱、第三方固件、非官方补丁。&lt;/li&gt;
+&lt;li&gt;所有关节是否可手动/自动回零。&lt;/li&gt;
+&lt;li&gt;急停按钮是否有效。&lt;/li&gt;
+&lt;li&gt;遥控器、APP、Wi-Fi、4G、蓝牙是否正常。&lt;/li&gt;
+&lt;li&gt;账号是否可解绑，是否能恢复出厂设置。&lt;/li&gt;
+&lt;li&gt;SDK/ROS/开发接口是否可用。&lt;/li&gt;
+&lt;li&gt;授权码、激活码、云平台权限是否可转移。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id="6"&gt;第6步：运动、负载与热管理测试&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;行走、转向、后退、蹲起、上下坡、上下楼梯。&lt;/li&gt;
+&lt;li&gt;单腿/单臂极限动作测试。&lt;/li&gt;
+&lt;li&gt;零位精度、重复定位精度。&lt;/li&gt;
+&lt;li&gt;额定负载和短时过载测试。&lt;/li&gt;
+&lt;li&gt;连续运行30–60分钟，观察：&lt;/li&gt;
+&lt;li&gt;关节温度&lt;/li&gt;
+&lt;li&gt;电机电流&lt;/li&gt;
+&lt;li&gt;驱动器温度&lt;/li&gt;
+&lt;li&gt;电池压降&lt;/li&gt;
+&lt;li&gt;异响和振动&lt;/li&gt;
+&lt;li&gt;是否触发过热保护&lt;/li&gt;
+&lt;li&gt;摔倒保护、碰撞检测、急停响应。&lt;/li&gt;
+&lt;li&gt;机器狗重点测试轮毂电机、轮胎、越障和爬坡。&lt;/li&gt;
+&lt;li&gt;人形机器人重点测试髋、膝、踝、腰和手臂关节。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id="7"&gt;第7步：电池专项检测&lt;/h3&gt;
+&lt;p&gt;电池是二手机器人最大的隐形坑之一。
+必须检查：
+  * 电池型号、生产日期、循环次数。
+  * 满电电压、单体压差、内阻。
+  * 充电是否正常，充电器是否原装。
+  * 放电曲线是否正常。
+  * 续航是否达到标称的合理比例。
+  * 是否鼓包、漏液、异味、外壳变形。
+  * BMS是否有过压、欠压、过温、短路历史。
+  * 电池接口是否氧化、烧蚀、松动。
+  * 是否原厂电池，是否拆修过。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;建议：&lt;/strong&gt;
+  * 电池健康度低于80%应明显折价。
+  * 鼓包、漏液、压差大、BMS异常直接一票否决。
+  * 更换原厂电池成本很高，必须提前询价。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="8"&gt;第8步：传感器与标定检查&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;摄像头：画面清晰、无坏点、无遮挡、色彩正常。&lt;/li&gt;
+&lt;li&gt;深度相机：深度图完整、无大面积空洞。&lt;/li&gt;
+&lt;li&gt;激光雷达：点云完整、无噪声、无遮挡。&lt;/li&gt;
+&lt;li&gt;IMU：静止零偏正常、姿态解算稳定。&lt;/li&gt;
+&lt;li&gt;力矩/力觉传感器：零点漂移、量程、响应。&lt;/li&gt;
+&lt;li&gt;触觉传感器：每个触点是否有响应。&lt;/li&gt;
+&lt;li&gt;足端力传感器：站立和行走时数据是否合理。&lt;/li&gt;
+&lt;li&gt;关节编码器：零位、绝对值、增量信号正常。&lt;/li&gt;
+&lt;li&gt;标定：IMU、相机、雷达、手眼标定是否完成。&lt;/li&gt;
+&lt;li&gt;检查ROS/SDK中的传感器话题是否正常发布。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h3 id="9"&gt;第9步：拆检与关键部件核验&lt;/h3&gt;
+&lt;p&gt;在不影响交易的前提下，尽量检查：
+  * 关节电机型号、批次、是否更换。
+  * 减速器品牌、型号、是否原装。
+  * 编码器型号和线束。
+  * 驱动器型号和散热。
+  * 主控板型号、版本、维修痕迹。
+  * 电池包内部/接口（如允许）。
+  * 线束是否改过、破皮、氧化。
+  * 风扇、散热片、导热硅脂状态。
+  * 结构件是否有裂纹、焊接、补强。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;注意：&lt;/strong&gt;
+  * 不建议非专业人员深度拆机，容易造成二次损伤和失去质保。
+  * 可以让原厂/授权服务商做付费检测，出具检测报告。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="10"&gt;第10步：估值与议价&lt;/h3&gt;
+&lt;p&gt;建议使用以下公式：
+&lt;strong&gt;合理回收价 = 新机当前成交价 × 成色系数 × 功能系数 × 电池系数 × 授权/质保系数 − 维修成本 − 风险折价&lt;/strong&gt;
+参考系数：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;因素&lt;/th&gt;
+&lt;th&gt;参考系数&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;成色良好&lt;/td&gt;
+&lt;td&gt;0.80–0.95&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;功能全部正常&lt;/td&gt;
+&lt;td&gt;0.90–1.00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;功能有小问题&lt;/td&gt;
+&lt;td&gt;0.60–0.85&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池健康≥90%&lt;/td&gt;
+&lt;td&gt;0.95–1.00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池健康80–90%&lt;/td&gt;
+&lt;td&gt;0.80–0.95&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池健康&amp;lt;80%&lt;/td&gt;
+&lt;td&gt;0.60–0.80&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无质保&lt;/td&gt;
+&lt;td&gt;0.80–0.90&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无软件授权/SDK&lt;/td&gt;
+&lt;td&gt;0.70–0.90&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;有拆修/换关节&lt;/td&gt;
+&lt;td&gt;0.60–0.85&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;停产/无备件&lt;/td&gt;
+&lt;td&gt;0.50–0.75&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;事故/进水/摔机&lt;/td&gt;
+&lt;td&gt;0.30–0.60 或直接拒收&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;不要只看外观。&lt;/strong&gt; 一台外观很新的机器，如果电池衰减严重、关节累计工时长、减速器磨损、软件无法过户，实际价值可能远低于报价。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="11"&gt;第11步：合同与交付&lt;/h3&gt;
+&lt;p&gt;合同必须写明：
+  * 设备型号、SN、配置清单、附件清单。
+  * 出厂日期、购买日期、使用时长、维修记录。
+  * 权属声明：无抵押、无租赁、无查封、无盗抢、无第三方权利。
+  * 设备来源：闲置/样机/退回/抵债/工程残值。
+  * 硬件状态、功能状态、电池状态。
+  * 软件账号、SDK、授权、云平台权限的转移方式。
+  * 质保剩余及是否可转移。
+  * 验收标准、验收期限和验收方式。
+  * 付款节点：建议 30% 定金 + 60% 验收合格 + 10% 质保尾款。
+  * 隐蔽瑕疵担保期。
+  * 违约责任、退货/回购条款。
+  * 数据清除和隐私合规条款。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;交付时：&lt;/strong&gt;
+  * 双方共同签署《设备验收单》。
+  * 拍摄完整的开机、自检、关节运动、传感器、电池和SDK测试视频。
+  * 交接账号、密码、授权码、SDK、说明书、光盘/U盘、充电器、电池、包装箱。
+  * 完成账号解绑和转移，修改密码。
+  * 清除原用户数据，确认无云端绑定残留。
+  * 保留所有聊天记录、合同、付款凭证和验收视频。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="_6"&gt;三、一票否决清单&lt;/h2&gt;
+&lt;p&gt;出现以下情况，建议直接拒收或大幅折价：
+  * 无SN、SN被磨掉、SN与铭牌/后台/合同不一致。
+  * 无法证明合法所有权。
+  * 存在抵押、融资租赁未结清、查封、盗抢记录。
+  * 原厂锁机、账号无法解绑、软件授权无法转移。
+  * 电池鼓包、漏液、压差大、BMS异常。
+  * 机身结构裂纹、严重变形、进水、火烧、腐蚀。
+  * 关节卡死、异响严重、回差过大、编码器故障。
+  * 减速器更换过且无维修记录。
+  * 主控板/驱动器拆修或非原装。
+  * 自检存在关键错误码。
+  * 传感器大面积损坏或无法标定。
+  * 卖家拒绝提供SN核验、维修记录或权属承诺。
+  * 卖家拒绝现场测试、拒绝拆检合理部位、拒绝签验收单。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="_7"&gt;四、四款机型专项速查&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;检查项&lt;/th&gt;
+&lt;th&gt;G1&lt;/th&gt;
+&lt;th&gt;Go2-W&lt;/th&gt;
+&lt;th&gt;灵犀 X2&lt;/th&gt;
+&lt;th&gt;D1 系列&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;版本识别&lt;/td&gt;
+&lt;td&gt;基础版/EDU、23/43 DOF&lt;/td&gt;
+&lt;td&gt;标准/智能/激光/EDU&lt;/td&gt;
+&lt;td&gt;初代/焕新版、28/30/31/47 DOF&lt;/td&gt;
+&lt;td&gt;Pro/Edu/Ultra/Max&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;核心磨损件&lt;/td&gt;
+&lt;td&gt;髋膝踝关节、灵巧手、减速器&lt;/td&gt;
+&lt;td&gt;16个关节、轮毂电机、轮胎&lt;/td&gt;
+&lt;td&gt;髋膝踝、灵巧手、减速器&lt;/td&gt;
+&lt;td&gt;四腿关节、电机、减速器、足端&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池&lt;/td&gt;
+&lt;td&gt;9000mAh，约2h&lt;/td&gt;
+&lt;td&gt;15000mAh，1.5–3h&lt;/td&gt;
+&lt;td&gt;早期大电池/焕新版500Wh&lt;/td&gt;
+&lt;td&gt;D1 Edu约43.2V 5Ah，1–2h&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;感知&lt;/td&gt;
+&lt;td&gt;深度相机+3D激光雷达&lt;/td&gt;
+&lt;td&gt;3D激光雷达+广角/深度相机&lt;/td&gt;
+&lt;td&gt;RGB-D+3D激光雷达+麦克风+触摸&lt;/td&gt;
+&lt;td&gt;IMU为主，按版本配视觉/雷达&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;算力&lt;/td&gt;
+&lt;td&gt;8核CPU；EDU可选Orin&lt;/td&gt;
+&lt;td&gt;8核CPU；可选Orin NX&lt;/td&gt;
+&lt;td&gt;Xyber-Edge/DCU，版本差异&lt;/td&gt;
+&lt;td&gt;8核CPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;软件&lt;/td&gt;
+&lt;td&gt;yushu SDK2/ROS&lt;/td&gt;
+&lt;td&gt;SDK/ROS&lt;/td&gt;
+&lt;td&gt;AgiBot Go/灵创/AIMA&lt;/td&gt;
+&lt;td&gt;AGIQUAD Go/SDK&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;质保&lt;/td&gt;
+&lt;td&gt;基础8个月/EDU 18个月&lt;/td&gt;
+&lt;td&gt;12个月&lt;/td&gt;
+&lt;td&gt;按合同/版本&lt;/td&gt;
+&lt;td&gt;按合同/版本&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;最大风险&lt;/td&gt;
+&lt;td&gt;基础版当EDU卖、缺手/缺算力&lt;/td&gt;
+&lt;td&gt;轮毂电机进水、轮胎磨损、版本混淆&lt;/td&gt;
+&lt;td&gt;初代当焕新版卖、软件账号锁&lt;/td&gt;
+&lt;td&gt;型号混淆、电池衰减、进水&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="_8"&gt;五、验机工具清单：作用与使用场景&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;工具&lt;/th&gt;
+&lt;th&gt;主要作用&lt;/th&gt;
+&lt;th&gt;使用环节/场景&lt;/th&gt;
+&lt;th&gt;关键判读与注意事项&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;笔记本电脑（原厂APP、SDK、ROS环境）&lt;/td&gt;
+&lt;td&gt;读取固件版本、自检结果、历史错误码、运行日志、传感器数据；验证SDK、ROS、云平台和账号权限&lt;/td&gt;
+&lt;td&gt;远程初检、现场通电自检、软件与授权核验、传感器测试、动态测试&lt;/td&gt;
+&lt;td&gt;必须使用官方工具读取；不要只让卖家展示手机截图；保存原始日志和录屏&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;网线、USB线、调试线、Type-C线&lt;/td&gt;
+&lt;td&gt;连接控制器、主控板、传感器、调试口；导出日志、更新/读取配置&lt;/td&gt;
+&lt;td&gt;通电自检、软件检查、传感器联调、日志导出&lt;/td&gt;
+&lt;td&gt;确认接口定义和针脚，避免误插；优先使用原厂线缆&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;万用表&lt;/td&gt;
+&lt;td&gt;测电压、电阻、通断、保险丝、电池输出、充电器输出、电机三相电阻、接地连续性&lt;/td&gt;
+&lt;td&gt;静态电气检查、电池初检、充电检查、线束检查、故障定位&lt;/td&gt;
+&lt;td&gt;测电机三相电阻前断开驱动器；阻值严重不平衡要警惕电机/线束问题&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;钳形电流表&lt;/td&gt;
+&lt;td&gt;测整机工作电流、关节/驱动器电流、充电电流、堵转和异常波动&lt;/td&gt;
+&lt;td&gt;动态行走、负载测试、关节测试、充电测试&lt;/td&gt;
+&lt;td&gt;记录不同动作下的电流基线；某关节电流明显偏高可能是机械卡滞或电机/减速器异常&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;绝缘电阻测试仪&lt;/td&gt;
+&lt;td&gt;检测动力线、电机绕组、电池系统与机身之间的绝缘状况&lt;/td&gt;
+&lt;td&gt;进水机、维修机、事故机、长期闲置机的电气安全检查&lt;/td&gt;
+&lt;td&gt;测试前断开敏感电子件和控制器；按设备电压等级选择测试电压，避免打坏电子元件&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池内阻测试仪&lt;/td&gt;
+&lt;td&gt;测量单体/电池包内阻，判断电池老化和一致性&lt;/td&gt;
+&lt;td&gt;电池专项检测、交易前筛选、同批次电池对比&lt;/td&gt;
+&lt;td&gt;内阻明显偏高或单体差异大，说明电池衰减或连接不良；需结合压差和容量测试&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电子负载&lt;/td&gt;
+&lt;td&gt;做恒流放电、容量测试、电压跌落和BMS截止保护测试&lt;/td&gt;
+&lt;td&gt;电池容量评估、续航验证、BMS保护测试&lt;/td&gt;
+&lt;td&gt;按电池规格设置放电倍率；必须有人值守；鼓包电池禁止大电流放电&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;原装充电器/适配器&lt;/td&gt;
+&lt;td&gt;验证充电功能、充电曲线、BMS均衡和充电保护&lt;/td&gt;
+&lt;td&gt;电池专项检测、交付前功能确认&lt;/td&gt;
+&lt;td&gt;检查充电器型号是否匹配；观察充电电流、温升、截止电压和异常保护&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;红外热像仪&lt;/td&gt;
+&lt;td&gt;发现关节电机、驱动器、电池、轮毂电机、线束接头的异常热点&lt;/td&gt;
+&lt;td&gt;连续运行、负载测试、充电、关节耐久测试、机器狗轮毂检查&lt;/td&gt;
+&lt;td&gt;对比左右/前后同类部件温差；局部温升异常往往对应卡滞、摩擦、接触电阻或散热问题&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;振动/噪音检测仪&lt;/td&gt;
+&lt;td&gt;检测关节轴承、减速器、齿轮、轮毂电机和结构件的异常振动/噪声&lt;/td&gt;
+&lt;td&gt;静态手动转动、空载运动、负载运动、连续运行&lt;/td&gt;
+&lt;td&gt;建立同型号正常基线；异响、周期性冲击、振动随负载增大需重点拆检&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;扭矩扳手&lt;/td&gt;
+&lt;td&gt;检查关键螺栓、关节安装、结构连接件、轮毂/腿部紧固件的扭矩&lt;/td&gt;
+&lt;td&gt;静态结构检查、拆检复装、交付前复紧&lt;/td&gt;
+&lt;td&gt;按原厂扭矩标准执行；发现螺栓松动、滑牙、拉长要追查是否拆修或过载&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;塞尺、百分表/千分表&lt;/td&gt;
+&lt;td&gt;测量减速器回差、关节间隙、结构件变形、法兰端跳和装配间隙&lt;/td&gt;
+&lt;td&gt;关节专项检查、减速器检查、摔机/碰撞后的结构检测&lt;/td&gt;
+&lt;td&gt;需要原厂标准或同型号对比；回差明显增大通常意味着减速器磨损&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;内窥镜&lt;/td&gt;
+&lt;td&gt;观察内部框架、焊缝、线束、接头、风道、电池仓和隐蔽结构&lt;/td&gt;
+&lt;td&gt;静态结构检查、事故机/进水机检查、拆检辅助&lt;/td&gt;
+&lt;td&gt;重点看裂纹、锈蚀、水痕、泥沙、烧蚀、补焊和异物&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;游标卡尺、卷尺、水平仪&lt;/td&gt;
+&lt;td&gt;测量外形尺寸、腿长/臂长、离地间隙、框架对称性和结构变形&lt;/td&gt;
+&lt;td&gt;静态结构检查、摔机/碰撞后检测、改装机核验&lt;/td&gt;
+&lt;td&gt;与官方尺寸对比；左右不对称、对角线偏差、车架扭曲要记录&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;标定板/测试靶标&lt;/td&gt;
+&lt;td&gt;相机内参/外参标定、深度相机校验、手眼标定、雷达与相机联合标定&lt;/td&gt;
+&lt;td&gt;传感器检查、视觉/导航测试、维修后复标&lt;/td&gt;
+&lt;td&gt;标定失败或误差大，会影响导航、抓取和深度感知；需原厂流程和软件&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电子秤、负载沙袋/砝码&lt;/td&gt;
+&lt;td&gt;验证整机重量、额定负载、重心变化和负载下的结构/关节表现&lt;/td&gt;
+&lt;td&gt;静态称重、负载测试、动态测试、电池更换后重量核对&lt;/td&gt;
+&lt;td&gt;负载应逐步增加；记录负载下的关节温度、电流、形变和异响&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;手机/相机&lt;/td&gt;
+&lt;td&gt;全过程录像、拍照、记录SN、铭牌、故障现象、测试数据和交付状态&lt;/td&gt;
+&lt;td&gt;远程初检、现场验机、拆检、交付&lt;/td&gt;
+&lt;td&gt;视频要包含时间、设备SN、测试画面和操作人；原始文件不要裁剪&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;验收单、标签、封条&lt;/td&gt;
+&lt;td&gt;记录验机结果、附件清单、责任边界；防止运输和交付过程调包&lt;/td&gt;
+&lt;td&gt;现场验收、交付、物流封箱&lt;/td&gt;
+&lt;td&gt;双方签字；SN、配件序列号和外观照片附在验收单后&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;原厂技术资料、SN核验授权书&lt;/td&gt;
+&lt;td&gt;对照官方参数、配置、维修记录、召回和质保状态&lt;/td&gt;
+&lt;td&gt;资料预审、现场SN核验、合同签署&lt;/td&gt;
+&lt;td&gt;必须让卖方配合原厂查询；口头说明不能替代书面记录&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;金属探伤仪（超声波/磁粉/渗透/涡流）&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;检测金属结构件、焊缝、关节支架、轮毂支架、腿部连杆等内部或表面裂纹、夹渣、未焊透、腐蚀减薄和补焊缺陷&lt;/td&gt;
+&lt;td&gt;摔机/碰撞后、重载测试后、事故机、维修机、补焊机、二手交付前结构安全复核&lt;/td&gt;
+&lt;td&gt;见下方“金属探伤仪专项使用说明”；发现关键承力件裂纹直接一票否决&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池气密/防水检测设备（选配）&lt;/td&gt;
+&lt;td&gt;检查电池包、关节壳体、轮毂电机和线束接口的密封性&lt;/td&gt;
+&lt;td&gt;进水机、清洗机、户外/工业机器狗、事故机&lt;/td&gt;
+&lt;td&gt;按厂家允许的压力和介质测试；不要对电子件直接打压&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="_9"&gt;六、工具与验机环节对应表&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;验机环节&lt;/th&gt;
+&lt;th&gt;推荐工具&lt;/th&gt;
+&lt;th&gt;主要目的&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;资料预审/远程初检&lt;/td&gt;
+&lt;td&gt;电脑、原厂APP、SN授权书、手机/相机&lt;/td&gt;
+&lt;td&gt;核对型号、SN、配置、账号、日志和维修记录&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;现场身份与权属核验&lt;/td&gt;
+&lt;td&gt;手机/相机、原厂资料、验收单、标签&lt;/td&gt;
+&lt;td&gt;锁定设备身份，防止调包和SN不一致&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;静态外观/结构检查&lt;/td&gt;
+&lt;td&gt;内窥镜、卡尺、卷尺、水平仪、塞尺、百分表、金属探伤仪&lt;/td&gt;
+&lt;td&gt;查裂纹、变形、补焊、拆修、关节间隙和内部损伤&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;通电自检/软件检查&lt;/td&gt;
+&lt;td&gt;电脑、原厂APP、网线/USB/调试线、万用表&lt;/td&gt;
+&lt;td&gt;读错误码、固件、日志、账号、SDK和授权状态&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;关节/运动测试&lt;/td&gt;
+&lt;td&gt;振动/噪音仪、红外热像仪、钳形电流表、百分表、扭矩扳手&lt;/td&gt;
+&lt;td&gt;查关节卡滞、异响、回差、电流异常和过热&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;负载/连续运行测试&lt;/td&gt;
+&lt;td&gt;电子秤、负载沙袋/砝码、钳形电流表、红外热像仪、振动仪&lt;/td&gt;
+&lt;td&gt;验证负载能力、热管理、结构稳定性和续航&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;电池专项检测&lt;/td&gt;
+&lt;td&gt;电池内阻测试仪、电子负载、万用表、原装充电器、红外热像仪&lt;/td&gt;
+&lt;td&gt;测内阻、容量、压差、温升、BMS保护和充电曲线&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;传感器/标定检查&lt;/td&gt;
+&lt;td&gt;电脑、标定板/靶标、原厂诊断软件、手机/相机&lt;/td&gt;
+&lt;td&gt;查相机、雷达、IMU、力觉、触觉和标定状态&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;事故/维修机专项&lt;/td&gt;
+&lt;td&gt;内窥镜、金属探伤仪、绝缘电阻测试仪、热像仪、振动仪&lt;/td&gt;
+&lt;td&gt;查隐蔽裂纹、补焊、进水、绝缘下降和结构修复&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;交付/封箱&lt;/td&gt;
+&lt;td&gt;手机/相机、验收单、标签、封条&lt;/td&gt;
+&lt;td&gt;记录交付状态，明确责任边界，防止运输争议&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="_10"&gt;七、金属探伤仪专项使用说明&lt;/h2&gt;
+&lt;p&gt;金属探伤仪不是每台二手机器人必用，但对&lt;strong&gt;摔过、撞过、重载过、补焊过、拆修过、事故机、工程残值机&lt;/strong&gt; 非常重要。建议优先检查：
+  * 人形机器人：髋关节支架、膝关节支架、踝关节支架、腰部承力结构、脚部金属骨架、手臂安装座。
+  * 机器狗：机身主框架、腿部连杆、髋/膝关节安装座、轮毂电机支架、悬挂支架、补焊过的焊缝。
+  * 电池仓支架、驱动器安装板、吊装点、运输固定点。&lt;/p&gt;
+&lt;h3 id="1_1"&gt;1. 常见探伤方式&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;方法&lt;/th&gt;
+&lt;th&gt;适用对象&lt;/th&gt;
+&lt;th&gt;能发现什么&lt;/th&gt;
+&lt;th&gt;注意事项&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;超声波探伤&lt;/td&gt;
+&lt;td&gt;金属结构件、厚板、焊缝、铸件、锻件&lt;/td&gt;
+&lt;td&gt;内部裂纹、未焊透、夹渣、气孔、分层、腐蚀减薄&lt;/td&gt;
+&lt;td&gt;需要耦合剂和对比试块；对铝、钢、钛等可测，对复杂曲面和薄壁件效果有限&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;磁粉探伤&lt;/td&gt;
+&lt;td&gt;铁磁性材料，如钢、部分合金钢&lt;/td&gt;
+&lt;td&gt;表面和近表面裂纹、折叠、焊接裂纹&lt;/td&gt;
+&lt;td&gt;不适用于铝合金、奥氏体不锈钢等非铁磁材料；检测后需退磁和清洗&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;渗透探伤&lt;/td&gt;
+&lt;td&gt;铝合金、不锈钢、钛合金等非磁性金属表面&lt;/td&gt;
+&lt;td&gt;表面开口裂纹、气孔、折叠&lt;/td&gt;
+&lt;td&gt;只能查表面开口缺陷；需要清洗、渗透、显像，适合焊缝和机加工表面&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;涡流探伤&lt;/td&gt;
+&lt;td&gt;导电金属表面/近表面&lt;/td&gt;
+&lt;td&gt;表面裂纹、腐蚀、材质不均&lt;/td&gt;
+&lt;td&gt;对深层缺陷不敏感；适合铝、铜等导电材料表面检查&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;敲击/声振检查（辅助）&lt;/td&gt;
+&lt;td&gt;碳纤维、复合材料、粘接结构&lt;/td&gt;
+&lt;td&gt;脱粘、分层、空鼓&lt;/td&gt;
+&lt;td&gt;不能替代超声/CT；只能作为初筛，异常时送专业机构&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="2_1"&gt;2. 标准操作步骤&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;断电和释放能量&lt;/strong&gt; ：关闭机器人，断开电池，等待电容放电；涉及关节时做好支撑，防止突然下落。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;清洁表面&lt;/strong&gt; ：去除油污、泥沙、油漆、锈蚀和胶带，露出金属本体和焊缝。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;确定检测区域&lt;/strong&gt; ：优先检查承力节点、焊缝、弯折处、螺栓孔、补焊区和摔机受力点。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;选择探伤方法&lt;/strong&gt; ：
+- 钢结构焊缝优先超声波+磁粉；
+- 铝合金/不锈钢表面裂纹优先渗透+涡流；
+- 复杂内部结构可送第三方做超声相控阵、X射线或工业CT；
+- 碳纤维/复合材料用敲击、超声C扫描或送专业机构。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;建立基线&lt;/strong&gt; ：找同型号完好件或标准试块做对比，记录正常回波/磁痕/渗透显示。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;网格化扫查&lt;/strong&gt; ：按10–20mm网格逐点扫查，重点区域加密；记录缺陷位置、深度、长度、方向和当量。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;判定&lt;/strong&gt; ：
+- 关键承力件发现裂纹、未焊透、分层、补焊缺陷：直接拒收或要求原厂更换结构件；
+- 非关键装饰件轻微表面缺陷：可折价，但需写进合同；
+- 缺陷深度超过原厂允许范围：不建议继续使用。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;复检&lt;/strong&gt; ：维修或补焊后，必须重新探伤；补焊件未经探伤不得视为合格。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;记录与留证&lt;/strong&gt; ：拍探伤仪屏幕、探头位置、缺陷标记、检测报告和现场视频。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="3_1"&gt;3. 判读原则&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;裂纹&lt;/strong&gt; ：任何关键承力件裂纹都不应接受。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;未焊透/夹渣/气孔&lt;/strong&gt; ：按原厂焊缝标准判定；超标即拒收。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;腐蚀减薄&lt;/strong&gt; ：超过原壁厚10%–20%需谨慎，超过原厂限制直接拒收。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;补焊/校直&lt;/strong&gt; ：没有维修记录和探伤报告的补焊结构，按高风险处理。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;铝合金件&lt;/strong&gt; ：磁粉不适用，应改用渗透、涡流或送第三方检测。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;碳纤维件&lt;/strong&gt; ：金属探伤仪不适用，需用敲击、超声C扫描或工业CT。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="4_1"&gt;4. 建议&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;对普通成色好、无事故、无维修记录的二手机器人，可做外观+关节+负载测试，金属探伤作为选做项。&lt;/li&gt;
+&lt;li&gt;对摔机、碰撞、重载、工程残值、补焊、拆修过的设备，金属探伤建议列为必做项。&lt;/li&gt;
+&lt;li&gt;探伤发现关键结构裂纹时，不要用“还能动”来判断安全性；承力结构失效可能造成整机报废和人身伤害。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="_11"&gt;八、最终建议&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;先查权属，再谈价格。&lt;/strong&gt; 没有合法所有权和可转移授权的设备，再便宜也不能要。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;先远程淘汰，再现场验机。&lt;/strong&gt; 要求卖家提供SN、后台截图、电池信息、自检视频和维修记录。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;电池和关节是估值核心。&lt;/strong&gt; 外观可以翻新，电池和减速器不能只看表面。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;软件授权是机器人特有的风险。&lt;/strong&gt; 账号、SDK、云平台、激活码、固件升级权限都要写进合同。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;质保转移必须提前问原厂。&lt;/strong&gt; 绝大多数厂商原厂质保不支持二手过户，不能只听卖家口头承诺。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;所有测试留证据。&lt;/strong&gt; 视频、照片、日志、验收单、聊天记录和付款凭证全部保存。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;付款分期绑定验收。&lt;/strong&gt; 建议至少保留10%尾款，覆盖隐蔽故障和账号转移风险。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;事故机和工程残值机必须加做金属探伤。&lt;/strong&gt; 外观正常不代表结构安全，关键承力件裂纹应直接拒收。&lt;/li&gt;
+&lt;/ol&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>机器狗智慧大脑硬件选型报告 | RDK X5 / RK3576 / RV1126B / Raspberry Pi 5</title><link href="https://shaohaiyang.github.io/articles/20261105-ji-qi-gou-zhi-hui-da-nao-ying-jian-xuan-xing-bao-gao.html" rel="alternate"/><published>2026-11-05T12:00:00+08:00</published><updated>2026-12-19T09:40:49.585048+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-11-05:/articles/20261105-ji-qi-gou-zhi-hui-da-nao-ying-jian-xuan-xing-bao-gao.html</id><summary type="html">&lt;p&gt;EMBODIED AI HARDWARE SELECTION 机器狗智慧大脑 硬件选型报告 面向语音交互、本地小模型、ROS2 与 Python 编程的端侧计算平台对比。覆盖 RDK X5、RK3576 Mini、RV1126B 与 Raspberry Pi 5，并重点评估 Qwen3.5-4B 量化模型的本地部署可行性。 ✓ 6 TOPS 门槛筛选 ✓ 麦…&lt;/p&gt;</summary><content type="html">&lt;p&gt;EMBODIED AI HARDWARE SELECTION&lt;/p&gt;
+&lt;h1 id="_1"&gt;机器狗智慧大脑&lt;/h1&gt;
+&lt;p&gt;硬件选型报告
+面向语音交互、本地小模型、ROS2 与 Python 编程的端侧计算平台对比。覆盖 RDK X5、RK3576 Mini、RV1126B 与 Raspberry Pi 5，并重点评估 Qwen3.5-4B 量化模型的本地部署可行性。
+✓ 6 TOPS 门槛筛选 ✓ 麦克风 / 扬声器接口 ⚠ 4B 模型需实机验证 ROS2 · Python · 机器人控制&lt;/p&gt;
+&lt;h3 id="quick-verdict"&gt;Quick Verdict&lt;/h3&gt;
+&lt;p&gt;满足 AI ≥ 6 TOPS&lt;strong&gt;RDK X5 / RK3576&lt;/strong&gt;
+机器人集成首选&lt;strong&gt;RDK X5&lt;/strong&gt;
+4B 本地推理最有望&lt;strong&gt;RK3576 16GB&lt;/strong&gt;
+Python / ROS 最稳&lt;strong&gt;Raspberry Pi 5&lt;/strong&gt;
+01 · Executive Summary&lt;/p&gt;
+&lt;h2 id="_2"&gt;先看结论：算力达标 ≠ 模型能跑&lt;/h2&gt;
+&lt;p&gt;AI TOPS 是 NPU 的峰值算力指标，不等于大语言模型的实际 tokens/s。对于 Qwen3.5-4B 这类新架构模型，厂商工具链的模型支持程度往往比 TOPS 数字更关键。
+严格阈值
+≥ 6 TOPS
+RDK X5 与 RK3576 达标；RV1126B 与 Pi 5 不达标
+最强机器人生态
+RDK X5
+10 TOPS · 音频 I/O · CAN FD · Ubuntu 22.04
+4B 最有望
+RK3576
+6 TOPS · 可上 16GB · RKLLM 工具链
+软件最稳
+Pi 5 16GB
+ROS2 / Python 最佳，但无 NPU，4B 推理偏慢&lt;/p&gt;
+&lt;h3 id="_3"&gt;关键提醒&lt;/h3&gt;
+&lt;p&gt;四块板卡中，没有一块可以无条件保证「Qwen3.5-4B + NPU 加速 + ROS2 + 实时语音」全部流畅运行。若 4B 是硬指标，请把“卖家能否提供实机部署数据”作为第一筛选条件。
+02 · Specification Matrix&lt;/p&gt;
+&lt;h2 id="_4"&gt;四块板卡核心参数对比&lt;/h2&gt;
+&lt;p&gt;“RK3576 Mini”是板卡泛称，不同厂商在内存、音频接口、USB 数量和供电设计上差异较大，下表以 SoC 能力与典型板卡形态整理。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;RDK X5&lt;/th&gt;
+&lt;th&gt;RK3576 Mini&lt;/th&gt;
+&lt;th&gt;RV1126B&lt;/th&gt;
+&lt;th&gt;Raspberry Pi 5&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;CPU&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;8× Cortex-A55 @ 1.5GHz&lt;/td&gt;
+&lt;td&gt;4× Cortex-A72 @ 2.2GHz&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;+ 4× Cortex-A53&lt;/td&gt;
+&lt;td&gt;4× Cortex-A53 + MCU&lt;/td&gt;
+&lt;td&gt;4× Cortex-A76 @ 2.4GHz&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;AI 加速&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;BPU 10 TOPS&lt;/td&gt;
+&lt;td&gt;NPU 6 TOPS&lt;/td&gt;
+&lt;td&gt;NPU 3 TOPS&lt;/td&gt;
+&lt;td&gt;无独立 NPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;GPU&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;32 GFLOPs 级&lt;/td&gt;
+&lt;td&gt;Mali-G52 MC3&lt;/td&gt;
+&lt;td&gt;2D 图形引擎&lt;/td&gt;
+&lt;td&gt;VideoCore VII&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;内存&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;4GB / 8GB LPDDR4&lt;/td&gt;
+&lt;td&gt;8GB / 16GB，具体看板卡&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SoC 支持 LPDDR4/4x/LPDDR5&lt;/td&gt;
+&lt;td&gt;通常较小，具体看板卡&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;嵌入式视觉定位&lt;/td&gt;
+&lt;td&gt;4GB / 8GB / 16GB LPDDR4X&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;音频接口&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;3.5mm 音频输入/输出&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;+ USB 音频&lt;/td&gt;
+&lt;td&gt;多路 SAI / I2S；板卡可能带 3.5mm 或 USB&lt;/td&gt;
+&lt;td&gt;集成 2×ADC + 1×DAC；是否引出看板卡&lt;/td&gt;
+&lt;td&gt;无 3.5mm 模拟音频&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;需 USB 或 I2S&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;USB / 扩展&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;4× USB 3.0 Host、CAN FD、GPIO、I2C、SPI、I2S&lt;/td&gt;
+&lt;td&gt;USB 3.0、PCIe、SATA、CAN FD、SAI&lt;/td&gt;
+&lt;td&gt;USB 3.0/2.0、2×CAN、SDIO&lt;/td&gt;
+&lt;td&gt;2×USB 3.0、2×USB 2.0、PCIe、GPIO、I2S&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;操作系统&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Ubuntu 22.04&lt;/td&gt;
+&lt;td&gt;Linux / Ubuntu，厂商 BSP 差异大&lt;/td&gt;
+&lt;td&gt;嵌入式 Linux SDK 为主&lt;/td&gt;
+&lt;td&gt;Raspberry Pi OS / Ubuntu&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;ROS / Python&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;ROS2 可装，机器人生态较好；Python 正常&lt;/td&gt;
+&lt;td&gt;ROS2 可装，依赖板厂支持；Python 正常&lt;/td&gt;
+&lt;td&gt;不推荐，交叉编译成本高；Python 环境可能不完整&lt;/td&gt;
+&lt;td&gt;ROS2 生态最成熟；Python 兼容性最好&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Qwen3.5-4B 可行性&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;有条件 / 8GB 偏紧&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;BPU 支持不确定，CPU 回退偏慢&lt;/td&gt;
+&lt;td&gt;四块中最有希望&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;需 RKLLM 支持与 16GB 内存&lt;/td&gt;
+&lt;td&gt;不推荐&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;官方定位 2B 以内&lt;/td&gt;
+&lt;td&gt;CPU 可跑但慢&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;无 6 TOPS NPU&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;03 · Board Deep Dive&lt;/p&gt;
+&lt;h2 id="_5"&gt;逐板分析：优势、短板与适用场景&lt;/h2&gt;
+&lt;p&gt;评分仅用于快速比较，不代表绝对性能。最终以具体板卡、散热、供电、驱动和模型转换实测为准。&lt;/p&gt;
+&lt;h3 id="rdk-x5"&gt;RDK X5&lt;/h3&gt;
+&lt;p&gt;机器人集成最均衡 · 10 TOPS
+AI 达标
+AI 算力
+ __
+&lt;strong&gt;9.2&lt;/strong&gt;
+音频扩展
+ __
+&lt;strong&gt;9.0&lt;/strong&gt;
+ROS / 机器人
+ __
+&lt;strong&gt;8.8&lt;/strong&gt;
+4B 模型
+ __
+&lt;strong&gt;5.2&lt;/strong&gt;
+8 核 A55、10 TOPS BPU、原生 3.5mm 音频输入输出、4 个 USB 3.0、CAN FD、Ubuntu 22.04，几乎是为机器人开发准备的接口组合。对麦克风阵列、USB 音箱和机器狗控制器都很友好。&lt;/p&gt;
+&lt;h4 id="_6"&gt;优势&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;10 TOPS，纸面算力最高&lt;/li&gt;
+&lt;li&gt;音频 I/O 与 USB 接口齐全&lt;/li&gt;
+&lt;li&gt;CAN FD 方便接运动控制器&lt;/li&gt;
+&lt;li&gt;Ubuntu + ROS2 生态较好&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="_7"&gt;短板&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;最大仅 8GB 内存&lt;/li&gt;
+&lt;li&gt;BPU 对新 LLM 支持不确定&lt;/li&gt;
+&lt;li&gt;CPU 回退时推理偏慢&lt;/li&gt;
+&lt;li&gt;Qwen3.5-4B 同时跑 ASR/TTS 偏紧&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;结论：&lt;/strong&gt; 如果核心目标是机器狗语音交互与 ROS 控制，且模型可接受 0.8B～2B，RDK X5 是四块中最均衡的选择。&lt;/p&gt;
+&lt;h3 id="rk3576-mini"&gt;RK3576 Mini&lt;/h3&gt;
+&lt;p&gt;6 TOPS + 16GB · 4B 最有希望
+条件推荐
+AI 算力
+ __
+&lt;strong&gt;7.2&lt;/strong&gt;
+音频扩展
+ __
+&lt;strong&gt;7.8&lt;/strong&gt;
+ROS / 机器人
+ __
+&lt;strong&gt;6.4&lt;/strong&gt;
+4B 模型
+ __
+&lt;strong&gt;8.2&lt;/strong&gt;
+4×A72 + 4×A53 的 CPU 组合比 RDK X5 更适合通用计算，6 TOPS NPU 可配合 RKLLM 部署大模型。若板卡提供 16GB 内存，是四块中运行 Qwen3.5-4B 文本模型最有希望的平台。&lt;/p&gt;
+&lt;h4 id="_8"&gt;优势&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;满足 6 TOPS 指标&lt;/li&gt;
+&lt;li&gt;16GB 版本内存更从容&lt;/li&gt;
+&lt;li&gt;RKLLM 可做 NPU 推理&lt;/li&gt;
+&lt;li&gt;USB3 / PCIe / SATA / CAN&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="_9"&gt;短板&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Mini 板卡规格差异极大&lt;/li&gt;
+&lt;li&gt;Qwen3.5-4B 支持需实测&lt;/li&gt;
+&lt;li&gt;ROS2 非官方原生&lt;/li&gt;
+&lt;li&gt;散热与供电设计要仔细选&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;结论：&lt;/strong&gt; 若 Qwen3.5-4B 是硬指标，应优先考察 RK3576 16GB 版；但必须要求卖家提供 RKLLM 跑通 Qwen3.5-4B 的实测视频与性能数据。&lt;/p&gt;
+&lt;h3 id="rv1126b"&gt;RV1126B&lt;/h3&gt;
+&lt;p&gt;AI 视觉芯片 · 3 TOPS
+不推荐主脑
+AI 算力
+ __
+&lt;strong&gt;3.8&lt;/strong&gt;
+音频扩展
+ __
+&lt;strong&gt;6.0&lt;/strong&gt;
+ROS / 机器人
+ __
+&lt;strong&gt;2.8&lt;/strong&gt;
+4B 模型
+ __
+&lt;strong&gt;1.8&lt;/strong&gt;
+RV1126B 的定位是 4K AI 视觉处理器：4×A53 + MCU、3 TOPS NPU、集成 2×ADC + 1×DAC 音频 codec、双 CAN。它适合摄像头、视觉识别和低功耗前端，但官方明确面向 2B 以内模型。&lt;/p&gt;
+&lt;h4 id="_10"&gt;优势&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;低功耗视觉方案&lt;/li&gt;
+&lt;li&gt;集成音频 codec&lt;/li&gt;
+&lt;li&gt;双 CAN，适合嵌入式&lt;/li&gt;
+&lt;li&gt;AI-ISP 有特色&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="_11"&gt;短板&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;3 TOPS 不满足门槛&lt;/li&gt;
+&lt;li&gt;官方定位 2B 以内&lt;/li&gt;
+&lt;li&gt;Python / ROS2 生态弱&lt;/li&gt;
+&lt;li&gt;内存通常较小&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;结论：&lt;/strong&gt; 可作为机器狗的视觉协处理器或音频采集前端，但不适合作为运行 Qwen3.5-4B、ROS2 与完整 Python 环境的主脑。&lt;/p&gt;
+&lt;h3 id="raspberry-pi-5"&gt;Raspberry Pi 5&lt;/h3&gt;
+&lt;p&gt;软件生态最成熟 · 无 NPU
+软件优先
+AI 算力
+ __
+&lt;strong&gt;4.2&lt;/strong&gt;
+音频扩展
+ __
+&lt;strong&gt;8.4&lt;/strong&gt;
+ROS / 机器人
+ __
+&lt;strong&gt;9.6&lt;/strong&gt;
+4B 模型
+ __
+&lt;strong&gt;4.8&lt;/strong&gt;
+树莓派 5 的 4×A76 CPU 是四块中单核性能最强的，16GB 内存可运行 Qwen3.5-4B Q4 文本模型，Python、Ubuntu、ROS2、USB 音频外设兼容性最好。代价是没有 NPU，推理只能走 CPU。&lt;/p&gt;
+&lt;h4 id="_12"&gt;优势&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;16GB 内存版本&lt;/li&gt;
+&lt;li&gt;ROS2 / Python 最易用&lt;/li&gt;
+&lt;li&gt;USB 麦克风与音箱兼容好&lt;/li&gt;
+&lt;li&gt;资料多、调试成本低&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="_13"&gt;短板&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;无 NPU，不满足 6 TOPS&lt;/li&gt;
+&lt;li&gt;4B 推理速度有限&lt;/li&gt;
+&lt;li&gt;无 3.5mm 模拟音频&lt;/li&gt;
+&lt;li&gt;不适合流畅多轮对话&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;结论：&lt;/strong&gt; 适合快速做原型和 ROS2 软件验证。能跑 4B，但更推荐用于 ASR/TTS/控制逻辑，把大模型推理交给更强的算力平台或云端。
+04 · Model Feasibility&lt;/p&gt;
+&lt;h2 id="qwen35-4b"&gt;Qwen3.5-4B 量化模型资源评估&lt;/h2&gt;
+&lt;p&gt;Qwen3.5-4B 是带视觉编码器的新一代小模型，对端侧部署来说，内存、上下文长度与工具链支持比单纯的 TOPS 更关键。&lt;/p&gt;
+&lt;h3 id="_14"&gt;量化文件大小参考&lt;/h3&gt;
+&lt;p&gt;Q3_K_M&lt;strong&gt;约 2.14 GiB&lt;/strong&gt;
+Q4_K_M&lt;strong&gt;约 2.55 GiB&lt;/strong&gt;
+Q5_K_M&lt;strong&gt;约 2.93 GiB&lt;/strong&gt;
+Q8_0&lt;strong&gt;约 4.17 GiB&lt;/strong&gt;
+视觉投影 mmproj&lt;strong&gt;另加约 0.63 GiB&lt;/strong&gt;
+以上为文本侧权重参考；实际内存还要叠加运行时、KV cache、ASR/TTS、ROS2、Python 和系统占用。&lt;/p&gt;
+&lt;h3 id="_15"&gt;内存与上下文建议&lt;/h3&gt;
+&lt;p&gt;8GB 内存&lt;strong&gt;可跑文本 Q4，但偏紧&lt;/strong&gt;
+16GB 内存&lt;strong&gt;推荐，余量更充足&lt;/strong&gt;
+视觉多模态&lt;strong&gt;8GB 很紧，建议 16GB+&lt;/strong&gt;
+默认 262K 上下文&lt;strong&gt;端侧不现实&lt;/strong&gt;
+建议上下文&lt;strong&gt;2K～8K&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id="4b"&gt;语音指令不需要 4B&lt;/h3&gt;
+&lt;p&gt;“前进 / 往前 / 向前走”属于意图分类，0.8B～2B 模型即可胜任。4B 更适合开放式对话或复杂任务规划。&lt;/p&gt;
+&lt;h3 id="_16"&gt;部署方式建议&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;RK3576：&lt;/strong&gt; 优先验证 RKLLM 转换与 NPU 推理。&lt;strong&gt;RDK X5：&lt;/strong&gt; 确认 BPU 工具链是否支持 Qwen3.5 架构；否则使用 CPU + llama.cpp 回退。&lt;strong&gt;树莓派 5：&lt;/strong&gt; 使用 llama.cpp / Ollama 的 GGUF 文本模型，限制上下文并做量化。&lt;strong&gt;RV1126B：&lt;/strong&gt; 不纳入 4B 方案。
+05 · Decision Guide&lt;/p&gt;
+&lt;h2 id="tops"&gt;按需求选，不要只按 TOPS 选&lt;/h2&gt;
+&lt;p&gt;先确定模型规模、实时性要求和开发优先级，再决定硬件。对语音机器人而言，音频链路与软件生态往往比峰值算力更影响体验。
+1&lt;/p&gt;
+&lt;h3 id="qwen35-4b_1"&gt;Qwen3.5-4B 是硬指标？&lt;/h3&gt;
+&lt;p&gt;是 → 考察 RK3576 16GB，要求实机 RKLLM 数据。否 → 继续下一步。
+2&lt;/p&gt;
+&lt;h3 id="ros"&gt;机器人接口与 ROS 优先？&lt;/h3&gt;
+&lt;p&gt;是 → RDK X5：10 TOPS、音频 I/O、CAN FD、Ubuntu 22.04。
+3&lt;/p&gt;
+&lt;h3 id="python-ros2"&gt;Python / ROS2 稳定优先？&lt;/h3&gt;
+&lt;p&gt;是 → 树莓派 5 16GB：生态最成熟，接受 CPU 4B 推理较慢。
+4&lt;/p&gt;
+&lt;h3 id="_17"&gt;只需视觉前端？&lt;/h3&gt;
+&lt;p&gt;是 → RV1126B 可作为协处理器；不要作为语音主脑。&lt;/p&gt;
+&lt;h3 id="_18"&gt;最终推荐组合&lt;/h3&gt;
+&lt;p&gt;机器人语音主控 + 2B 模型&lt;strong&gt;RDK X5 8GB&lt;/strong&gt;
+4B 文本模型 + 16GB&lt;strong&gt;RK3576 Mini 16GB（需实测）&lt;/strong&gt;
+Python / ROS2 原型验证&lt;strong&gt;Raspberry Pi 5 16GB&lt;/strong&gt;
+视觉协处理&lt;strong&gt;RV1126B&lt;/strong&gt;
+音频外设&lt;strong&gt;USB 麦克风阵列 + USB 音箱&lt;/strong&gt;
+无论选哪块板，都建议优先使用带硬件 AEC 的 USB 麦克风阵列，并通过 USB 音频接口连接扬声器。机器人行走噪声大时，机械减振与麦克风位置比单纯提高算力更重要。&lt;/p&gt;
+&lt;h3 id="buyers-rule"&gt;Buyer's Rule&lt;/h3&gt;
+&lt;p&gt;不要只看“10 TOPS”或“6 TOPS”的标称值。对 LLM 端侧部署，真正要问的是：
+模型是否已适配？&lt;strong&gt;必须实测&lt;/strong&gt;
+量化格式？&lt;strong&gt;Q4 / W4A16&lt;/strong&gt;
+tokens/s？&lt;strong&gt;看真实数据&lt;/strong&gt;
+内存占用？&lt;strong&gt;含 KV cache&lt;/strong&gt;
+音频驱动？&lt;strong&gt;ALSA / USB UAC&lt;/strong&gt;
+ROS2 镜像？&lt;strong&gt;板厂支持&lt;/strong&gt;
+06 · Pre-purchase Checklist&lt;/p&gt;
+&lt;h2 id="_19"&gt;购买前验证清单&lt;/h2&gt;
+&lt;p&gt;建议把下表直接发给板卡卖家，要求逐项提供实测结果或文档链接。
+&lt;strong&gt;内存版本&lt;/strong&gt; 是否为 16GB？8GB 版跑 4B 是否内存紧张？
+&lt;strong&gt;模型支持&lt;/strong&gt; RKLLM / BPU 工具链是否支持 Qwen3.5-4B？
+&lt;strong&gt;实测性能&lt;/strong&gt; Q4 量化下的 tokens/s、首 token 延迟、内存峰值。
+&lt;strong&gt;上下文长度&lt;/strong&gt; 2K / 4K / 8K 上下文下的显存或内存占用。
+&lt;strong&gt;音频驱动&lt;/strong&gt; USB 麦克风阵列能否被 ALSA 识别？是否支持 16kHz 采集？
+&lt;strong&gt;扬声器输出&lt;/strong&gt; USB 声卡或 I2S 功放是否可用？是否有底噪/爆音？
+&lt;strong&gt;ROS2 支持&lt;/strong&gt; 是否有可用 Ubuntu 镜像？ROS2 版本与安装文档。
+&lt;strong&gt;机器人接口&lt;/strong&gt; CAN FD / UART / GPIO 是否引出？是否隔离？
+&lt;strong&gt;供电与散热&lt;/strong&gt; 输入电压范围、峰值电流、满载温度与风扇方案。
+&lt;strong&gt;长期供应&lt;/strong&gt; 板卡生命周期、Ubuntu 镜像维护、售后与社区活跃度。&lt;/p&gt;
+&lt;h3 id="_20"&gt;文档口径说明&lt;/h3&gt;
+&lt;p&gt;本报告依据公开资料与常见板卡形态整理，用于硬件选型初筛。RK3576 Mini 并非统一标准型号，实际参数以具体板卡为准；Qwen3.5-4B 的部署可行性以厂商工具链和实机测试为准。AI TOPS 为峰值算力指标，不等同于大模型 tokens/s。
+&lt;strong&gt;机器狗智慧大脑硬件选型报告&lt;/strong&gt;
+语音交互 · 本地小模型 · ROS2 · Python · 端侧部署
+RDK X5RK3576RV1126BRaspberry Pi 5Qwen3.5-4B
+建议：先验证模型与音频链路，再确定算力平台。
+Generated for robot hardware selection · v1.0&lt;/p&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>绝影 X30 / X30 Pro 二次开发与实机操作说明</title><link href="https://shaohaiyang.github.io/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html" rel="alternate"/><published>2026-10-27T12:00:00+08:00</published><updated>2026-12-19T09:26:23.886670+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-27:/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html</id><summary type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2. 操作总览 3. 设备、网络与端口 4.…&lt;/p&gt;</summary><content type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理
 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28&lt;/p&gt;
 &lt;h2 id="_1"&gt;目录&lt;/h2&gt;
 &lt;p&gt;1. 安全须知 2. 操作总览 3. 设备、网络与端口 4. 开机并进入力控站立 5. SSH 登录与重启运动程序 6. 连接开发机与试运行 7. 单动作操作 8. 健康操组合动作 9. 手柄动作录制 10. FastMCP 与语音控制 11. 参数与安全基线 12. 紧急处理 13. 结束操作 14. 常见问题 附录：接口与状态速查&lt;/p&gt;

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh_cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器人场景选型决策台 · 海洋@悟空的技术博客</title>
+  <meta name="description" content="R 机器人场景选型决策台 场景任务 → 自由度 → 形态 → 配置组合 目录 T 键切换 1. 00核心判断 2. 01场景任务拆解 3. 02九项能力决策 4. 03场景组合对照 5. 04评分与实施路径 6. 05术语表 使用方式：...">
+  <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="海洋@悟空的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
+  
+<meta name="description" content="R 机器人场景选型决策台 场景任务 → 自由度 → 形态 → 配置组合 目录 T 键切换 1. 00核心判断 2. 01场景任务拆解 3. 02九项能力决策 4. 03场景组合对照 5. 04评分与实施路径 6. 05术语表 使用方式：..."><meta name="keywords" content="机器人"><meta name="keywords" content="具身智能"><meta name="keywords" content="方法论"><meta name="keywords" content="复盘"></head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://shaohaiyang.github.io/">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>海洋@悟空的技术博客</strong>
+<small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+          <a href="https://shaohaiyang.github.io/">首页</a>
+          <a href="https://shaohaiyang.github.io/archives.html">文章归档</a>
+          <a href="https://shaohaiyang.github.io/tags.html">标签</a>
+          <a href="https://shaohaiyang.github.io/resume.html">个人简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+<article class="post">
+  <header class="post-header">
+    <p class="eyebrow">技术文章</p>
+    <h1>机器人场景选型决策台</h1>
+    <div class="post-meta">
+      <time datetime="2026-11-24T12:00:00+08:00">2026-11-24</time>
+        <span>·</span><a href="https://shaohaiyang.github.io/category/ju-shen-zhi-neng.html">具身智能</a>
+        <span>·</span><span>海洋@悟空</span>
+    </div>
+  </header>
+
+  <div class="post-content">
+    <p>R
+机器人场景选型决策台
+场景任务 → 自由度 → 形态 → 配置组合
+<strong>目录</strong> T 键切换
+  1. 00核心判断
+  2. 01场景任务拆解
+  3. 02九项能力决策
+  4. 03场景组合对照
+  5. 04评分与实施路径
+  6. 05术语表</p>
+<p><strong>使用方式：</strong> 先选场景，再设定目标高度，并按需要微调九项能力。页面会实时给出推荐组合与风险提示。
+Robot Configuration Playbook</p>
+<h1 id="_1">不要先选机器人，</h1>
+<p>先选对场景里的任务闭环。
+同一个“服务机器人”需求，可能是展厅讲解，也可能是仓储搬运。任务不同，头部、表情、屏幕、灵巧手、底盘、高度和升降的答案完全不同。下面这套决策台把硬件问题翻译成场景问题。
+场景决定任务，任务决定自由度，自由度决定形态。
+能不动的就不动，能轮式就不双足，能用专用末端就不上灵巧手，能用屏幕表情就不做机械脸。
+1<strong>拆场景</strong> 对象、任务、环境、交互、约束
+2<strong>定能力</strong> 必须有 / 最好有 / 可以有
+3<strong>定形态与尺度</strong> 轮式、双足、轮足与目标高度
+4<strong>做减法</strong> 用替代方案砍掉高成本模块
+!</p>
+<h3 id="_2">先记住这一句</h3>
+<p>每个自由度都要有不可替代的理由。如果一项能力不能显著提升任务成功率、交互质量或品牌价值，就应该从商用配置里删掉，而不是“先加上再说”。
+Step 01 · Scenario Inputs</p>
+<h2 id="8-1">先拆 8 个场景输入，再定 1 个高度约束</h2>
+<p>不要用“教育行业”“服务行业”这种标签做选型。场景是一组可验证的任务、环境和约束条件；高度则是机器人或机器狗最容易被低估的体验变量。
+8 个场景问题 + 1 个高度约束
+Height Constraint · 体型尺度 <strong>目标站立高度</strong>
+<strong>145</strong> cm
+30cm 迷你90cm 儿童尺度120cm 台面服务190cm 人形尺度
+<strong>测量口径：</strong> 正常站立时最高点，不含伸展手臂。机器狗建议同时标注肩高和头部/传感器最高点，避免用“身高”混淆。
+成人服务尺度 推荐 130–160 cm
+这个高度更容易与成人平视，适合迎宾、导览和柜台服务；但重心、成本和跌倒风险也会上升。
+<strong>场景画像</strong> 选中左侧场景后自动更新
+Step 02 · Capability Configurator</p>
+<h2 id="_3">九项能力，逐项做减法</h2>
+<p>每张卡片先给判断标准，再给当前场景建议。你可以继续手动微调，推荐结论会实时重算。
+当前：展厅导览 / 迎宾</p>
+<h3 id="_4">这一单最该盯住的风险</h3>
+<p>Step 03 · Scenario Matrix</p>
+<h2 id="_5">典型场景组合对照</h2>
+<p>先看行业默认答案，再用九项能力卡做微调。点击场景名可直接载入上方配置。
+红=必选 · 蓝=推荐 · 黄=可选 · 灰=不建议</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>底盘形态</th>
+<th>推荐高度</th>
+<th>头部转动</th>
+<th>眼睛/嘴巴</th>
+<th>在线 LLM</th>
+<th>大屏</th>
+<th>灵巧手</th>
+<th>旋转/升降</th>
+<th>跳舞</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Recommendation / 推荐组合
+轮式优先
+Step 04 · Scoring &amp; Rollout</p>
+<h2 id="_6">用评分法把争议变成共识</h2>
+<p>不要用“客户想要”做唯一依据。把必要性、频率、成本和风险放在同一张表里，才能砍掉伪需求。
+可落地 · 可复盘 · 可验收</p>
+<h3 id="_7">模块优先级公式</h3>
+<p>只有“任务必要性高、频率高、替代方案差”的模块，才进入必配清单。
+优先级 =
+任务必要性 × 使用频率
+÷（成本 + 重量功耗 + 安全风险 + 维护复杂度）</p>
+<h3 id="_8">每个模块先问四个问题</h3>
+<p><strong>01 任务</strong> 没有它，核心任务还能完成吗？
+<strong>02 替代</strong> 有没有更便宜、更可靠的替代方案？
+<strong>03 频率</strong> 使用频率有多高？
+<strong>04 风险</strong> 失效后的安全后果和维护成本有多大？
+✓
+先做 MVP：轮式底盘 + 头转 + 表情屏 + 语音交互 + 简单夹爪，通常能覆盖大多数室内服务场景。
+01<strong>需求调研</strong> 任务清单、指标、环境地图、用户旅程
+02<strong>必要性评分</strong> 必须有、最好有、可以有；频率、成本、风险
+03<strong>原型 A/B</strong> 固定头 vs 转头；大屏 vs 平板；轮式 vs 双足
+04<strong>模块化预留</strong> 电源、通信、安装点和安全策略统一
+05<strong>验收复盘</strong> 任务成功率、时间、MTBF、体验、安全、成本
+!</p>
+<h3 id="_9">不要为“像人”买单</h3>
+<p>灵巧手、双足、跳舞都是高风险高成本项。只有场景明确需要、且有运营和安全方案时再上；否则它们会变成演示很热闹、商用很脆弱的配置。
+Appendix · Glossary</p>
+<h2 id="_10">术语表</h2>
+<p>页面中带虚线下划线的术语均可悬停、聚焦或点击查看解释。这里只列出页面真正出现的术语。
+机器人场景选型决策台 · 单文件交互版 · v1.0 · 2026-11-24 决策原则：先任务，后形态；先减法，后加法。</p>
+  </div>
+
+  <footer class="post-footer">
+      <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ji-qi-ren.html">#机器人</a><a href="https://shaohaiyang.github.io/tag/ju-shen-zhi-neng.html">#具身智能</a><a href="https://shaohaiyang.github.io/tag/fang-fa-lun.html">#方法论</a><a href="https://shaohaiyang.github.io/tag/fu-pan.html">#复盘</a>      </div>
+    <p><a href="https://shaohaiyang.github.io/">← 返回文章列表</a></p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 海洋@悟空 · 用 Pelican 构建</p>
+      <p class="footer-links">
+          <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="zh_cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二手机器人/机器狗回收验货流程（2026-11-09） · 海洋@悟空的技术博客</title>
+  <meta name="description" content="整理日期：2026-11-09 适用：人形机器人 / 四足机器人 版本：V1.0 二手机器人 / 机器狗回收验货流程 目录 一、四款产品基础档案 1. yushu G1 2. yushu Go2-W 3. zhiyuan机器人 灵犀 X2 4. zhiyuan kuotuo D1 系列四足机器人...">
+  <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="海洋@悟空的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
+  
+<meta name="description" content="整理日期：2026-11-09 适用：人形机器人 / 四足机器人 版本：V1.0 二手机器人 / 机器狗回收验货流程 目录 一、四款产品基础档案 1. yushu G1 2. yushu Go2-W 3. zhiyuan机器人 灵犀 X2 4. zhiyuan kuotuo D1 系列四足机器人..."><meta name="keywords" content="机器人"><meta name="keywords" content="具身智能"></head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://shaohaiyang.github.io/">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>海洋@悟空的技术博客</strong>
+<small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+          <a href="https://shaohaiyang.github.io/">首页</a>
+          <a href="https://shaohaiyang.github.io/archives.html">文章归档</a>
+          <a href="https://shaohaiyang.github.io/tags.html">标签</a>
+          <a href="https://shaohaiyang.github.io/resume.html">个人简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+<article class="post">
+  <header class="post-header">
+    <p class="eyebrow">技术文章</p>
+    <h1>二手机器人/机器狗回收验货流程（2026-11-09）</h1>
+    <div class="post-meta">
+      <time datetime="2026-11-09T12:00:00+08:00">2026-11-09</time>
+        <span>·</span><a href="https://shaohaiyang.github.io/category/ju-shen-zhi-neng.html">具身智能</a>
+        <span>·</span><span>海洋@悟空</span>
+    </div>
+  </header>
+
+  <div class="post-content">
+    <p>整理日期：2026-11-09 适用：人形机器人 / 四足机器人 版本：V1.0</p>
+<h1 id="_1">二手机器人 / 机器狗回收验货流程</h1>
+<p>目录
+  * 一、四款产品基础档案
+    * 1. yushu G1
+    * 2. yushu Go2-W
+    * 3. zhiyuan机器人 灵犀 X2
+    * 4. zhiyuan kuotuo D1 系列四足机器人
+  * 二、二手回收总流程
+    * 第0步：先定交易结构
+    * 第1步：资料预审（不到现场也能先淘汰一半）
+    * 第2步：远程视频初检
+    * 第3步：现场身份与权属核验
+    * 第4步：静态外观与结构检查
+    * 第5步：通电自检与软件检查
+    * 第6步：运动、负载与热管理测试
+    * 第7步：电池专项检测
+    * 第8步：传感器与标定检查
+    * 第9步：拆检与关键部件核验
+    * 第10步：估值与议价
+    * 第11步：合同与交付
+  * 三、一票否决清单
+  * 四、四款机型专项速查
+  * 五、验机工具清单：作用与使用场景
+  * 六、工具与验机环节对应表
+  * 七、金属探伤仪专项使用说明
+    * 1. 常见探伤方式
+    * 2. 标准操作步骤
+    * 3. 判读原则
+    * 4. 建议
+  * 八、最终建议</p>
+<p>💡 提示：把鼠标移到带蓝色虚线的英文缩写上，会显示中文解释；手机上可轻点术语查看。</p>
+<table>
+<thead>
+<tr>
+<th>缩写/术语</th>
+<th>英文全称</th>
+<th>中文解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DOF</strong></td>
+<td>Degree of Freedom</td>
+<td>自由度，机器人关节可独立运动的维度数量</td>
+</tr>
+<tr>
+<td><strong>EDU</strong></td>
+<td>Education / Developer Edition</td>
+<td>教育/开发版，厂商常用的可二次开发版本命名</td>
+</tr>
+<tr>
+<td><strong>SDK</strong></td>
+<td>Software Development Kit</td>
+<td>软件开发工具包，用于调用机器人接口和开发应用</td>
+</tr>
+<tr>
+<td><strong>yushu SDK2</strong></td>
+<td>yushu Software Development Kit 2</td>
+<td>yushu第二代机器人软件开发工具包</td>
+</tr>
+<tr>
+<td><strong>ROS</strong></td>
+<td>Robot Operating System</td>
+<td>机器人操作系统，机器人软件与算法开发框架</td>
+</tr>
+<tr>
+<td><strong>ROS2</strong></td>
+<td>Robot Operating System 2</td>
+<td>第二代机器人操作系统</td>
+</tr>
+<tr>
+<td><strong>SN</strong></td>
+<td>Serial Number</td>
+<td>设备序列号，用于核对出厂信息、维修记录和权属</td>
+</tr>
+<tr>
+<td><strong>BMS</strong></td>
+<td>Battery Management System</td>
+<td>电池管理系统，负责电池保护、均衡和状态监测</td>
+</tr>
+<tr>
+<td><strong>IMU</strong></td>
+<td>Inertial Measurement Unit</td>
+<td>惯性测量单元，测量加速度和角速度</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>Central Processing Unit</td>
+<td>中央处理器</td>
+</tr>
+<tr>
+<td><strong>AI</strong></td>
+<td>Artificial Intelligence</td>
+<td>人工智能</td>
+</tr>
+<tr>
+<td><strong>APP</strong></td>
+<td>Application</td>
+<td>应用程序，通常指手机或平板控制软件</td>
+</tr>
+<tr>
+<td><strong>IP67</strong></td>
+<td>Ingress Protection 67</td>
+<td>防护等级：6级防尘，7级短时浸水防护</td>
+</tr>
+<tr>
+<td><strong>RGB-D</strong></td>
+<td>Red-Green-Blue + Depth</td>
+<td>彩色图像加深度图像的相机方案</td>
+</tr>
+<tr>
+<td><strong>3D LiDAR</strong></td>
+<td>Three-Dimensional Light Detection and Ranging</td>
+<td>三维激光雷达</td>
+</tr>
+<tr>
+<td><strong>LiDAR</strong></td>
+<td>Light Detection and Ranging</td>
+<td>激光雷达，通过激光测距感知环境</td>
+</tr>
+<tr>
+<td><strong>TOF</strong></td>
+<td>Time of Flight</td>
+<td>飞行时间测距，通过光飞行时间获取距离</td>
+</tr>
+<tr>
+<td><strong>ToF</strong></td>
+<td>Time of Flight</td>
+<td>飞行时间测距，通过光飞行时间获取距离</td>
+</tr>
+<tr>
+<td><strong>PMSM</strong></td>
+<td>Permanent Magnet Synchronous Motor</td>
+<td>永磁同步电机</td>
+</tr>
+<tr>
+<td><strong>OTA</strong></td>
+<td>Over-the-Air</td>
+<td>远程固件升级</td>
+</tr>
+<tr>
+<td><strong>SLAM</strong></td>
+<td>Simultaneous Localization and Mapping</td>
+<td>同步定位与建图</td>
+</tr>
+<tr>
+<td><strong>VLA</strong></td>
+<td>Vision-Language-Action</td>
+<td>视觉-语言-动作模型</td>
+</tr>
+<tr>
+<td><strong>MTBF</strong></td>
+<td>Mean Time Between Failures</td>
+<td>平均无故障时间</td>
+</tr>
+<tr>
+<td><strong>ESD</strong></td>
+<td>Electrostatic Discharge</td>
+<td>静电放电，机器人电子件的防静电要求</td>
+</tr>
+<tr>
+<td><strong>CT</strong></td>
+<td>Computed Tomography</td>
+<td>计算机断层扫描，用于工业无损检测</td>
+</tr>
+<tr>
+<td><strong>TOPS</strong></td>
+<td>Tera Operations Per Second</td>
+<td>每秒万亿次操作，衡量AI算力</td>
+</tr>
+<tr>
+<td><strong>USB</strong></td>
+<td>Universal Serial Bus</td>
+<td>通用串行总线</td>
+</tr>
+<tr>
+<td><strong>UART</strong></td>
+<td>Universal Asynchronous Receiver/Transmitter</td>
+<td>通用异步收发器，一种串行通信接口</td>
+</tr>
+<tr>
+<td><strong>SBUS</strong></td>
+<td>Serial Bus</td>
+<td>一种遥控接收机串行总线协议</td>
+</tr>
+<tr>
+<td><strong>UWB</strong></td>
+<td>Ultra-Wideband</td>
+<td>超宽带定位技术</td>
+</tr>
+<tr>
+<td><strong>GPS</strong></td>
+<td>Global Positioning System</td>
+<td>全球定位系统</td>
+</tr>
+<tr>
+<td><strong>WiFi</strong></td>
+<td>Wireless Fidelity</td>
+<td>无线局域网技术</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi</strong></td>
+<td>Wireless Fidelity</td>
+<td>无线局域网技术</td>
+</tr>
+<tr>
+<td><strong>4G</strong></td>
+<td>4th Generation Mobile Communication</td>
+<td>第四代移动通信</td>
+</tr>
+<tr>
+<td><strong>5G</strong></td>
+<td>5th Generation Mobile Communication</td>
+<td>第五代移动通信</td>
+</tr>
+<tr>
+<td><strong>Orin NX</strong></td>
+<td>NVIDIA Jetson Orin NX</td>
+<td>英伟达Orin NX边缘AI计算模组</td>
+</tr>
+<tr>
+<td><strong>Orin</strong></td>
+<td>NVIDIA Jetson Orin</td>
+<td>英伟达边缘AI计算平台</td>
+</tr>
+<tr>
+<td><strong>NX</strong></td>
+<td>NVIDIA Jetson Orin NX</td>
+<td>英伟达Orin NX边缘计算模组</td>
+</tr>
+<tr>
+<td><strong>RealSense</strong></td>
+<td>Intel RealSense</td>
+<td>英特尔深度相机系列</td>
+</tr>
+<tr>
+<td><strong>D435i</strong></td>
+<td>Intel RealSense D435i</td>
+<td>英特尔RealSense D435i深度相机型号</td>
+</tr>
+<tr>
+<td><strong>AIMA</strong></td>
+<td>AgiBot AIMA Open Platform</td>
+<td>zhiyuanAIMA开放平台，面向具身智能开发与生态合作</td>
+</tr>
+<tr>
+<td><strong>AGIQUAD</strong></td>
+<td>AgiBot Quadruped App/Platform</td>
+<td>zhiyuan四足机器人控制与管理App/平台</td>
+</tr>
+<tr>
+<td><strong>Xyber-Edge</strong></td>
+<td>Xyber Edge Controller</td>
+<td>zhiyuan灵犀X2的小脑控制器/运动控制计算单元</td>
+</tr>
+<tr>
+<td><strong>Xyber-DCU</strong></td>
+<td>Xyber Domain Control Unit</td>
+<td>zhiyuan灵犀X2的域控制器/中央计算与控制单元</td>
+</tr>
+<tr>
+<td><strong>PowerFlow</strong></td>
+<td>PowerFlow Joint Module</td>
+<td>zhiyuan自研关节模组/关节动力平台</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>适用对象：yushu G1、yushu Go2-W、zhiyuan灵犀 X2、zhiyuan kuotuo D1 系列。
+说明：下文“发布时间”指产品公开发布/量产上市时间，不等于某台设备的实际出厂日期。单台出厂日期必须通过铭牌、SN、原厂后台、主板日期码、电池日期码、发票和出库单交叉核验。</p>
+</blockquote>
+<hr>
+<h2 id="_2">一、四款产品基础档案</h2>
+<h3 id="1-yushu-g1">1. yushu G1</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>厂商</td>
+<td>yushu科技 yushu</td>
+</tr>
+<tr>
+<td>首次发布</td>
+<td>2024年5月13日</td>
+</tr>
+<tr>
+<td>产品定位</td>
+<td>小型/中尺寸通用人形机器人，科研教育、运动控制、开发者平台、展示</td>
+</tr>
+<tr>
+<td>主要版本</td>
+<td>G1 基础版、G1 EDU 开发版；后续还有 G1+、G1-D 等衍生型号</td>
+</tr>
+<tr>
+<td>公开起售价</td>
+<td>约9.9万元起；G1 EDU 价格更高</td>
+</tr>
+<tr>
+<td>整机尺寸</td>
+<td>站立约1320×450×200mm；折叠约690×450×300mm</td>
+</tr>
+<tr>
+<td>重量</td>
+<td>约35kg（含电池）</td>
+</tr>
+<tr>
+<td>自由度</td>
+<td>基础版23 DOF；EDU版23–43 DOF</td>
+</tr>
+<tr>
+<td>关节布局</td>
+<td>单腿6 DOF、单臂5 DOF、腰部1 DOF；EDU可选额外腰部自由度</td>
+</tr>
+<tr>
+<td>手部</td>
+<td>基础版无手；EDU可选三指灵巧手7主动DOF+2腕部DOF，可选触觉传感器阵列</td>
+</tr>
+<tr>
+<td>关节电机</td>
+<td>低惯量高速内转子永磁同步电机</td>
+</tr>
+<tr>
+<td>减速器/传动</td>
+<td>关节集成减速器；官方未公开具体减速器品牌/型号</td>
+</tr>
+<tr>
+<td>编码器</td>
+<td>双编码器</td>
+</tr>
+<tr>
+<td>驱动器</td>
+<td>自研一体化关节驱动</td>
+</tr>
+<tr>
+<td>膝关节最大扭矩</td>
+<td>基础版90N·m；EDU版120N·m</td>
+</tr>
+<tr>
+<td>手臂负载</td>
+<td>基础版约2kg；EDU版约3kg</td>
+</tr>
+<tr>
+<td>电池</td>
+<td>9000mAh智能电池，约2小时续航</td>
+</tr>
+<tr>
+<td>本地算力</td>
+<td>8核高性能CPU；EDU可选Orin等高算力模块</td>
+</tr>
+<tr>
+<td>感知</td>
+<td>深度相机+3D激光雷达、4麦克风阵列、5W扬声器</td>
+</tr>
+<tr>
+<td>通信</td>
+<td>WiFi 6、蓝牙5.2</td>
+</tr>
+<tr>
+<td>二次开发</td>
+<td>基础版不开放；EDU支持二次开发，yushu SDK2/ROS/ROS2</td>
+</tr>
+<tr>
+<td>官方质保</td>
+<td>基础版8个月；EDU版18个月（以官方保修条款为准）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>二手验货重点：</strong>
+  * 必须确认是G1基础版还是G1 EDU。两者自由度、算力、SDK开放、质保期和残值差异巨大。
+  * 核对实际DOF数量：23还是43；有无灵巧手、腕部额外DOF、触觉传感器。
+  * 核对EDU高算力模块是否在原机配置内，是否被拆换。
+  * 重点检查膝关节、髋关节、踝关节、腰部关节和灵巧手。
+  * 检查3D激光雷达和深度相机是否原装、是否校准、镜面有无划伤。
+  * 检查电池仓、电池接口、充电器和BMS信息。
+  * 确认yushu账号是否解绑、SDK授权和固件升级权限是否可转移。</p>
+<hr>
+<h3 id="2-yushu-go2-w">2. yushu Go2-W</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>厂商</td>
+<td>yushu科技 yushu</td>
+</tr>
+<tr>
+<td>产品类型</td>
+<td>轮足式四足机器人</td>
+</tr>
+<tr>
+<td>公开销售/渠道铺货</td>
+<td>约2025年上半年起；不同渠道上市时间不完全一致，单台以SN和铭牌为准</td>
+</tr>
+<tr>
+<td>主要版本</td>
+<td>标准版、智能版、激光智能版、EDU开发版等</td>
+</tr>
+<tr>
+<td>整机尺寸</td>
+<td>站立约700×430×500mm</td>
+</tr>
+<tr>
+<td>重量</td>
+<td>约18kg（含电池）</td>
+</tr>
+<tr>
+<td>关节</td>
+<td>16个铝合金精密关节电机</td>
+</tr>
+<tr>
+<td>最大关节扭矩</td>
+<td>约45N·m（以最大关节计）</td>
+</tr>
+<tr>
+<td>负载</td>
+<td>约8kg，最大约12kg</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>0–2.5m/s</td>
+</tr>
+<tr>
+<td>越障</td>
+<td>最大攀爬落差约70cm，最大爬坡约35°</td>
+</tr>
+<tr>
+<td>轮胎</td>
+<td>7英寸充气轮胎，轮毂电机</td>
+</tr>
+<tr>
+<td>电池</td>
+<td>15000mAh长续航电池</td>
+</tr>
+<tr>
+<td>续航</td>
+<td>约1.5–3小时</td>
+</tr>
+<tr>
+<td>本地算力</td>
+<td>8核高性能CPU；可选Orin NX拓展坞（约40 TOPS级）</td>
+</tr>
+<tr>
+<td>感知</td>
+<td>超广角3D激光雷达、高清广角相机；部分版本带RealSense D435i深度相机</td>
+</tr>
+<tr>
+<td>通信</td>
+<td>WiFi 6、4G、蓝牙</td>
+</tr>
+<tr>
+<td>二次开发</td>
+<td>支持，提供SDK/ROS接口</td>
+</tr>
+<tr>
+<td>官方质保</td>
+<td>12个月（以官方保修条款为准）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>二手验货重点：</strong>
+  * 确认具体版本：标准版、智能版、激光智能版还是EDU版；不同版本传感器和算力差异大。
+  * 轮毂电机是核心：检查四个轮毂电机是否异响、发热、进水、线束破损。
+  * 检查7英寸充气轮胎磨损、鼓包、漏气、轮毂变形。
+  * 检查16个关节的间隙、异响、回零和限位。
+  * 检查3D激光雷达、深度相机、广角相机是否原装和校准正常。
+  * 检查15000mAh电池循环次数、压差、鼓包和续航。
+  * 检查机身是否进水、泥沙、腐蚀，尤其是轮毂和关节密封处。
+  * 确认是否带Orin NX拓展坞、机械臂、充电底座等选配。</p>
+<hr>
+<h3 id="3-zhiyuan-x2">3. zhiyuan机器人 灵犀 X2</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>厂商</td>
+<td>zhiyuan机器人 AgiBot</td>
+</tr>
+<tr>
+<td>首次发布</td>
+<td>2025年3月11日</td>
+</tr>
+<tr>
+<td>量产供应</td>
+<td>约2025年8月底开始陆续供应</td>
+</tr>
+<tr>
+<td>2026焕新版</td>
+<td>2026年11月6日发布</td>
+</tr>
+<tr>
+<td>产品定位</td>
+<td>双足人形机器人，交互服务、文娱商演、展馆文旅、导览导购、科研</td>
+</tr>
+<tr>
+<td>主要版本</td>
+<td>青春版、探索版、旗舰版；2026焕新版分青春焕新版、旗舰焕新版</td>
+</tr>
+<tr>
+<td>自由度</td>
+<td>初代约28 DOF；焕新版青春版30 DOF、旗舰版31个本体DOF；配灵巧手后最高约47 DOF</td>
+</tr>
+<tr>
+<td>关节方案</td>
+<td>PowerFlow准直驱关节；行星减速器、双编码器、自研矢量控制驱动器；具体供应商未公开</td>
+</tr>
+<tr>
+<td>膝关节峰值扭矩</td>
+<td>焕新版约120N·m</td>
+</tr>
+<tr>
+<td>电池</td>
+<td>焕新版约500Wh；约2小时续航（0.5m/s连续行走）；充电约1.5小时</td>
+</tr>
+<tr>
+<td>本地算力</td>
+<td>公开资料提及Xyber-Edge小脑控制器、Xyber-DCU域控制器；不同版本算力配置不同</td>
+</tr>
+<tr>
+<td>感知</td>
+<td>RGB-D相机、3D激光雷达、麦克风阵列、头部触摸传感器等</td>
+</tr>
+<tr>
+<td>手部</td>
+<td>可选灵巧手；公开资料提及12主动+5被动DOF灵巧手及基于视觉的指尖传感器</td>
+</tr>
+<tr>
+<td>二次开发</td>
+<td>支持AgiBot Go、灵创平台、AIMA开放平台等；具体账号和授权需确认</td>
+</tr>
+<tr>
+<td>参考价格</td>
+<td>不同版本和批次差异大，青春版公开价约9.8万–16.8万元，旗舰版更高</td>
+</tr>
+</tbody>
+</table>
+<p><strong>二手验货重点：</strong>
+  * 必须区分2025年初代和2026焕新版；DOF、电池、关节扭矩和软件版本不同。
+  * 核对本体DOF：28、30、31，以及是否带灵巧手、头部2 DOF。
+  * 检查双足髋、膝、踝关节，尤其是膝关节和谐波/行星减速器。
+  * 检查500Wh或早期电池版本的循环次数、压差、鼓包和续航。
+  * 检查RGB-D相机、3D激光雷达、麦克风、头部触摸传感器。
+  * 检查灵巧手手指、指尖传感器、腕部关节和驱动内置结构。
+  * 确认AgiBot账号、灵创平台素材、AIMA开发者权限、SDK和固件授权能否转移。
+  * 确认是否有原厂维修记录、关节更换记录和摔机记录。</p>
+<hr>
+<h3 id="4-zhiyuan-kuotuo-d1">4. zhiyuan kuotuo D1 系列四足机器人</h3>
+<blockquote>
+<p>以下按“zhiyuan kuotuo D1 系列四足机器人”理解。若你指的是yushu D1-T 机械臂或其他品牌 D1，需要重新核对型号。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>厂商</td>
+<td>zhiyuan机器人 AgiBot / zhiyuan kuotuo</td>
+</tr>
+<tr>
+<td>D1 Ultra 上线</td>
+<td>2025年7月23日</td>
+</tr>
+<tr>
+<td>D1 系列发布</td>
+<td>2025年8月18日，包含 D1 Pro、D1 Edu、D1 Ultra</td>
+</tr>
+<tr>
+<td>后续型号</td>
+<td>D1 Max、D1 MaxPro 等；2026年3月发布 D1 Max</td>
+</tr>
+<tr>
+<td>产品定位</td>
+<td>D1 Pro偏文娱商演/教育科研，D1 Edu偏教育科研，D1 Ultra偏行业特种，D1 Max偏重载行业</td>
+</tr>
+<tr>
+<td>代表型号 D1 Edu</td>
+<td>站立约635×360×420mm，重约15.5kg</td>
+</tr>
+<tr>
+<td>D1 Edu 负载</td>
+<td>约8kg</td>
+</tr>
+<tr>
+<td>D1 Edu 速度</td>
+<td>约3.5m/s</td>
+</tr>
+<tr>
+<td>D1 Edu 关节扭矩</td>
+<td>最大约48N·m</td>
+</tr>
+<tr>
+<td>D1 Edu 续航</td>
+<td>约1–2小时</td>
+</tr>
+<tr>
+<td>D1 Edu 电池</td>
+<td>43.2V，标称5Ah/额定4.6Ah</td>
+</tr>
+<tr>
+<td>D1 Edu 算力</td>
+<td>8核高性能CPU</td>
+</tr>
+<tr>
+<td>D1 Edu 感知</td>
+<td>IMU；接口含以太网、USB、电源、SBUS、UART</td>
+</tr>
+<tr>
+<td>D1 Edu 参考价</td>
+<td>约3.6万元级（渠道参考，实际以合同为准）</td>
+</tr>
+<tr>
+<td>D1 Ultra</td>
+<td>行业级小型四足，最大负载约8kg，负载续航约1小时，空载约6km</td>
+</tr>
+<tr>
+<td>D1 Max</td>
+<td>2026年发布，30kg载重、30km续航、IP67、最高约8m/s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>二手验货重点：</strong>
+  * 首先确认具体型号是D1 Pro、D1 Edu、D1 Ultra还是D1 Max。不同型号的价格、负载、续航和防护等级差异极大。
+  * 检查四条腿的髋、膝、踝关节电机、减速器和编码器。
+  * 检查IMU、足端力估计、关节限位和自动标定功能。
+  * 检查电池仓、电池接口、充电器、BMS和循环次数。
+  * 检查机身框架、足端脚垫、腿部连杆、线束和接头。
+  * 检查是否进水、进沙、摔伤、拆修、换过电机或减速器。
+  * 确认AGIQUAD Go账号、固件版本、开发者权限和SDK是否可转移。
+  * 对D1 Max还要检查IP67密封、重载结构和散热系统。</p>
+<hr>
+<h2 id="_3">二、二手回收总流程</h2>
+<h3 id="0">第0步：先定交易结构</h3>
+<p>先确认交易是以下哪一种：
+  * 企业闲置资产买断
+  * 样机/展示机转让
+  * 客户退回/退货机
+  * 抵债资产
+  * 工程残值/拆机件
+  * 融资租赁未结清设备
+  * 寄售/代卖
+  * 租赁公司退役机</p>
+<p>不同来源的风险等级不同：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公司闲置</td>
+<td>可能有隐形故障、缺少配件、无原厂维保</td>
+</tr>
+<tr>
+<td>样机/展示机</td>
+<td>外观磨损、长时间通电、关节累计时长久</td>
+</tr>
+<tr>
+<td>客户退回</td>
+<td>可能是故障机、摔机、进水机或软件锁机</td>
+</tr>
+<tr>
+<td>抵债资产</td>
+<td>权属复杂，可能有抵押、查封、租赁未结清</td>
+</tr>
+<tr>
+<td>工程残值</td>
+<td>缺件、拆修、结构损伤，可能无法整机恢复</td>
+</tr>
+<tr>
+<td>融资租赁</td>
+<td>产权可能不属于卖家，未结清会被收回</td>
+</tr>
+<tr>
+<td>租赁退役机</td>
+<td>使用强度高、电池衰减严重、外观差</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="1">第1步：资料预审（不到现场也能先淘汰一半）</h3>
+<p>要求卖方提供：
+  * 采购合同
+  * 发票
+  * 出库单/送货单
+  * 付款凭证
+  * 固定资产编号
+  * 机身铭牌照片
+  * SN序列号照片
+  * 原厂系统截图/后台信息
+  * 维修记录
+  * 电池循环次数截图
+  * 固件版本截图
+  * 账号绑定状态截图
+  * 抵押/融资租赁查询结果
+  * 质保剩余证明
+  * 软件授权/SDK许可证明
+  * 设备来源说明和所有权承诺函</p>
+<p><strong>重点核查：</strong>
+  * 卖方是否就是合同买方或合法所有权人。
+  * 是否存在融资租赁、抵押、查封、分期未结清。
+  * 是否为租赁机、测试机、返修机、事故机。
+  * 是否缺少充电器、电池、遥控器、手柄、线束、标定板、包装箱。
+  * 是否有软件账号绑定、SDK授权、激活码、云平台权限。
+  * 原厂质保是否可转移，很多厂商不支持二手过户。</p>
+<hr>
+<h3 id="2">第2步：远程视频初检</h3>
+<p>要求卖方在视频中完成：
+  * 展示机身铭牌和SN
+  * 开机进入系统
+  * 展示固件版本和自检页面
+  * 逐个关节运动
+  * 展示电池信息和循环次数
+  * 展示充电过程
+  * 展示遥控器/APP连接
+  * 展示传感器画面
+  * 展示运行日志/错误日志
+  * 展示维修痕迹和外观细节</p>
+<p><strong>远程初检通过后再安排现场验机，避免无效差旅。</strong></p>
+<hr>
+<h3 id="3">第3步：现场身份与权属核验</h3>
+<ul>
+<li>核对铭牌、SN、合同、发票、出库单是否一致。</li>
+<li>核对后台系统SN与机身SN是否一致。</li>
+<li>拍摄铭牌、SN、主板、电池、电机、减速器、相机、雷达等关键部件照片。</li>
+<li>要求卖方出具无抵押、无租赁、无查封、无盗抢、无纠纷承诺。</li>
+<li>如为融资租赁设备，必须取得租赁公司结清证明和所有权转移文件。</li>
+<li>通过原厂/授权服务商查询：</li>
+<li>出厂日期</li>
+<li>出厂配置</li>
+<li>维修记录</li>
+<li>是否召回</li>
+<li>是否有锁机记录</li>
+<li>是否已激活/绑定</li>
+<li>质保剩余</li>
+<li>若原厂不提供查询，至少核对主板日期码、电池生产日期、电机批次码、线束标签和固件构建日期。</li>
+</ul>
+<hr>
+<h3 id="4">第4步：静态外观与结构检查</h3>
+<h4 id="_4">通用检查</h4>
+<ul>
+<li>外壳裂纹、变形、掉漆、补漆、胶水修补。</li>
+<li>螺丝是否拆卸过，螺纹是否滑牙。</li>
+<li>结构件是否弯曲、焊接修复、裂纹。</li>
+<li>关节是否有漏油、锈蚀、粉尘堆积。</li>
+<li>线束是否破皮、改线、接头氧化、扎带异常。</li>
+<li>散热风扇、风道、滤网是否堵塞。</li>
+<li>充电口、USB、网口、调试口是否损坏。</li>
+<li>传感器镜面是否有划痕、裂纹、污染。</li>
+<li>足端/脚垫/轮胎磨损情况。</li>
+</ul>
+<h4 id="_5">重点：减速器与关节</h4>
+<ul>
+<li>手动缓慢转动关节，感受是否有卡滞、异响、间隙。</li>
+<li>检查谐波减速器回差，必要时用百分表/角度仪测量。</li>
+<li>检查关节电机三相电阻是否平衡。</li>
+<li>检查编码器是否报错、零位是否漂移。</li>
+<li>检查关节温度传感器是否正常。</li>
+<li>检查关节制动器是否可靠。</li>
+</ul>
+<hr>
+<h3 id="5">第5步：通电自检与软件检查</h3>
+<ul>
+<li>开机是否正常，启动时间是否过长。</li>
+<li>自检是否全部通过。</li>
+<li>是否有历史错误码、故障码、保护记录。</li>
+<li>固件版本是否为官方版本，是否被改过。</li>
+<li>是否有越狱、第三方固件、非官方补丁。</li>
+<li>所有关节是否可手动/自动回零。</li>
+<li>急停按钮是否有效。</li>
+<li>遥控器、APP、Wi-Fi、4G、蓝牙是否正常。</li>
+<li>账号是否可解绑，是否能恢复出厂设置。</li>
+<li>SDK/ROS/开发接口是否可用。</li>
+<li>授权码、激活码、云平台权限是否可转移。</li>
+</ul>
+<hr>
+<h3 id="6">第6步：运动、负载与热管理测试</h3>
+<ul>
+<li>行走、转向、后退、蹲起、上下坡、上下楼梯。</li>
+<li>单腿/单臂极限动作测试。</li>
+<li>零位精度、重复定位精度。</li>
+<li>额定负载和短时过载测试。</li>
+<li>连续运行30–60分钟，观察：</li>
+<li>关节温度</li>
+<li>电机电流</li>
+<li>驱动器温度</li>
+<li>电池压降</li>
+<li>异响和振动</li>
+<li>是否触发过热保护</li>
+<li>摔倒保护、碰撞检测、急停响应。</li>
+<li>机器狗重点测试轮毂电机、轮胎、越障和爬坡。</li>
+<li>人形机器人重点测试髋、膝、踝、腰和手臂关节。</li>
+</ul>
+<hr>
+<h3 id="7">第7步：电池专项检测</h3>
+<p>电池是二手机器人最大的隐形坑之一。
+必须检查：
+  * 电池型号、生产日期、循环次数。
+  * 满电电压、单体压差、内阻。
+  * 充电是否正常，充电器是否原装。
+  * 放电曲线是否正常。
+  * 续航是否达到标称的合理比例。
+  * 是否鼓包、漏液、异味、外壳变形。
+  * BMS是否有过压、欠压、过温、短路历史。
+  * 电池接口是否氧化、烧蚀、松动。
+  * 是否原厂电池，是否拆修过。</p>
+<p><strong>建议：</strong>
+  * 电池健康度低于80%应明显折价。
+  * 鼓包、漏液、压差大、BMS异常直接一票否决。
+  * 更换原厂电池成本很高，必须提前询价。</p>
+<hr>
+<h3 id="8">第8步：传感器与标定检查</h3>
+<ul>
+<li>摄像头：画面清晰、无坏点、无遮挡、色彩正常。</li>
+<li>深度相机：深度图完整、无大面积空洞。</li>
+<li>激光雷达：点云完整、无噪声、无遮挡。</li>
+<li>IMU：静止零偏正常、姿态解算稳定。</li>
+<li>力矩/力觉传感器：零点漂移、量程、响应。</li>
+<li>触觉传感器：每个触点是否有响应。</li>
+<li>足端力传感器：站立和行走时数据是否合理。</li>
+<li>关节编码器：零位、绝对值、增量信号正常。</li>
+<li>标定：IMU、相机、雷达、手眼标定是否完成。</li>
+<li>检查ROS/SDK中的传感器话题是否正常发布。</li>
+</ul>
+<hr>
+<h3 id="9">第9步：拆检与关键部件核验</h3>
+<p>在不影响交易的前提下，尽量检查：
+  * 关节电机型号、批次、是否更换。
+  * 减速器品牌、型号、是否原装。
+  * 编码器型号和线束。
+  * 驱动器型号和散热。
+  * 主控板型号、版本、维修痕迹。
+  * 电池包内部/接口（如允许）。
+  * 线束是否改过、破皮、氧化。
+  * 风扇、散热片、导热硅脂状态。
+  * 结构件是否有裂纹、焊接、补强。</p>
+<p><strong>注意：</strong>
+  * 不建议非专业人员深度拆机，容易造成二次损伤和失去质保。
+  * 可以让原厂/授权服务商做付费检测，出具检测报告。</p>
+<hr>
+<h3 id="10">第10步：估值与议价</h3>
+<p>建议使用以下公式：
+<strong>合理回收价 = 新机当前成交价 × 成色系数 × 功能系数 × 电池系数 × 授权/质保系数 − 维修成本 − 风险折价</strong>
+参考系数：</p>
+<table>
+<thead>
+<tr>
+<th>因素</th>
+<th>参考系数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成色良好</td>
+<td>0.80–0.95</td>
+</tr>
+<tr>
+<td>功能全部正常</td>
+<td>0.90–1.00</td>
+</tr>
+<tr>
+<td>功能有小问题</td>
+<td>0.60–0.85</td>
+</tr>
+<tr>
+<td>电池健康≥90%</td>
+<td>0.95–1.00</td>
+</tr>
+<tr>
+<td>电池健康80–90%</td>
+<td>0.80–0.95</td>
+</tr>
+<tr>
+<td>电池健康&lt;80%</td>
+<td>0.60–0.80</td>
+</tr>
+<tr>
+<td>无质保</td>
+<td>0.80–0.90</td>
+</tr>
+<tr>
+<td>无软件授权/SDK</td>
+<td>0.70–0.90</td>
+</tr>
+<tr>
+<td>有拆修/换关节</td>
+<td>0.60–0.85</td>
+</tr>
+<tr>
+<td>停产/无备件</td>
+<td>0.50–0.75</td>
+</tr>
+<tr>
+<td>事故/进水/摔机</td>
+<td>0.30–0.60 或直接拒收</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不要只看外观。</strong> 一台外观很新的机器，如果电池衰减严重、关节累计工时长、减速器磨损、软件无法过户，实际价值可能远低于报价。</p>
+<hr>
+<h3 id="11">第11步：合同与交付</h3>
+<p>合同必须写明：
+  * 设备型号、SN、配置清单、附件清单。
+  * 出厂日期、购买日期、使用时长、维修记录。
+  * 权属声明：无抵押、无租赁、无查封、无盗抢、无第三方权利。
+  * 设备来源：闲置/样机/退回/抵债/工程残值。
+  * 硬件状态、功能状态、电池状态。
+  * 软件账号、SDK、授权、云平台权限的转移方式。
+  * 质保剩余及是否可转移。
+  * 验收标准、验收期限和验收方式。
+  * 付款节点：建议 30% 定金 + 60% 验收合格 + 10% 质保尾款。
+  * 隐蔽瑕疵担保期。
+  * 违约责任、退货/回购条款。
+  * 数据清除和隐私合规条款。</p>
+<p><strong>交付时：</strong>
+  * 双方共同签署《设备验收单》。
+  * 拍摄完整的开机、自检、关节运动、传感器、电池和SDK测试视频。
+  * 交接账号、密码、授权码、SDK、说明书、光盘/U盘、充电器、电池、包装箱。
+  * 完成账号解绑和转移，修改密码。
+  * 清除原用户数据，确认无云端绑定残留。
+  * 保留所有聊天记录、合同、付款凭证和验收视频。</p>
+<hr>
+<h2 id="_6">三、一票否决清单</h2>
+<p>出现以下情况，建议直接拒收或大幅折价：
+  * 无SN、SN被磨掉、SN与铭牌/后台/合同不一致。
+  * 无法证明合法所有权。
+  * 存在抵押、融资租赁未结清、查封、盗抢记录。
+  * 原厂锁机、账号无法解绑、软件授权无法转移。
+  * 电池鼓包、漏液、压差大、BMS异常。
+  * 机身结构裂纹、严重变形、进水、火烧、腐蚀。
+  * 关节卡死、异响严重、回差过大、编码器故障。
+  * 减速器更换过且无维修记录。
+  * 主控板/驱动器拆修或非原装。
+  * 自检存在关键错误码。
+  * 传感器大面积损坏或无法标定。
+  * 卖家拒绝提供SN核验、维修记录或权属承诺。
+  * 卖家拒绝现场测试、拒绝拆检合理部位、拒绝签验收单。</p>
+<hr>
+<h2 id="_7">四、四款机型专项速查</h2>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>G1</th>
+<th>Go2-W</th>
+<th>灵犀 X2</th>
+<th>D1 系列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本识别</td>
+<td>基础版/EDU、23/43 DOF</td>
+<td>标准/智能/激光/EDU</td>
+<td>初代/焕新版、28/30/31/47 DOF</td>
+<td>Pro/Edu/Ultra/Max</td>
+</tr>
+<tr>
+<td>核心磨损件</td>
+<td>髋膝踝关节、灵巧手、减速器</td>
+<td>16个关节、轮毂电机、轮胎</td>
+<td>髋膝踝、灵巧手、减速器</td>
+<td>四腿关节、电机、减速器、足端</td>
+</tr>
+<tr>
+<td>电池</td>
+<td>9000mAh，约2h</td>
+<td>15000mAh，1.5–3h</td>
+<td>早期大电池/焕新版500Wh</td>
+<td>D1 Edu约43.2V 5Ah，1–2h</td>
+</tr>
+<tr>
+<td>感知</td>
+<td>深度相机+3D激光雷达</td>
+<td>3D激光雷达+广角/深度相机</td>
+<td>RGB-D+3D激光雷达+麦克风+触摸</td>
+<td>IMU为主，按版本配视觉/雷达</td>
+</tr>
+<tr>
+<td>算力</td>
+<td>8核CPU；EDU可选Orin</td>
+<td>8核CPU；可选Orin NX</td>
+<td>Xyber-Edge/DCU，版本差异</td>
+<td>8核CPU</td>
+</tr>
+<tr>
+<td>软件</td>
+<td>yushu SDK2/ROS</td>
+<td>SDK/ROS</td>
+<td>AgiBot Go/灵创/AIMA</td>
+<td>AGIQUAD Go/SDK</td>
+</tr>
+<tr>
+<td>质保</td>
+<td>基础8个月/EDU 18个月</td>
+<td>12个月</td>
+<td>按合同/版本</td>
+<td>按合同/版本</td>
+</tr>
+<tr>
+<td>最大风险</td>
+<td>基础版当EDU卖、缺手/缺算力</td>
+<td>轮毂电机进水、轮胎磨损、版本混淆</td>
+<td>初代当焕新版卖、软件账号锁</td>
+<td>型号混淆、电池衰减、进水</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_8">五、验机工具清单：作用与使用场景</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>主要作用</th>
+<th>使用环节/场景</th>
+<th>关键判读与注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>笔记本电脑（原厂APP、SDK、ROS环境）</td>
+<td>读取固件版本、自检结果、历史错误码、运行日志、传感器数据；验证SDK、ROS、云平台和账号权限</td>
+<td>远程初检、现场通电自检、软件与授权核验、传感器测试、动态测试</td>
+<td>必须使用官方工具读取；不要只让卖家展示手机截图；保存原始日志和录屏</td>
+</tr>
+<tr>
+<td>网线、USB线、调试线、Type-C线</td>
+<td>连接控制器、主控板、传感器、调试口；导出日志、更新/读取配置</td>
+<td>通电自检、软件检查、传感器联调、日志导出</td>
+<td>确认接口定义和针脚，避免误插；优先使用原厂线缆</td>
+</tr>
+<tr>
+<td>万用表</td>
+<td>测电压、电阻、通断、保险丝、电池输出、充电器输出、电机三相电阻、接地连续性</td>
+<td>静态电气检查、电池初检、充电检查、线束检查、故障定位</td>
+<td>测电机三相电阻前断开驱动器；阻值严重不平衡要警惕电机/线束问题</td>
+</tr>
+<tr>
+<td>钳形电流表</td>
+<td>测整机工作电流、关节/驱动器电流、充电电流、堵转和异常波动</td>
+<td>动态行走、负载测试、关节测试、充电测试</td>
+<td>记录不同动作下的电流基线；某关节电流明显偏高可能是机械卡滞或电机/减速器异常</td>
+</tr>
+<tr>
+<td>绝缘电阻测试仪</td>
+<td>检测动力线、电机绕组、电池系统与机身之间的绝缘状况</td>
+<td>进水机、维修机、事故机、长期闲置机的电气安全检查</td>
+<td>测试前断开敏感电子件和控制器；按设备电压等级选择测试电压，避免打坏电子元件</td>
+</tr>
+<tr>
+<td>电池内阻测试仪</td>
+<td>测量单体/电池包内阻，判断电池老化和一致性</td>
+<td>电池专项检测、交易前筛选、同批次电池对比</td>
+<td>内阻明显偏高或单体差异大，说明电池衰减或连接不良；需结合压差和容量测试</td>
+</tr>
+<tr>
+<td>电子负载</td>
+<td>做恒流放电、容量测试、电压跌落和BMS截止保护测试</td>
+<td>电池容量评估、续航验证、BMS保护测试</td>
+<td>按电池规格设置放电倍率；必须有人值守；鼓包电池禁止大电流放电</td>
+</tr>
+<tr>
+<td>原装充电器/适配器</td>
+<td>验证充电功能、充电曲线、BMS均衡和充电保护</td>
+<td>电池专项检测、交付前功能确认</td>
+<td>检查充电器型号是否匹配；观察充电电流、温升、截止电压和异常保护</td>
+</tr>
+<tr>
+<td>红外热像仪</td>
+<td>发现关节电机、驱动器、电池、轮毂电机、线束接头的异常热点</td>
+<td>连续运行、负载测试、充电、关节耐久测试、机器狗轮毂检查</td>
+<td>对比左右/前后同类部件温差；局部温升异常往往对应卡滞、摩擦、接触电阻或散热问题</td>
+</tr>
+<tr>
+<td>振动/噪音检测仪</td>
+<td>检测关节轴承、减速器、齿轮、轮毂电机和结构件的异常振动/噪声</td>
+<td>静态手动转动、空载运动、负载运动、连续运行</td>
+<td>建立同型号正常基线；异响、周期性冲击、振动随负载增大需重点拆检</td>
+</tr>
+<tr>
+<td>扭矩扳手</td>
+<td>检查关键螺栓、关节安装、结构连接件、轮毂/腿部紧固件的扭矩</td>
+<td>静态结构检查、拆检复装、交付前复紧</td>
+<td>按原厂扭矩标准执行；发现螺栓松动、滑牙、拉长要追查是否拆修或过载</td>
+</tr>
+<tr>
+<td>塞尺、百分表/千分表</td>
+<td>测量减速器回差、关节间隙、结构件变形、法兰端跳和装配间隙</td>
+<td>关节专项检查、减速器检查、摔机/碰撞后的结构检测</td>
+<td>需要原厂标准或同型号对比；回差明显增大通常意味着减速器磨损</td>
+</tr>
+<tr>
+<td>内窥镜</td>
+<td>观察内部框架、焊缝、线束、接头、风道、电池仓和隐蔽结构</td>
+<td>静态结构检查、事故机/进水机检查、拆检辅助</td>
+<td>重点看裂纹、锈蚀、水痕、泥沙、烧蚀、补焊和异物</td>
+</tr>
+<tr>
+<td>游标卡尺、卷尺、水平仪</td>
+<td>测量外形尺寸、腿长/臂长、离地间隙、框架对称性和结构变形</td>
+<td>静态结构检查、摔机/碰撞后检测、改装机核验</td>
+<td>与官方尺寸对比；左右不对称、对角线偏差、车架扭曲要记录</td>
+</tr>
+<tr>
+<td>标定板/测试靶标</td>
+<td>相机内参/外参标定、深度相机校验、手眼标定、雷达与相机联合标定</td>
+<td>传感器检查、视觉/导航测试、维修后复标</td>
+<td>标定失败或误差大，会影响导航、抓取和深度感知；需原厂流程和软件</td>
+</tr>
+<tr>
+<td>电子秤、负载沙袋/砝码</td>
+<td>验证整机重量、额定负载、重心变化和负载下的结构/关节表现</td>
+<td>静态称重、负载测试、动态测试、电池更换后重量核对</td>
+<td>负载应逐步增加；记录负载下的关节温度、电流、形变和异响</td>
+</tr>
+<tr>
+<td>手机/相机</td>
+<td>全过程录像、拍照、记录SN、铭牌、故障现象、测试数据和交付状态</td>
+<td>远程初检、现场验机、拆检、交付</td>
+<td>视频要包含时间、设备SN、测试画面和操作人；原始文件不要裁剪</td>
+</tr>
+<tr>
+<td>验收单、标签、封条</td>
+<td>记录验机结果、附件清单、责任边界；防止运输和交付过程调包</td>
+<td>现场验收、交付、物流封箱</td>
+<td>双方签字；SN、配件序列号和外观照片附在验收单后</td>
+</tr>
+<tr>
+<td>原厂技术资料、SN核验授权书</td>
+<td>对照官方参数、配置、维修记录、召回和质保状态</td>
+<td>资料预审、现场SN核验、合同签署</td>
+<td>必须让卖方配合原厂查询；口头说明不能替代书面记录</td>
+</tr>
+<tr>
+<td><strong>金属探伤仪（超声波/磁粉/渗透/涡流）</strong></td>
+<td>检测金属结构件、焊缝、关节支架、轮毂支架、腿部连杆等内部或表面裂纹、夹渣、未焊透、腐蚀减薄和补焊缺陷</td>
+<td>摔机/碰撞后、重载测试后、事故机、维修机、补焊机、二手交付前结构安全复核</td>
+<td>见下方“金属探伤仪专项使用说明”；发现关键承力件裂纹直接一票否决</td>
+</tr>
+<tr>
+<td>电池气密/防水检测设备（选配）</td>
+<td>检查电池包、关节壳体、轮毂电机和线束接口的密封性</td>
+<td>进水机、清洗机、户外/工业机器狗、事故机</td>
+<td>按厂家允许的压力和介质测试；不要对电子件直接打压</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_9">六、工具与验机环节对应表</h2>
+<table>
+<thead>
+<tr>
+<th>验机环节</th>
+<th>推荐工具</th>
+<th>主要目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资料预审/远程初检</td>
+<td>电脑、原厂APP、SN授权书、手机/相机</td>
+<td>核对型号、SN、配置、账号、日志和维修记录</td>
+</tr>
+<tr>
+<td>现场身份与权属核验</td>
+<td>手机/相机、原厂资料、验收单、标签</td>
+<td>锁定设备身份，防止调包和SN不一致</td>
+</tr>
+<tr>
+<td>静态外观/结构检查</td>
+<td>内窥镜、卡尺、卷尺、水平仪、塞尺、百分表、金属探伤仪</td>
+<td>查裂纹、变形、补焊、拆修、关节间隙和内部损伤</td>
+</tr>
+<tr>
+<td>通电自检/软件检查</td>
+<td>电脑、原厂APP、网线/USB/调试线、万用表</td>
+<td>读错误码、固件、日志、账号、SDK和授权状态</td>
+</tr>
+<tr>
+<td>关节/运动测试</td>
+<td>振动/噪音仪、红外热像仪、钳形电流表、百分表、扭矩扳手</td>
+<td>查关节卡滞、异响、回差、电流异常和过热</td>
+</tr>
+<tr>
+<td>负载/连续运行测试</td>
+<td>电子秤、负载沙袋/砝码、钳形电流表、红外热像仪、振动仪</td>
+<td>验证负载能力、热管理、结构稳定性和续航</td>
+</tr>
+<tr>
+<td>电池专项检测</td>
+<td>电池内阻测试仪、电子负载、万用表、原装充电器、红外热像仪</td>
+<td>测内阻、容量、压差、温升、BMS保护和充电曲线</td>
+</tr>
+<tr>
+<td>传感器/标定检查</td>
+<td>电脑、标定板/靶标、原厂诊断软件、手机/相机</td>
+<td>查相机、雷达、IMU、力觉、触觉和标定状态</td>
+</tr>
+<tr>
+<td>事故/维修机专项</td>
+<td>内窥镜、金属探伤仪、绝缘电阻测试仪、热像仪、振动仪</td>
+<td>查隐蔽裂纹、补焊、进水、绝缘下降和结构修复</td>
+</tr>
+<tr>
+<td>交付/封箱</td>
+<td>手机/相机、验收单、标签、封条</td>
+<td>记录交付状态，明确责任边界，防止运输争议</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="_10">七、金属探伤仪专项使用说明</h2>
+<p>金属探伤仪不是每台二手机器人必用，但对<strong>摔过、撞过、重载过、补焊过、拆修过、事故机、工程残值机</strong> 非常重要。建议优先检查：
+  * 人形机器人：髋关节支架、膝关节支架、踝关节支架、腰部承力结构、脚部金属骨架、手臂安装座。
+  * 机器狗：机身主框架、腿部连杆、髋/膝关节安装座、轮毂电机支架、悬挂支架、补焊过的焊缝。
+  * 电池仓支架、驱动器安装板、吊装点、运输固定点。</p>
+<h3 id="1_1">1. 常见探伤方式</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>适用对象</th>
+<th>能发现什么</th>
+<th>注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>超声波探伤</td>
+<td>金属结构件、厚板、焊缝、铸件、锻件</td>
+<td>内部裂纹、未焊透、夹渣、气孔、分层、腐蚀减薄</td>
+<td>需要耦合剂和对比试块；对铝、钢、钛等可测，对复杂曲面和薄壁件效果有限</td>
+</tr>
+<tr>
+<td>磁粉探伤</td>
+<td>铁磁性材料，如钢、部分合金钢</td>
+<td>表面和近表面裂纹、折叠、焊接裂纹</td>
+<td>不适用于铝合金、奥氏体不锈钢等非铁磁材料；检测后需退磁和清洗</td>
+</tr>
+<tr>
+<td>渗透探伤</td>
+<td>铝合金、不锈钢、钛合金等非磁性金属表面</td>
+<td>表面开口裂纹、气孔、折叠</td>
+<td>只能查表面开口缺陷；需要清洗、渗透、显像，适合焊缝和机加工表面</td>
+</tr>
+<tr>
+<td>涡流探伤</td>
+<td>导电金属表面/近表面</td>
+<td>表面裂纹、腐蚀、材质不均</td>
+<td>对深层缺陷不敏感；适合铝、铜等导电材料表面检查</td>
+</tr>
+<tr>
+<td>敲击/声振检查（辅助）</td>
+<td>碳纤维、复合材料、粘接结构</td>
+<td>脱粘、分层、空鼓</td>
+<td>不能替代超声/CT；只能作为初筛，异常时送专业机构</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2_1">2. 标准操作步骤</h3>
+<ol>
+<li><strong>断电和释放能量</strong> ：关闭机器人，断开电池，等待电容放电；涉及关节时做好支撑，防止突然下落。</li>
+<li><strong>清洁表面</strong> ：去除油污、泥沙、油漆、锈蚀和胶带，露出金属本体和焊缝。</li>
+<li><strong>确定检测区域</strong> ：优先检查承力节点、焊缝、弯折处、螺栓孔、补焊区和摔机受力点。</li>
+<li><strong>选择探伤方法</strong> ：
+- 钢结构焊缝优先超声波+磁粉；
+- 铝合金/不锈钢表面裂纹优先渗透+涡流；
+- 复杂内部结构可送第三方做超声相控阵、X射线或工业CT；
+- 碳纤维/复合材料用敲击、超声C扫描或送专业机构。</li>
+<li><strong>建立基线</strong> ：找同型号完好件或标准试块做对比，记录正常回波/磁痕/渗透显示。</li>
+<li><strong>网格化扫查</strong> ：按10–20mm网格逐点扫查，重点区域加密；记录缺陷位置、深度、长度、方向和当量。</li>
+<li><strong>判定</strong> ：
+- 关键承力件发现裂纹、未焊透、分层、补焊缺陷：直接拒收或要求原厂更换结构件；
+- 非关键装饰件轻微表面缺陷：可折价，但需写进合同；
+- 缺陷深度超过原厂允许范围：不建议继续使用。</li>
+<li><strong>复检</strong> ：维修或补焊后，必须重新探伤；补焊件未经探伤不得视为合格。</li>
+<li><strong>记录与留证</strong> ：拍探伤仪屏幕、探头位置、缺陷标记、检测报告和现场视频。</li>
+</ol>
+<h3 id="3_1">3. 判读原则</h3>
+<ul>
+<li><strong>裂纹</strong> ：任何关键承力件裂纹都不应接受。</li>
+<li><strong>未焊透/夹渣/气孔</strong> ：按原厂焊缝标准判定；超标即拒收。</li>
+<li><strong>腐蚀减薄</strong> ：超过原壁厚10%–20%需谨慎，超过原厂限制直接拒收。</li>
+<li><strong>补焊/校直</strong> ：没有维修记录和探伤报告的补焊结构，按高风险处理。</li>
+<li><strong>铝合金件</strong> ：磁粉不适用，应改用渗透、涡流或送第三方检测。</li>
+<li><strong>碳纤维件</strong> ：金属探伤仪不适用，需用敲击、超声C扫描或工业CT。</li>
+</ul>
+<h3 id="4_1">4. 建议</h3>
+<ul>
+<li>对普通成色好、无事故、无维修记录的二手机器人，可做外观+关节+负载测试，金属探伤作为选做项。</li>
+<li>对摔机、碰撞、重载、工程残值、补焊、拆修过的设备，金属探伤建议列为必做项。</li>
+<li>探伤发现关键结构裂纹时，不要用“还能动”来判断安全性；承力结构失效可能造成整机报废和人身伤害。</li>
+</ul>
+<hr>
+<h2 id="_11">八、最终建议</h2>
+<ol>
+<li><strong>先查权属，再谈价格。</strong> 没有合法所有权和可转移授权的设备，再便宜也不能要。</li>
+<li><strong>先远程淘汰，再现场验机。</strong> 要求卖家提供SN、后台截图、电池信息、自检视频和维修记录。</li>
+<li><strong>电池和关节是估值核心。</strong> 外观可以翻新，电池和减速器不能只看表面。</li>
+<li><strong>软件授权是机器人特有的风险。</strong> 账号、SDK、云平台、激活码、固件升级权限都要写进合同。</li>
+<li><strong>质保转移必须提前问原厂。</strong> 绝大多数厂商原厂质保不支持二手过户，不能只听卖家口头承诺。</li>
+<li><strong>所有测试留证据。</strong> 视频、照片、日志、验收单、聊天记录和付款凭证全部保存。</li>
+<li><strong>付款分期绑定验收。</strong> 建议至少保留10%尾款，覆盖隐蔽故障和账号转移风险。</li>
+<li><strong>事故机和工程残值机必须加做金属探伤。</strong> 外观正常不代表结构安全，关键承力件裂纹应直接拒收。</li>
+</ol>
+  </div>
+
+  <footer class="post-footer">
+      <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ji-qi-ren.html">#机器人</a><a href="https://shaohaiyang.github.io/tag/ju-shen-zhi-neng.html">#具身智能</a>      </div>
+    <p><a href="https://shaohaiyang.github.io/">← 返回文章列表</a></p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 海洋@悟空 · 用 Pelican 构建</p>
+      <p class="footer-links">
+          <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
