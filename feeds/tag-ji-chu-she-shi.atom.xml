@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>邵海杨的技术博客 - 基础设施</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-ji-chu-she-shi.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-01T18:07:09.174016+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>数据中心建设方案汇报摘要</title><link href="https://shaohaiyang.github.io/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html" rel="alternate"/><published>2026-10-12T12:00:00+08:00</published><updated>2026-12-01T18:07:09.174016+08:00</updated><author><name>邵海杨</name></author><id>tag:shaohaiyang.github.io,2026-10-12:/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html</id><summary type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提 MySQL 主从，不是分布式数据库。 不做仲裁，不引入…&lt;/p&gt;</summary><content type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 基础设施</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-ji-chu-she-shi.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:26:23.882670+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>数据中心建设方案汇报摘要</title><link href="https://shaohaiyang.github.io/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html" rel="alternate"/><published>2026-10-12T12:00:00+08:00</published><updated>2026-12-19T09:26:23.882670+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-12:/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html</id><summary type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提 MySQL 主从，不是分布式数据库。 不做仲裁，不引入…&lt;/p&gt;</summary><content type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划
 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS&lt;/p&gt;
 &lt;h2 id="_1"&gt;一、需求前提&lt;/h2&gt;
 &lt;h3 id="1"&gt;1. 服务器总量&lt;/h3&gt;
@@ -57,13 +57,33 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;资源总量：
-| 项目       | 数值                  |
-|----------|---------------------|
-| CPU      | 约 176C              |
-| 内存       | 约 704GB             |
-| 非数据库 ECS | 18 台 × 8C32G + 400G |
-| 数据库机器    | 2 台，可挂大容量 ESSD      |&lt;/p&gt;
+&lt;p&gt;资源总量：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;数值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CPU&lt;/td&gt;
+&lt;td&gt;约 176C&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;内存&lt;/td&gt;
+&lt;td&gt;约 704GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;非数据库 ECS&lt;/td&gt;
+&lt;td&gt;18 台 × 8C32G + 400G&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;数据库机器&lt;/td&gt;
+&lt;td&gt;2 台，可挂大容量 ESSD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;h3 id="2"&gt;2. 图片数据前提&lt;/h3&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -311,23 +331,96 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;计算与内存：
-| 项目  | 5 台总量       | 故障 1 台后     | 需求    |
-|-----|-------------|-------------|-------|
-| CPU | 480C / 960T | 384C / 768T | 176C  |
-| 内存  | 1280GB      | 1024GB      | 704GB |&lt;/p&gt;
+&lt;p&gt;计算与内存：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;5 台总量&lt;/th&gt;
+&lt;th&gt;故障 1 台后&lt;/th&gt;
+&lt;th&gt;需求&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CPU&lt;/td&gt;
+&lt;td&gt;480C / 960T&lt;/td&gt;
+&lt;td&gt;384C / 768T&lt;/td&gt;
+&lt;td&gt;176C&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;内存&lt;/td&gt;
+&lt;td&gt;1280GB&lt;/td&gt;
+&lt;td&gt;1024GB&lt;/td&gt;
+&lt;td&gt;704GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;结论：CPU、内存均满足；内存故障一台后余量不算大，建议不做内存超分。
-Ceph EC 3+2 容量：
-| 规划  | 逻辑容量 | EC 3+2 裸容量 | 加 Ceph 开销 15% 后建议 |
-|-----|------|------------|-------------------|
-| 3 年 | 75TB | 125TB      | 145～150TB         |
-| 5 年 | 92TB | 153.3TB    | 180TB             |&lt;/p&gt;
-&lt;p&gt;推荐硬盘配置：
-| 方案          | HDD  | 裸容量   | EC 3+2 可用 | 故障 1 台后可用 | 是否满足 5 年 92TB |
-|-------------|------|-------|-----------|-----------|---------------|
-| 每台 10 × 4TB | 50 块 | 200TB | 120TB     | 81.6TB    | 满足，但故障后偏紧     |
-| 每台 8 × 6TB  | 40 块 | 240TB | 144TB     | 97.9TB    | 满足，推荐         |
-| 每台 10 × 6TB | 50 块 | 300TB | 180TB     | 122.4TB   | 很充足           |&lt;/p&gt;
+Ceph EC 3+2 容量：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;规划&lt;/th&gt;
+&lt;th&gt;逻辑容量&lt;/th&gt;
+&lt;th&gt;EC 3+2 裸容量&lt;/th&gt;
+&lt;th&gt;加 Ceph 开销 15% 后建议&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;3 年&lt;/td&gt;
+&lt;td&gt;75TB&lt;/td&gt;
+&lt;td&gt;125TB&lt;/td&gt;
+&lt;td&gt;145～150TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5 年&lt;/td&gt;
+&lt;td&gt;92TB&lt;/td&gt;
+&lt;td&gt;153.3TB&lt;/td&gt;
+&lt;td&gt;180TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;推荐硬盘配置：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;方案&lt;/th&gt;
+&lt;th&gt;HDD&lt;/th&gt;
+&lt;th&gt;裸容量&lt;/th&gt;
+&lt;th&gt;EC 3+2 可用&lt;/th&gt;
+&lt;th&gt;故障 1 台后可用&lt;/th&gt;
+&lt;th&gt;是否满足 5 年 92TB&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;每台 10 × 4TB&lt;/td&gt;
+&lt;td&gt;50 块&lt;/td&gt;
+&lt;td&gt;200TB&lt;/td&gt;
+&lt;td&gt;120TB&lt;/td&gt;
+&lt;td&gt;81.6TB&lt;/td&gt;
+&lt;td&gt;满足，但故障后偏紧&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;每台 8 × 6TB&lt;/td&gt;
+&lt;td&gt;40 块&lt;/td&gt;
+&lt;td&gt;240TB&lt;/td&gt;
+&lt;td&gt;144TB&lt;/td&gt;
+&lt;td&gt;97.9TB&lt;/td&gt;
+&lt;td&gt;满足，推荐&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;每台 10 × 6TB&lt;/td&gt;
+&lt;td&gt;50 块&lt;/td&gt;
+&lt;td&gt;300TB&lt;/td&gt;
+&lt;td&gt;180TB&lt;/td&gt;
+&lt;td&gt;122.4TB&lt;/td&gt;
+&lt;td&gt;很充足&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;推荐：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="mf"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;台&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;×&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="n"&gt;U12&lt;/span&gt;
 &lt;span class="n"&gt;单颗&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;EPYC&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;96&lt;/span&gt;&lt;span class="n"&gt;C&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;超线程&lt;/span&gt;

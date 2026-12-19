@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>绝影 X30 / X30 Pro 二次开发与实机操作说明 · 邵海杨的技术博客</title>
+  <title>绝影 X30 / X30 Pro 二次开发与实机操作说明 · 海洋@悟空的技术博客</title>
   <meta name="description" content="网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2....">
   <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
-  <link rel="alternate" type="application/atom+xml" title="邵海杨的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
+  <link rel="alternate" type="application/atom+xml" title="海洋@悟空的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
   
 <meta name="description" content="网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2...."><meta name="keywords" content="机器人"><meta name="keywords" content="具身智能"></head>
 <body>
@@ -15,7 +15,7 @@
       <a class="brand" href="https://shaohaiyang.github.io/">
         <span class="brand-mark">S</span>
         <span class="brand-text">
-          <strong>邵海杨的技术博客</strong>
+          <strong>海洋@悟空的技术博客</strong>
 <small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
       </a>
       <nav class="site-nav" aria-label="主导航">
@@ -35,7 +35,7 @@
     <div class="post-meta">
       <time datetime="2026-10-27T12:00:00+08:00">2026-10-27</time>
         <span>·</span><a href="https://shaohaiyang.github.io/category/ji-zhu-wen-zhang.html">技术文章</a>
-        <span>·</span><span>邵海杨</span>
+        <span>·</span><span>海洋@悟空</span>
     </div>
   </header>
 
@@ -122,25 +122,75 @@
 <li>确认机器人当前不在楼梯、斜坡或狭窄区域。</li>
 </ul>
 <h3 id="32">3.2 网络连接</h3>
-<p>本套姿态动作脚本只需要与<strong>运动主机</strong> 通信。电脑通过机器狗 WiFi 或尾部网口接入同一网段。
-| 设备/服务      | 默认地址            | 用途                        |
-|------------|-----------------|---------------------------|
-| 运动主机       | <code>192.168.1.103</code> | 接收 UDP 运动/姿态指令，端口 <code>43893</code> |
-| 感知主机       | <code>192.168.1.105</code> | 地形图、感知、充电；本套基础动作不依赖       |
-| 智能控制器/导航主机 | <code>192.168.1.106</code> | 导航、建图、巡检业务；本套基础动作不依赖      |</p>
+<p>本套姿态动作脚本只需要与<strong>运动主机</strong> 通信。电脑通过机器狗 WiFi 或尾部网口接入同一网段。</p>
+<table>
+<thead>
+<tr>
+<th>设备/服务</th>
+<th>默认地址</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运动主机</td>
+<td><code>192.168.1.103</code></td>
+<td>接收 UDP 运动/姿态指令，端口 <code>43893</code></td>
+</tr>
+<tr>
+<td>感知主机</td>
+<td><code>192.168.1.105</code></td>
+<td>地形图、感知、充电；本套基础动作不依赖</td>
+</tr>
+<tr>
+<td>智能控制器/导航主机</td>
+<td><code>192.168.1.106</code></td>
+<td>导航、建图、巡检业务；本套基础动作不依赖</td>
+</tr>
+</tbody>
+</table>
 <div class="highlight"><pre><span></span><code>ping 192.168.1.103
 </code></pre></div>
 
 <p>如果 ping 不通，先检查 WiFi/网线、电脑 IP 网段、路由器和机器狗电源，不要继续发送运动指令。</p>
 <h3 id="33-local_portports-bind-port">3.3 端口语义：local_port、ports 与 bind-port</h3>
-<p><strong>不要混淆三个端口</strong> <code>--bind-port</code> 不是根据 <code>local_port</code> 来的，而是必须等于 <code>network.toml</code> 中 <code>ports</code> 列表里分配给“开发机”的接收端口。
-| 位置                    | 含义                            | 示例                   |
-|-----------------------|-------------------------------|----------------------|
-| <code>192.168.1.103:43893</code> | 运动主机 UDP 控制接收端口，开发机向机器狗发指令时使用 | 固定                   |
-| <code>local_port = 43893</code>  | 运动主机本地 UDP 端口，不是开发机录制程序要绑定的端口 | 通常不修改                |
-| <code>ips = [...]</code>         | 状态上报的目标设备 IP 列表               | <code>192.168.1.50</code>       |
-| <code>ports = [...]</code>       | 与 <code>ips</code> 一一对应的目标接收端口           | <code>45000</code>              |
-| <code>--bind-port</code>         | 开发机程序在本机绑定的 UDP 接收端口          | 必须等于 <code>ports</code> 中开发机对应项 |</p>
+<p><strong>不要混淆三个端口</strong> <code>--bind-port</code> 不是根据 <code>local_port</code> 来的，而是必须等于 <code>network.toml</code> 中 <code>ports</code> 列表里分配给“开发机”的接收端口。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>192.168.1.103:43893</code></td>
+<td>运动主机 UDP 控制接收端口，开发机向机器狗发指令时使用</td>
+<td>固定</td>
+</tr>
+<tr>
+<td><code>local_port = 43893</code></td>
+<td>运动主机本地 UDP 端口，不是开发机录制程序要绑定的端口</td>
+<td>通常不修改</td>
+</tr>
+<tr>
+<td><code>ips = [...]</code></td>
+<td>状态上报的目标设备 IP 列表</td>
+<td><code>192.168.1.50</code></td>
+</tr>
+<tr>
+<td><code>ports = [...]</code></td>
+<td>与 <code>ips</code> 一一对应的目标接收端口</td>
+<td><code>45000</code></td>
+</tr>
+<tr>
+<td><code>--bind-port</code></td>
+<td>开发机程序在本机绑定的 UDP 接收端口</td>
+<td>必须等于 <code>ports</code> 中开发机对应项</td>
+</tr>
+</tbody>
+</table>
 <p>示例：</p>
 <div class="highlight"><pre><span></span><code>ips   = [&quot;192.168.1.105&quot;, &quot;192.168.1.106&quot;, &quot;192.168.1.50&quot;]
 ports = [43897,           43897,           45000]
@@ -349,16 +399,53 @@ python3 force_stand_pitch_motion.py \
 </table>
 <h2 id="8">8多轴并发健康操</h2>
 <p><code>force_stand_dance.py</code> 已改为基于 <code>x30_timeline.py</code> 的时间轴调度器。每个控制周期同时发送 LX/LY/RX/RY 四个轴，动作之间使用缓动插值，不再是一个动作执行完才执行下一个动作。
-<strong>并发示例</strong> 一个时间轴 step 的 <code>axes</code> 可以同时写多个轴： <code>{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}</code>。 播放器会在同一周期发送这四个轴，实现真正的同时动作。
-| 动作段        | 并发轴          | 说明                        |
-|------------|--------------|---------------------------|
-| 左三圈        | RX + LX      | 向左 Yaw 同时叠加侧倾，三次组合        |
-| 右三圈        | RX + LX      | 向右 Yaw 同时叠加反向侧倾           |
-| 身体扭扭       | LX + RX      | Roll 与 Yaw 同时反向扭动         |
-| 屁股扭扭       | RX + LY + RY | 左右 Yaw、身体升降和 Pitch 三轴并发   |
-| 抖抖手呀       | LX + RX      | 肩部 Roll 快速交替，叠加轻微 Yaw     |
-| 上下升降 / 抖抖脚 | LY + RY + LX | 身体高度随机升降，叠加小 Pitch 和 Roll |
-| 收尾点头       | RY           | 抬头/低头后回中                  |</p>
+<strong>并发示例</strong> 一个时间轴 step 的 <code>axes</code> 可以同时写多个轴： <code>{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}</code>。 播放器会在同一周期发送这四个轴，实现真正的同时动作。</p>
+<table>
+<thead>
+<tr>
+<th>动作段</th>
+<th>并发轴</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左三圈</td>
+<td>RX + LX</td>
+<td>向左 Yaw 同时叠加侧倾，三次组合</td>
+</tr>
+<tr>
+<td>右三圈</td>
+<td>RX + LX</td>
+<td>向右 Yaw 同时叠加反向侧倾</td>
+</tr>
+<tr>
+<td>身体扭扭</td>
+<td>LX + RX</td>
+<td>Roll 与 Yaw 同时反向扭动</td>
+</tr>
+<tr>
+<td>屁股扭扭</td>
+<td>RX + LY + RY</td>
+<td>左右 Yaw、身体升降和 Pitch 三轴并发</td>
+</tr>
+<tr>
+<td>抖抖手呀</td>
+<td>LX + RX</td>
+<td>肩部 Roll 快速交替，叠加轻微 Yaw</td>
+</tr>
+<tr>
+<td>上下升降 / 抖抖脚</td>
+<td>LY + RY + LX</td>
+<td>身体高度随机升降，叠加小 Pitch 和 Roll</td>
+</tr>
+<tr>
+<td>收尾点头</td>
+<td>RY</td>
+<td>抬头/低头后回中</td>
+</tr>
+</tbody>
+</table>
 <p><strong>参考手柄录制数据修正幅度</strong> 原先非身高动作只有约 3000，实机几乎不可见。新版所有非身高动作轴默认在 <code>22000~32000</code> 之间随机，身体高度 LY 也默认使用 <code>22000~32000</code>，并增加开场四轴并发大姿态和更长的保持时间。可用 <code>--amplitude-min/max</code> 和 <code>--height-min/max</code> 调整范围。</p>
 <h3 id="81">8.1 时间轴预览</h3>
 <div class="highlight"><pre><span></span><code>python3 force_stand_dance.py --dry-run --seed 42
@@ -970,7 +1057,7 @@ X30_MCP_DRY_RUN=1 python3 x30_mcp_server.py --transport stdio
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 邵海杨 · 用 Pelican 构建</p>
+      <p>© 2026 海洋@悟空 · 用 Pelican 构建</p>
       <p class="footer-links">
           <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
           <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>

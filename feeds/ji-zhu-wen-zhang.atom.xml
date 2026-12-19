@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>邵海杨的技术博客 - 技术文章</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/ji-zhu-wen-zhang.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-09T09:48:16.107675+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>绝影 X30 / X30 Pro 二次开发与实机操作说明</title><link href="https://shaohaiyang.github.io/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html" rel="alternate"/><published>2026-10-27T12:00:00+08:00</published><updated>2026-12-09T09:48:16.107675+08:00</updated><author><name>邵海杨</name></author><id>tag:shaohaiyang.github.io,2026-10-27:/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html</id><summary type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2. 操作总览 3. 设备、网络与端口 4.…&lt;/p&gt;</summary><content type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 技术文章</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/ji-zhu-wen-zhang.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:26:23.886670+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>绝影 X30 / X30 Pro 二次开发与实机操作说明</title><link href="https://shaohaiyang.github.io/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html" rel="alternate"/><published>2026-10-27T12:00:00+08:00</published><updated>2026-12-19T09:26:23.886670+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-27:/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html</id><summary type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2. 操作总览 3. 设备、网络与端口 4.…&lt;/p&gt;</summary><content type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理
 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28&lt;/p&gt;
 &lt;h2 id="_1"&gt;目录&lt;/h2&gt;
 &lt;p&gt;1. 安全须知 2. 操作总览 3. 设备、网络与端口 4. 开机并进入力控站立 5. SSH 登录与重启运动程序 6. 连接开发机与试运行 7. 单动作操作 8. 健康操组合动作 9. 手柄动作录制 10. FastMCP 与语音控制 11. 参数与安全基线 12. 紧急处理 13. 结束操作 14. 常见问题 附录：接口与状态速查&lt;/p&gt;
@@ -81,25 +81,75 @@
 &lt;li&gt;确认机器人当前不在楼梯、斜坡或狭窄区域。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id="32"&gt;3.2 网络连接&lt;/h3&gt;
-&lt;p&gt;本套姿态动作脚本只需要与&lt;strong&gt;运动主机&lt;/strong&gt; 通信。电脑通过机器狗 WiFi 或尾部网口接入同一网段。
-| 设备/服务      | 默认地址            | 用途                        |
-|------------|-----------------|---------------------------|
-| 运动主机       | &lt;code&gt;192.168.1.103&lt;/code&gt; | 接收 UDP 运动/姿态指令，端口 &lt;code&gt;43893&lt;/code&gt; |
-| 感知主机       | &lt;code&gt;192.168.1.105&lt;/code&gt; | 地形图、感知、充电；本套基础动作不依赖       |
-| 智能控制器/导航主机 | &lt;code&gt;192.168.1.106&lt;/code&gt; | 导航、建图、巡检业务；本套基础动作不依赖      |&lt;/p&gt;
+&lt;p&gt;本套姿态动作脚本只需要与&lt;strong&gt;运动主机&lt;/strong&gt; 通信。电脑通过机器狗 WiFi 或尾部网口接入同一网段。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;设备/服务&lt;/th&gt;
+&lt;th&gt;默认地址&lt;/th&gt;
+&lt;th&gt;用途&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;运动主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.103&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;接收 UDP 运动/姿态指令，端口 &lt;code&gt;43893&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;感知主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.105&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;地形图、感知、充电；本套基础动作不依赖&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;智能控制器/导航主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.106&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;导航、建图、巡检业务；本套基础动作不依赖&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ping 192.168.1.103
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;如果 ping 不通，先检查 WiFi/网线、电脑 IP 网段、路由器和机器狗电源，不要继续发送运动指令。&lt;/p&gt;
 &lt;h3 id="33-local_portports-bind-port"&gt;3.3 端口语义：local_port、ports 与 bind-port&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;不要混淆三个端口&lt;/strong&gt; &lt;code&gt;--bind-port&lt;/code&gt; 不是根据 &lt;code&gt;local_port&lt;/code&gt; 来的，而是必须等于 &lt;code&gt;network.toml&lt;/code&gt; 中 &lt;code&gt;ports&lt;/code&gt; 列表里分配给“开发机”的接收端口。
-| 位置                    | 含义                            | 示例                   |
-|-----------------------|-------------------------------|----------------------|
-| &lt;code&gt;192.168.1.103:43893&lt;/code&gt; | 运动主机 UDP 控制接收端口，开发机向机器狗发指令时使用 | 固定                   |
-| &lt;code&gt;local_port = 43893&lt;/code&gt;  | 运动主机本地 UDP 端口，不是开发机录制程序要绑定的端口 | 通常不修改                |
-| &lt;code&gt;ips = [...]&lt;/code&gt;         | 状态上报的目标设备 IP 列表               | &lt;code&gt;192.168.1.50&lt;/code&gt;       |
-| &lt;code&gt;ports = [...]&lt;/code&gt;       | 与 &lt;code&gt;ips&lt;/code&gt; 一一对应的目标接收端口           | &lt;code&gt;45000&lt;/code&gt;              |
-| &lt;code&gt;--bind-port&lt;/code&gt;         | 开发机程序在本机绑定的 UDP 接收端口          | 必须等于 &lt;code&gt;ports&lt;/code&gt; 中开发机对应项 |&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;不要混淆三个端口&lt;/strong&gt; &lt;code&gt;--bind-port&lt;/code&gt; 不是根据 &lt;code&gt;local_port&lt;/code&gt; 来的，而是必须等于 &lt;code&gt;network.toml&lt;/code&gt; 中 &lt;code&gt;ports&lt;/code&gt; 列表里分配给“开发机”的接收端口。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;位置&lt;/th&gt;
+&lt;th&gt;含义&lt;/th&gt;
+&lt;th&gt;示例&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.103:43893&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;运动主机 UDP 控制接收端口，开发机向机器狗发指令时使用&lt;/td&gt;
+&lt;td&gt;固定&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;local_port = 43893&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;运动主机本地 UDP 端口，不是开发机录制程序要绑定的端口&lt;/td&gt;
+&lt;td&gt;通常不修改&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;ips = [...]&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;状态上报的目标设备 IP 列表&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.50&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;ports = [...]&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;与 &lt;code&gt;ips&lt;/code&gt; 一一对应的目标接收端口&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;45000&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--bind-port&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;开发机程序在本机绑定的 UDP 接收端口&lt;/td&gt;
+&lt;td&gt;必须等于 &lt;code&gt;ports&lt;/code&gt; 中开发机对应项&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;示例：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ips   = [&amp;quot;192.168.1.105&amp;quot;, &amp;quot;192.168.1.106&amp;quot;, &amp;quot;192.168.1.50&amp;quot;]
 ports = [43897,           43897,           45000]
@@ -308,16 +358,53 @@ python3 force_stand_pitch_motion.py \
 &lt;/table&gt;
 &lt;h2 id="8"&gt;8多轴并发健康操&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;force_stand_dance.py&lt;/code&gt; 已改为基于 &lt;code&gt;x30_timeline.py&lt;/code&gt; 的时间轴调度器。每个控制周期同时发送 LX/LY/RX/RY 四个轴，动作之间使用缓动插值，不再是一个动作执行完才执行下一个动作。
-&lt;strong&gt;并发示例&lt;/strong&gt; 一个时间轴 step 的 &lt;code&gt;axes&lt;/code&gt; 可以同时写多个轴： &lt;code&gt;{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}&lt;/code&gt;。 播放器会在同一周期发送这四个轴，实现真正的同时动作。
-| 动作段        | 并发轴          | 说明                        |
-|------------|--------------|---------------------------|
-| 左三圈        | RX + LX      | 向左 Yaw 同时叠加侧倾，三次组合        |
-| 右三圈        | RX + LX      | 向右 Yaw 同时叠加反向侧倾           |
-| 身体扭扭       | LX + RX      | Roll 与 Yaw 同时反向扭动         |
-| 屁股扭扭       | RX + LY + RY | 左右 Yaw、身体升降和 Pitch 三轴并发   |
-| 抖抖手呀       | LX + RX      | 肩部 Roll 快速交替，叠加轻微 Yaw     |
-| 上下升降 / 抖抖脚 | LY + RY + LX | 身体高度随机升降，叠加小 Pitch 和 Roll |
-| 收尾点头       | RY           | 抬头/低头后回中                  |&lt;/p&gt;
+&lt;strong&gt;并发示例&lt;/strong&gt; 一个时间轴 step 的 &lt;code&gt;axes&lt;/code&gt; 可以同时写多个轴： &lt;code&gt;{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}&lt;/code&gt;。 播放器会在同一周期发送这四个轴，实现真正的同时动作。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;动作段&lt;/th&gt;
+&lt;th&gt;并发轴&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;左三圈&lt;/td&gt;
+&lt;td&gt;RX + LX&lt;/td&gt;
+&lt;td&gt;向左 Yaw 同时叠加侧倾，三次组合&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;右三圈&lt;/td&gt;
+&lt;td&gt;RX + LX&lt;/td&gt;
+&lt;td&gt;向右 Yaw 同时叠加反向侧倾&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;身体扭扭&lt;/td&gt;
+&lt;td&gt;LX + RX&lt;/td&gt;
+&lt;td&gt;Roll 与 Yaw 同时反向扭动&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;屁股扭扭&lt;/td&gt;
+&lt;td&gt;RX + LY + RY&lt;/td&gt;
+&lt;td&gt;左右 Yaw、身体升降和 Pitch 三轴并发&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;抖抖手呀&lt;/td&gt;
+&lt;td&gt;LX + RX&lt;/td&gt;
+&lt;td&gt;肩部 Roll 快速交替，叠加轻微 Yaw&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;上下升降 / 抖抖脚&lt;/td&gt;
+&lt;td&gt;LY + RY + LX&lt;/td&gt;
+&lt;td&gt;身体高度随机升降，叠加小 Pitch 和 Roll&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;收尾点头&lt;/td&gt;
+&lt;td&gt;RY&lt;/td&gt;
+&lt;td&gt;抬头/低头后回中&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;&lt;strong&gt;参考手柄录制数据修正幅度&lt;/strong&gt; 原先非身高动作只有约 3000，实机几乎不可见。新版所有非身高动作轴默认在 &lt;code&gt;22000~32000&lt;/code&gt; 之间随机，身体高度 LY 也默认使用 &lt;code&gt;22000~32000&lt;/code&gt;，并增加开场四轴并发大姿态和更长的保持时间。可用 &lt;code&gt;--amplitude-min/max&lt;/code&gt; 和 &lt;code&gt;--height-min/max&lt;/code&gt; 调整范围。&lt;/p&gt;
 &lt;h3 id="81"&gt;8.1 时间轴预览&lt;/h3&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python3 force_stand_dance.py --dry-run --seed 42

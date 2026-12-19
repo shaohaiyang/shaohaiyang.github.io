@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>邵海杨的技术博客</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/all.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-09T09:48:16.107675+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>各机型操作快捷键速查表（配套《速查卡》v1.1）</title><link href="https://shaohaiyang.github.io/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html" rel="alternate"/><published>2026-12-01T12:00:00+08:00</published><updated>2026-12-01T18:07:09.178015+08:00</updated><author><name>邵海杨</name></author><id>tag:shaohaiyang.github.io,2026-12-01:/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html</id><summary type="html">&lt;p&gt;用途：把每台设备的遥控器/App/语音/接口按键集中到一张表，现场可直接对照操作。 重要说明：按键因固件版本、遥控器批次、App 版本不同可能变化；下表来自各厂商官方文档/产品说明书，但最终以机身贴纸、遥控器丝印、官方 App“按键说明”和随机手册为准。首次操作须有熟练人员在场。 通用约定 --- 1. 宇树 Unitree G1（双足人形） 来源：宇树《G…&lt;/p&gt;</summary><content type="html">&lt;blockquote&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/all.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T09:26:23.886670+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>各机型操作快捷键速查表（配套《速查卡》v1.1）</title><link href="https://shaohaiyang.github.io/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html" rel="alternate"/><published>2026-12-01T12:00:00+08:00</published><updated>2026-12-09T10:32:44.723591+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-01:/articles/20261201-ge-ji-xing-cao-zuo-kuai-jie-jian-su-cha-biao.html</id><summary type="html">&lt;p&gt;用途：把每台设备的遥控器/App/语音/接口按键集中到一张表，现场可直接对照操作。 重要说明：按键因固件版本、遥控器批次、App 版本不同可能变化；下表来自各厂商官方文档/产品说明书，但最终以机身贴纸、遥控器丝印、官方 App“按键说明”和随机手册为准。首次操作须有熟练人员在场。 通用约定 --- 1. yushu G1（双足人形） 来源：yushu《G…&lt;/p&gt;</summary><content type="html">&lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;用途&lt;/strong&gt;：把每台设备的遥控器/App/语音/接口按键集中到一张表，现场可直接对照操作。
 &lt;strong&gt;重要说明&lt;/strong&gt;：按键因&lt;strong&gt;固件版本、遥控器批次、App 版本&lt;/strong&gt;不同可能变化；下表来自各厂商官方文档/产品说明书，但&lt;strong&gt;最终以机身贴纸、遥控器丝印、官方 App“按键说明”和随机手册为准&lt;/strong&gt;。首次操作须有熟练人员在场。&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -35,9 +35,9 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;hr&gt;
-&lt;h2 id="1-unitree-g1"&gt;1. 宇树 Unitree G1（双足人形）&lt;/h2&gt;
+&lt;h2 id="1-yushu-g1"&gt;1. yushu G1（双足人形）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;来源：宇树《G1 SDK 开发指南·遥控说明》与 SP4 软件更新说明。SP4 后：站立状态下部分组合键需&lt;strong&gt;长按 2 秒&lt;/strong&gt;生效，&lt;strong&gt;阻尼保护键需长按 5 秒&lt;/strong&gt;生效。&lt;/p&gt;
+&lt;p&gt;来源：yushu《G1 SDK 开发指南·遥控说明》与 SP4 软件更新说明。SP4 后：站立状态下部分组合键需&lt;strong&gt;长按 2 秒&lt;/strong&gt;生效，&lt;strong&gt;阻尼保护键需长按 5 秒&lt;/strong&gt;生效。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -154,9 +154,9 @@
 &lt;p&gt;&lt;strong&gt;常规开机流程&lt;/strong&gt;：开机 → 锁定站立（L2+UP）→ 零力矩（L2+Y）→ 走跑运控（R2+A）→ 演示 → 落座（L2+LEFT）→ 关机。
 &lt;strong&gt;躺倒开机&lt;/strong&gt;：确保胯部贴地 → 锁定站立 → 躺卧站立（L2+X）→ 演示 → 蹲站切换（L2+A）→ 关机。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="2-prime-q1"&gt;2. 启元 Prime Q1（小型双足人形）&lt;/h2&gt;
+&lt;h2 id="2-qiyuan-prime-q1"&gt;2. qiyuan Prime Q1（小型双足人形）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;来源：PrimeBOT 官方渠道与发布会报道。启元 Q1 &lt;strong&gt;以 App + 语音为主要交互&lt;/strong&gt;，官方未公开完整的物理遥控器键位表；早期规划遥控器控制，后新增“牵手跟随”。&lt;/p&gt;
+&lt;p&gt;来源：PrimeBOT 官方渠道与发布会报道。qiyuan Q1 &lt;strong&gt;以 App + 语音为主要交互&lt;/strong&gt;，官方未公开完整的物理遥控器键位表；早期规划遥控器控制，后新增“牵手跟随”。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -184,7 +184,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;App 配网绑定&lt;/td&gt;
-&lt;td&gt;PrimeBOT / 启元机器人 App 注册 → 开启蓝牙/Wi‑Fi → 一键配网&lt;/td&gt;
+&lt;td&gt;PrimeBOT / qiyuan jiqiren App 注册 → 开启蓝牙/Wi‑Fi → 一键配网&lt;/td&gt;
 &lt;td&gt;—&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
@@ -213,9 +213,9 @@
 &lt;p&gt;未查到官方公开的实体遥控器按键映射，请以随机附件的遥控器丝印与 App“按键说明”为准。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id="3-mini-pi-mini-pi-plus"&gt;3. 高擎 Mini Pi / Mini Pi plus（双足/人形开发平台）&lt;/h2&gt;
+&lt;h2 id="3-gaoqing-mini-pi-mini-pi-plus"&gt;3. gaoqing Mini Pi / Mini Pi plus（双足/人形开发平台）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;来源：高擎官方《From Scratch Doc·Interfaces》。该平台&lt;strong&gt;没有消费级“快捷键”&lt;/strong&gt;，全部通过 ROS2 话题/服务控制；下表为真实接口，不是 App 按钮。&lt;/p&gt;
+&lt;p&gt;来源：gaoqing官方《From Scratch Doc·Interfaces》。该平台&lt;strong&gt;没有消费级“快捷键”&lt;/strong&gt;，全部通过 ROS2 话题/服务控制；下表为真实接口，不是 App 按钮。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -282,9 +282,9 @@
 &lt;p&gt;安全红线：严禁 App、上位机、多个客户端同时下发指令；先 &lt;code&gt;/request_control&lt;/code&gt; 再动，结束 &lt;code&gt;/release_control&lt;/code&gt;。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id="4-bumi"&gt;4. 松延动力 小布米 Bumi（小型双足人形）&lt;/h2&gt;
+&lt;h2 id="4-songyan-dongli-bumi"&gt;4. songyan dongli 小布米 Bumi（小型双足人形）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;来源：松延动力官网产品页、官方 FAQ、OTA V3.0 公告。&lt;/p&gt;
+&lt;p&gt;来源：songyan dongli官网产品页、官方 FAQ、OTA V3.0 公告。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -346,9 +346,9 @@
 &lt;p&gt;能力边界：官方明确&lt;strong&gt;不支持自动避障、不支持上下楼梯&lt;/strong&gt;，仅平整硬地行走；遇障碍用 App 绕行。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id="5-unitree-go2-pro"&gt;5. 宇树 Unitree Go2 Pro（四足机器狗）&lt;/h2&gt;
+&lt;h2 id="5-yushu-go2-pro"&gt;5. yushu Go2 Pro（四足机器狗）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;来源：宇树 Go2 遥控器按键表（官方/经销商资料）。左摇杆=前后/平移，右摇杆=转向。&lt;/p&gt;
+&lt;p&gt;来源：yushu Go2 遥控器按键表（官方/经销商资料）。左摇杆=前后/平移，右摇杆=转向。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -485,9 +485,9 @@
 &lt;p&gt;修订对照：旧稿“L1+A 起立、L1+B 趴下、L1+X 阻尼”为错误组合，正确为 &lt;strong&gt;L2 系列&lt;/strong&gt;。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id="6-inffni-rover-x1"&gt;6. 越疆 INFFNI Rover X1（轮足/点足四足机器狗）&lt;/h2&gt;
+&lt;h2 id="6-yuejiang-inffni-rover-x1"&gt;6. yuejiang INFFNI Rover X1（轮足/点足四足机器狗）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;来源：越疆官网产品页、INFFNI ROVER 用户指南 v1.3、官方“按键随心定义”教程。官方提供&lt;strong&gt;遥控器按键自定义&lt;/strong&gt;，未公布固定键位映射表。&lt;/p&gt;
+&lt;p&gt;来源：yuejiang官网产品页、INFFNI ROVER 用户指南 v1.3、官方“按键随心定义”教程。官方提供&lt;strong&gt;遥控器按键自定义&lt;/strong&gt;，未公布固定键位映射表。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -554,9 +554,9 @@
 &lt;p&gt;具体键位请以随机遥控器丝印与 INFFNI ROVER App“按键说明”为准，不建议照搬其他机型组合。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id="7-d1-pro-edu"&gt;7. 智元酷拓 D1 Pro / Edu（四足机器狗）&lt;/h2&gt;
+&lt;h2 id="7-zhiyuan-kuotuo-d1-pro-edu"&gt;7. zhiyuan kuotuo D1 Pro / Edu（四足机器狗）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;来源：智元《D1 Pro 产品说明书 V2.0（2026-03-03）》；遥控器上方确认在 &lt;strong&gt;X 档位&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;来源：zhiyuan《D1 Pro 产品说明书 V2.0（2026-03-03）》；遥控器上方确认在 &lt;strong&gt;X 档位&lt;/strong&gt;。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -663,7 +663,7 @@
 &lt;p&gt;注意：部分第三方资料把 LB+X 写作“趴下”、LB+RB 写作“阻尼”，与官方说明书表述不同；&lt;strong&gt;以官方说明书和机身提示为准&lt;/strong&gt;。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id="8-x30-pro"&gt;8. 云深处 绝影 X30 Pro（四足工业机器狗）&lt;/h2&gt;
+&lt;h2 id="8-yunshenchu-x30-pro"&gt;8. yunshenchu 绝影 X30 Pro（四足工业机器狗）&lt;/h2&gt;
 &lt;blockquote&gt;
 &lt;p&gt;来源：《绝影 X30 Pro 产品手册 V1.0.0》。&lt;strong&gt;物理手柄键&lt;/strong&gt;与 &lt;strong&gt;App 界面按钮编号&lt;/strong&gt;分开列，勿混用。&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -804,9 +804,9 @@
 &lt;p&gt;&lt;strong&gt;标准顺序&lt;/strong&gt;：起立（A/㉑）→ 力控（B/㉗）→ 开始运动（物理键4/㉘）→ 摇杆行走；停止时先按开始/停止键，再按 A/㉑ 趴下。
 &lt;strong&gt;硬急停&lt;/strong&gt;：尾部独立物理急停按钮，仅用于冒烟、进水、严重失控；触发后须重启机器人。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="9-unitree-as2-20kg"&gt;9. 宇树 Unitree As2（消费级/科研，约 20kg）&lt;/h2&gt;
+&lt;h2 id="9-yushu-as2-20kg"&gt;9. yushu As2（消费级/科研，约 20kg）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;重要&lt;/strong&gt;：As2 与下面的 A2 是&lt;strong&gt;两个独立型号&lt;/strong&gt;，不可混用按键表。As2 归在宇树“消费级/科研”序列，A2 归在“行业级（星际猎影）”；原清单写“AS2”很可能指 As2。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;重要&lt;/strong&gt;：As2 与下面的 A2 是&lt;strong&gt;两个独立型号&lt;/strong&gt;，不可混用按键表。As2 归在yushu“消费级/科研”序列，A2 归在“行业级（星际猎影）”；原清单写“AS2”很可能指 As2。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -818,7 +818,7 @@
 &lt;tbody&gt;
 &lt;tr&gt;
 &lt;td&gt;官方按键资料&lt;/td&gt;
-&lt;td&gt;宇树文档中心设有《As2 遥控器说明》，但本次未能取得其完整键位表&lt;/td&gt;
+&lt;td&gt;yushu文档中心设有《As2 遥控器说明》，但本次未能取得其完整键位表&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;已知硬件&lt;/td&gt;
@@ -826,7 +826,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;通用逻辑（&lt;strong&gt;待官方手册确认&lt;/strong&gt;）&lt;/td&gt;
-&lt;td&gt;宇树四足常见：L2+A 站立锁定/卧倒、L2+B 阻尼、L2+Start 跑步、L2+X 摔倒恢复&lt;/td&gt;
+&lt;td&gt;yushu四足常见：L2+A 站立锁定/卧倒、L2+B 阻尼、L2+Start 跑步、L2+X 摔倒恢复&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;操作建议&lt;/td&gt;
@@ -842,9 +842,9 @@
 &lt;p&gt;本表刻意留空具体键位，避免把未核实的组合键当作事实下发——这正是现场安全最需要谨慎的地方。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
-&lt;h2 id="10-unitree-a2-3742kg"&gt;10. 宇树 Unitree A2（行业级“星际猎影”，约 37–42kg）&lt;/h2&gt;
+&lt;h2 id="10-yushu-a2-3742kg"&gt;10. yushu A2（行业级“星际猎影”，约 37–42kg）&lt;/h2&gt;
 &lt;blockquote&gt;
-&lt;p&gt;来源：宇树《A2 遥控器说明》（更新时间 2026-06-15）。标配 R3 遥控器，出厂已绑定。&lt;/p&gt;
+&lt;p&gt;来源：yushu《A2 遥控器说明》（更新时间 2026-06-15）。标配 R3 遥控器，出厂已绑定。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -973,7 +973,7 @@
 &lt;td&gt;L2+X（躺卧站立）&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;启元 Q1&lt;/td&gt;
+&lt;td&gt;qiyuan Q1&lt;/td&gt;
 &lt;td&gt;App/语音“启仔”&lt;/td&gt;
 &lt;td&gt;App 动作面板&lt;/td&gt;
 &lt;td&gt;App/机身急停&lt;/td&gt;
@@ -1042,25 +1042,25 @@
 &lt;/blockquote&gt;
 &lt;h2 id="_3"&gt;数据来源&lt;/h2&gt;
 &lt;ol&gt;
-&lt;li&gt;宇树 G1 SDK 开发指南·遥控说明：https://support.unitree.com/home/zh/G1_developer/remote_control&lt;/li&gt;
-&lt;li&gt;宇树 A2 遥控器说明：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/a2_remote_control&lt;/li&gt;
-&lt;li&gt;宇树文档中心（型号列表）：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/as2_remote_control&lt;/li&gt;
-&lt;li&gt;宇树 Go2 遥控器按键表：https://3dmart.com.tw/shop/unitree-go2&lt;/li&gt;
-&lt;li&gt;智元 D1 Pro 产品说明书 V2.0：https://cdn.robotshop.com/media/A/Agb/RB-Agb-03/pdf/AGIBOT%20D1%20Pro%20Product%20Manual%20_CN&amp;amp;EN_v2.0_20260303.pdf&lt;/li&gt;
+&lt;li&gt;yushu G1 SDK 开发指南·遥控说明：https://support.unitree.com/home/zh/G1_developer/remote_control&lt;/li&gt;
+&lt;li&gt;yushu A2 遥控器说明：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/a2_remote_control&lt;/li&gt;
+&lt;li&gt;yushu文档中心（型号列表）：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/as2_remote_control&lt;/li&gt;
+&lt;li&gt;yushu Go2 遥控器按键表：https://3dmart.com.tw/shop/unitree-go2&lt;/li&gt;
+&lt;li&gt;zhiyuan D1 Pro 产品说明书 V2.0：https://cdn.robotshop.com/media/A/Agb/RB-Agb-03/pdf/AGIBOT%20D1%20Pro%20Product%20Manual%20_CN&amp;amp;EN_v2.0_20260303.pdf&lt;/li&gt;
 &lt;li&gt;绝影 X30 Pro 产品手册 V1.0.0：https://content.gitbook.com/content/kEc7qoKy3KbMgmzFTTQ9/blobs/t7uKscm9N2Qd87eRpIla/绝影X30%20Pro产品手册.pdf&lt;/li&gt;
-&lt;li&gt;高擎 Mini Pi plus Interfaces：https://www.hightorque.cn/pi-plus-from-scratch/reference/interfaces/&lt;/li&gt;
-&lt;li&gt;松延 Bumi 官方 FAQ：http://web.noetixrobotics.com/docs/其他使用文档/小布米常见问题FAQ&lt;/li&gt;
-&lt;li&gt;越疆 Rover X1 产品页：https://www.dobot.cn/products/humanoid-robots/rover-x1.html&lt;/li&gt;
-&lt;li&gt;启元 Q1 资料（RobotHub）：https://www.robothub.app/zh/robots/swancor-q1&lt;/li&gt;
+&lt;li&gt;gaoqing Mini Pi plus Interfaces：https://www.hightorque.cn/pi-plus-from-scratch/reference/interfaces/&lt;/li&gt;
+&lt;li&gt;songyan Bumi 官方 FAQ：http://web.noetixrobotics.com/docs/其他使用文档/小布米常见问题FAQ&lt;/li&gt;
+&lt;li&gt;yuejiang Rover X1 产品页：https://www.dobot.cn/products/humanoid-robots/rover-x1.html&lt;/li&gt;
+&lt;li&gt;qiyuan Q1 资料（RobotHub）：https://www.robothub.app/zh/robots/swancor-q1&lt;/li&gt;
 &lt;/ol&gt;
 &lt;blockquote&gt;
 &lt;p&gt;免责声明：本表基于公开资料整理，不能替代厂商随机手册与现场培训。按键、菜单与参数以设备实物及官方最新文档为准；作业安全由现场负责人最终确认。&lt;/p&gt;
-&lt;/blockquote&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>机器人设备清单与“六步操作”速查卡（修订版 v1.1）</title><link href="https://shaohaiyang.github.io/articles/20261130-ji-qi-ren-she-bei-qing-dan-yu-liu-bu-cao-zuo-su-cha-qia-xiu-ding-ban-v1-1.html" rel="alternate"/><published>2026-11-30T12:00:00+08:00</published><updated>2026-12-01T18:07:09.102019+08:00</updated><author><name>邵海杨</name></author><id>tag:shaohaiyang.github.io,2026-11-30:/articles/20261130-ji-qi-ren-she-bei-qing-dan-yu-liu-bu-cao-zuo-su-cha-qia-xiu-ding-ban-v1-1.html</id><summary type="html">&lt;p&gt;版本：v1.1（核实修订版） 修订日期：2026-11-30 适用对象：现场操作员、活动执行、日常运维 重要说明：不同批次、固件版本、App 版本的按键/菜单可能不同。本文把动作统一为“开机→激活/连接→切换状态→趴下→休息→关机”六步；涉及具体组合键时，以机身铭牌、遥控器贴纸、官方 App 和随机手册为准。首次操作必须有供应商培训或熟练人员在场。 本次修订…&lt;/p&gt;</summary><content type="html">&lt;blockquote&gt;
+&lt;/blockquote&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>机器人设备清单与“六步操作”速查卡（修订版 v1.1）</title><link href="https://shaohaiyang.github.io/articles/20261130-ji-qi-ren-she-bei-qing-dan-yu-liu-bu-cao-zuo-su-cha-qia-xiu-ding-ban-v1-1.html" rel="alternate"/><published>2026-11-30T12:00:00+08:00</published><updated>2026-12-09T10:32:44.723591+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-11-30:/articles/20261130-ji-qi-ren-she-bei-qing-dan-yu-liu-bu-cao-zuo-su-cha-qia-xiu-ding-ban-v1-1.html</id><summary type="html">&lt;p&gt;版本：v1.1（核实修订版） 修订日期：2026-11-30 适用对象：现场操作员、活动执行、日常运维 重要说明：不同批次、固件版本、App 版本的按键/菜单可能不同。本文把动作统一为“开机→激活/连接→切换状态→趴下→休息→关机”六步；涉及具体组合键时，以机身铭牌、遥控器贴纸、官方 App 和随机手册为准。首次操作必须有供应商培训或熟练人员在场。 本次修订…&lt;/p&gt;</summary><content type="html">&lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;版本&lt;/strong&gt;：v1.1（核实修订版）
 &lt;strong&gt;修订日期&lt;/strong&gt;：2026-11-30
 &lt;strong&gt;适用对象&lt;/strong&gt;：现场操作员、活动执行、日常运维
 &lt;strong&gt;重要说明&lt;/strong&gt;：不同批次、固件版本、App 版本的按键/菜单可能不同。本文把动作统一为“开机→激活/连接→切换状态→趴下→休息→关机”六步；涉及具体组合键时，以机身铭牌、遥控器贴纸、官方 App 和随机手册为准。首次操作必须有供应商培训或熟练人员在场。
-&lt;strong&gt;本次修订&lt;/strong&gt;：对照各厂商官方手册/官网/官方 FAQ 后，更正了云深处 X30 Pro 手柄键位、宇树 Go2 遥控器 L1/L2 组合、越疆 INFFNI 品牌与 App 名、启元 PrimeBOT、松延 NOETIX Run 与语音能力、高擎 Mini Pi 控制入口、宇树 As2/A2 双型号区分；并新增第 5 章“补充操作指南”。逐项更正见&lt;strong&gt;附录 A&lt;/strong&gt;。配套《各机型操作快捷键速查表》含每款设备的完整按键表。&lt;/p&gt;
+&lt;strong&gt;本次修订&lt;/strong&gt;：对照各厂商官方手册/官网/官方 FAQ 后，更正了yunshenchu X30 Pro 手柄键位、yushu Go2 遥控器 L1/L2 组合、yuejiang INFFNI 品牌与 App 名、qiyuan PrimeBOT、songyan NOETIX Run 与语音能力、gaoqing Mini Pi 控制入口、yushu As2/A2 双型号区分；并新增第 5 章“补充操作指南”。逐项更正见&lt;strong&gt;附录 A&lt;/strong&gt;。配套《各机型操作快捷键速查表》含每款设备的完整按键表。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
 &lt;h2 id="0-6"&gt;0. 先记住 6 条安全规则&lt;/h2&gt;
@@ -1090,25 +1090,25 @@
 &lt;tbody&gt;
 &lt;tr&gt;
 &lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;宇树 Unitree G1&lt;/td&gt;
+&lt;td&gt;yushu G1&lt;/td&gt;
 &lt;td&gt;双足人形&lt;/td&gt;
-&lt;td&gt;Unitree 官方 App + 遥控手柄&lt;/td&gt;
+&lt;td&gt;yushu 官方 App + 遥控手柄&lt;/td&gt;
 &lt;td&gt;App 登录、扫码/序列号绑定、固件升级、关节校准&lt;/td&gt;
 &lt;td&gt;App 急停/机身急停；异常时直接断电池&lt;/td&gt;
 &lt;td&gt;先坐/趴/站立锁定，再关手柄、长按机身电源、关电池&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;启元 Prime Q1（启元 Q1）&lt;/td&gt;
+&lt;td&gt;qiyuan Prime Q1（qiyuan Q1）&lt;/td&gt;
 &lt;td&gt;小型双足人形（88cm/约16kg）&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;PrimeBOT / 启元机器人 App&lt;/strong&gt; + 语音交互&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;PrimeBOT / qiyuan jiqiren App&lt;/strong&gt; + 语音交互&lt;/td&gt;
 &lt;td&gt;App 注册、蓝牙/Wi‑Fi 配网绑定、按提示完成初始化&lt;/td&gt;
 &lt;td&gt;App 急停/机身急停/断电&lt;/td&gt;
 &lt;td&gt;低姿态→退 App→长按电源&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;高擎 Mini Pi / Mini Pi plus&lt;/td&gt;
+&lt;td&gt;gaoqing Mini Pi / Mini Pi plus&lt;/td&gt;
 &lt;td&gt;小型双足/人形&lt;strong&gt;开发平台&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;&lt;strong&gt;SDK（Python/C++）+ ROS1/ROS2 + 上位机；无通用消费 App&lt;/strong&gt;&lt;/td&gt;
 &lt;td&gt;首次上电、零点标定、配置 CAN-FD 与 URDF&lt;/td&gt;
@@ -1117,7 +1117,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;4&lt;/td&gt;
-&lt;td&gt;松延动力 小布米 Bumi&lt;/td&gt;
+&lt;td&gt;songyan dongli 小布米 Bumi&lt;/td&gt;
 &lt;td&gt;小型双足人形（98cm/17kg）&lt;/td&gt;
 &lt;td&gt;&lt;strong&gt;NOETIX Run App&lt;/strong&gt;（无独立遥控器）&lt;/td&gt;
 &lt;td&gt;App 登录、同一 Wi‑Fi 下机身按键 4 秒自动配对&lt;/td&gt;
@@ -1126,16 +1126,16 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;5&lt;/td&gt;
-&lt;td&gt;宇树 Go2 Pro&lt;/td&gt;
+&lt;td&gt;yushu Go2 Pro&lt;/td&gt;
 &lt;td&gt;四足机器狗&lt;/td&gt;
-&lt;td&gt;Unitree Go App + 遥控手柄&lt;/td&gt;
+&lt;td&gt;yushu Go App + 遥控手柄&lt;/td&gt;
 &lt;td&gt;App 登录、连机器人 Wi‑Fi、扫码激活、OTA&lt;/td&gt;
 &lt;td&gt;机身急停按钮/App 急停&lt;/td&gt;
 &lt;td&gt;先趴下、退 App、关手柄，再关机&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;6&lt;/td&gt;
-&lt;td&gt;越疆 &lt;strong&gt;INFFNI&lt;/strong&gt; Rover X1&lt;/td&gt;
+&lt;td&gt;yuejiang &lt;strong&gt;INFFNI&lt;/strong&gt; Rover X1&lt;/td&gt;
 &lt;td&gt;轮足/点足四足机器狗&lt;/td&gt;
 &lt;td&gt;&lt;strong&gt;INFFNI ROVER App&lt;/strong&gt; + 手持遥控器&lt;/td&gt;
 &lt;td&gt;App 注册、蓝牙配对 + Wi‑Fi/4G（视版本）、激活/OTA&lt;/td&gt;
@@ -1144,7 +1144,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;7&lt;/td&gt;
-&lt;td&gt;智元酷拓 D1 Pro / Edu&lt;/td&gt;
+&lt;td&gt;zhiyuan kuotuo D1 Pro / Edu&lt;/td&gt;
 &lt;td&gt;四足机器狗&lt;/td&gt;
 &lt;td&gt;手持遥控器为主；Edu 版提供 SDK&lt;/td&gt;
 &lt;td&gt;遥控器对频、网络/固件按版本配置&lt;/td&gt;
@@ -1153,7 +1153,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;8&lt;/td&gt;
-&lt;td&gt;云深处 绝影 X30 Pro&lt;/td&gt;
+&lt;td&gt;yunshenchu 绝影 X30 Pro&lt;/td&gt;
 &lt;td&gt;四足工业机器狗（约56kg）&lt;/td&gt;
 &lt;td&gt;专用遥控手柄 + 官方 App&lt;/td&gt;
 &lt;td&gt;出厂已配置；首次由厂家/集成商完成配对和参数&lt;/td&gt;
@@ -1162,9 +1162,9 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;9&lt;/td&gt;
-&lt;td&gt;宇树 Unitree &lt;strong&gt;As2 / A2&lt;/strong&gt;（&lt;strong&gt;两个不同型号，见说明&lt;/strong&gt;）&lt;/td&gt;
+&lt;td&gt;yushu &lt;strong&gt;As2 / A2&lt;/strong&gt;（&lt;strong&gt;两个不同型号，见说明&lt;/strong&gt;）&lt;/td&gt;
 &lt;td&gt;As2：消费级/科研四足（约20kg）；A2：行业级“星际猎影”（约37–42kg）&lt;/td&gt;
-&lt;td&gt;宇树官方 App + 遥控手柄（A2 标配 R3 手柄）&lt;/td&gt;
+&lt;td&gt;yushu官方 App + 遥控手柄（A2 标配 R3 手柄）&lt;/td&gt;
 &lt;td&gt;App 登录、扫码绑定、OTA&lt;/td&gt;
 &lt;td&gt;机身急停/App 急停&lt;/td&gt;
 &lt;td&gt;先趴下、退 App、关手柄、长按电源；&lt;strong&gt;A2 双电池热插拔，日常无需关电池&lt;/strong&gt;&lt;/td&gt;
@@ -1172,7 +1172,7 @@
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;blockquote&gt;
-&lt;p&gt;说明：第 9 项原稿写“AS2（如实际为 A2）”。经核实，宇树文档中心&lt;strong&gt;同时存在 As2 与 A2 两个独立型号&lt;/strong&gt;：&lt;strong&gt;As2&lt;/strong&gt; 属“消费级/科研”序列（约 20kg，AS2 EDU 标准版），&lt;strong&gt;A2&lt;/strong&gt; 属“行业级”序列（2025-08 发布的“星际猎影”，约 37–42kg，双电池热插拔）。请按&lt;strong&gt;机身铭牌确认具体型号&lt;/strong&gt;后使用对应手册与遥控器键位，两者键位不可混用。A2 安全距离 3 m。第 2、4、6、7 项的 App 名称以机身二维码/官方应用商店下载为准。&lt;/p&gt;
+&lt;p&gt;说明：第 9 项原稿写“AS2（如实际为 A2）”。经核实，yushu文档中心&lt;strong&gt;同时存在 As2 与 A2 两个独立型号&lt;/strong&gt;：&lt;strong&gt;As2&lt;/strong&gt; 属“消费级/科研”序列（约 20kg，AS2 EDU 标准版），&lt;strong&gt;A2&lt;/strong&gt; 属“行业级”序列（2025-08 发布的“星际猎影”，约 37–42kg，双电池热插拔）。请按&lt;strong&gt;机身铭牌确认具体型号&lt;/strong&gt;后使用对应手册与遥控器键位，两者键位不可混用。A2 安全距离 3 m。第 2、4、6、7 项的 App 名称以机身二维码/官方应用商店下载为准。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;hr&gt;
 &lt;h2 id="2"&gt;2. 六步操作速查表&lt;/h2&gt;
@@ -1190,7 +1190,7 @@
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
-&lt;td&gt;Unitree G1&lt;/td&gt;
+&lt;td&gt;yushu G1&lt;/td&gt;
 &lt;td&gt;电池开关→机身电源→手柄电源→App 连接&lt;/td&gt;
 &lt;td&gt;首次 App 登录+扫码绑定+固件/校准；已激活跳过&lt;/td&gt;
 &lt;td&gt;App：站立/阻尼/行走；先起立再行走&lt;/td&gt;
@@ -1199,7 +1199,7 @@
 &lt;td&gt;坐/趴稳→退 App→关手柄→长按电源→关电池&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;启元 Q1&lt;/td&gt;
+&lt;td&gt;qiyuan Q1&lt;/td&gt;
 &lt;td&gt;电池→机身电源→PrimeBOT App/语音&lt;/td&gt;
 &lt;td&gt;App 注册+蓝牙/Wi‑Fi 配网+初始化&lt;/td&gt;
 &lt;td&gt;App/语音：待机→站立→行走&lt;/td&gt;
@@ -1208,7 +1208,7 @@
 &lt;td&gt;低姿态→退 App→长按电源&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;高擎 Mini Pi&lt;/td&gt;
+&lt;td&gt;gaoqing Mini Pi&lt;/td&gt;
 &lt;td&gt;电池→机身电源→上位机/ROS2&lt;/td&gt;
 &lt;td&gt;首次零点标定+网络配置+固件确认&lt;/td&gt;
 &lt;td&gt;先 &lt;code&gt;/request_control&lt;/code&gt; 取得独占控制权，再下发策略；先起立再行走&lt;/td&gt;
@@ -1217,7 +1217,7 @@
 &lt;td&gt;停策略→&lt;code&gt;/release_control&lt;/code&gt;→断电&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;松延 Bumi&lt;/td&gt;
+&lt;td&gt;songyan Bumi&lt;/td&gt;
 &lt;td&gt;电池→机身电源→NOETIX Run App&lt;/td&gt;
 &lt;td&gt;App 登录+同一 Wi‑Fi+机身按键 4 秒自动配对&lt;/td&gt;
 &lt;td&gt;App：待机→站立→行走（&lt;strong&gt;不支持语音驱动行走&lt;/strong&gt;）&lt;/td&gt;
@@ -1227,7 +1227,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;Go2 Pro&lt;/td&gt;
-&lt;td&gt;电池开关→手柄电源→Unitree Go 自动连接&lt;/td&gt;
+&lt;td&gt;电池开关→手柄电源→yushu Go 自动连接&lt;/td&gt;
 &lt;td&gt;首次 App 登录+连 Wi‑Fi+扫码激活&lt;/td&gt;
 &lt;td&gt;App：站立/趴下/阻尼/坐姿；手柄常用 &lt;strong&gt;L2+A 站立锁定、L2+B 阻尼、L2+X 摔倒恢复&lt;/strong&gt;（以贴纸为准）&lt;/td&gt;
 &lt;td&gt;松摇杆停步→趴下键/App 趴下→等腹部落地&lt;/td&gt;
@@ -1262,8 +1262,8 @@
 &lt;td&gt;必须趴下→按机身电源→灯灭→手柄长按关机&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;宇树 As2/A2&lt;/td&gt;
-&lt;td&gt;电池→手柄→宇树 App 自动连接&lt;/td&gt;
+&lt;td&gt;yushu As2/A2&lt;/td&gt;
+&lt;td&gt;电池→手柄→yushu App 自动连接&lt;/td&gt;
 &lt;td&gt;App 登录+扫码绑定+OTA&lt;/td&gt;
 &lt;td&gt;App：站立/趴下/阻尼；先起立再行走（&lt;strong&gt;键位按实际型号手册&lt;/strong&gt;）&lt;/td&gt;
 &lt;td&gt;停步→趴下键/App&lt;/td&gt;
@@ -1274,18 +1274,18 @@
 &lt;/table&gt;
 &lt;hr&gt;
 &lt;h2 id="3"&gt;3. 分设备操作卡&lt;/h2&gt;
-&lt;h3 id="31-unitree-g1"&gt;3.1 宇树 Unitree G1（双足人形）&lt;/h3&gt;
+&lt;h3 id="31-yushu-g1"&gt;3.1 yushu G1（双足人形）&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt; ①放置在平整地面/吊架保护范围内，周围 2 m 清场；②打开电池开关→机身电源，观察指示灯与故障提示；③打开手柄，手机 Unitree App 等待自动连接；④确认电量、急停状态、关节温度/故障码。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt; ①放置在平整地面/吊架保护范围内，周围 2 m 清场；②打开电池开关→机身电源，观察指示灯与故障提示；③打开手柄，手机 yushu App 等待自动连接；④确认电量、急停状态、关节温度/故障码。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt; 仅首次/恢复出厂/换绑手机需要：App 登录→连接机器人 Wi‑Fi/蓝牙→扫机身二维码或输入序列号→按提示完成激活、固件升级与关节校准。已激活设备日常跳过；若提示“未激活”，不要强行进入行走。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;切换状态&lt;/strong&gt; App 控制页选择“站立/阻尼/行走”等；先起立再行走。手柄组合键因批次/固件不同，以贴纸与 App“按键说明”为准。任何人形机器人不要在站立状态随意切“阻尼/零力矩”，否则可能直接摔倒。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;趴下&lt;/strong&gt; 松开摇杆等完全停步→按 App“趴下”或手柄趴下键→等落地、关节锁定、指示灯稳定后再靠近。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;休息&lt;/strong&gt; 优先官方“坐姿/蹲姿/休息”动作；没有坐姿动作时保持站立锁定并安排保护员/支架。不建议用“急停”或“断使能”当休息，容易突然失力。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt; 坐稳/趴稳→退出 App→关闭手柄→长按机身电源至灯灭→关闭电池开关。搬运/换电时等关节完全停止后再操作。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="32-prime-q1"&gt;3.2 启元 Prime Q1（小型双足人形）&lt;/h3&gt;
+&lt;h3 id="32-qiyuan-prime-q1"&gt;3.2 qiyuan Prime Q1（小型双足人形）&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt;：电池→机身电源→PrimeBOT（启元机器人）App 或语音唤醒→等待自检与连接；确认电量与急停状态。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt;：电池→机身电源→PrimeBOT（qiyuan jiqiren）App 或语音唤醒→等待自检与连接；确认电量与急停状态。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt;：首次用 PrimeBOT App 注册/登录→开启蓝牙与 Wi‑Fi→按提示一键配网绑定→完成初始化/固件更新。已激活跳过。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;切换状态&lt;/strong&gt;：App/语音进入“待机→站立→行走”；Q1 全身 22 个柔顺力控自由度，支持摔倒后自行爬起，但首次仍建议保护员在场；行走前清场。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;趴下&lt;/strong&gt;：停止行走→App“趴下/坐下”→等机身稳定落地。无对应动作时保持站立锁定并使用支架，不要强行掰关节。&lt;/li&gt;
@@ -1293,7 +1293,7 @@
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt;：低姿态→退出 App→长按机身电源至灯灭→必要时断电。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;注意&lt;/strong&gt;：Q1 为 88cm/约16kg 的“背包级”个人机器人，定位为陪伴与教育，不具备高位作业与重载能力；App 名称/菜单可能随版本变化，以官方应用商店下载的版本为准。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="33-mini-pi-mini-pi-plus"&gt;3.3 高擎 Mini Pi / Mini Pi plus（双足/人形开发平台）&lt;/h3&gt;
+&lt;h3 id="33-gaoqing-mini-pi-mini-pi-plus"&gt;3.3 gaoqing Mini Pi / Mini Pi plus（双足/人形开发平台）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt;：电池→机身电源→上位机/ROS2 连接→等待自检；首次使用先确认急停与支撑保护。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;激活/配置&lt;/strong&gt;：这是&lt;strong&gt;开源开发平台，没有通用消费 App&lt;/strong&gt;。首次需完成零点标定（&lt;code&gt;/reset_zero&lt;/code&gt;，须在无活动控制会话且机器人物理稳定的前提下）、网络配置、固件确认与 URDF 加载；按官方《From Scratch Doc》文档操作。&lt;/li&gt;
@@ -1303,7 +1303,7 @@
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt;：停止策略→&lt;code&gt;/release_control&lt;/code&gt; 释放控制权→长按电源→断电池。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;注意&lt;/strong&gt;：Mini Pi 为 520mm/7kg/12DOF 双足机器人，Mini Pi plus 为 650–756mm/10–15kg/22–27DOF 人形平台；两者均为科研教育开发平台，非消费级“开箱即走”产品。首次站立建议用吊架/保护绳，确认关节方向与零点无误后再落地行走。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="34-bumi"&gt;3.4 松延动力 小布米 Bumi（小型双足人形）&lt;/h3&gt;
+&lt;h3 id="34-songyan-dongli-bumi"&gt;3.4 songyan dongli 小布米 Bumi（小型双足人形）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt;：电池→机身电源→NOETIX Run App 开机→等待连接和自检。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt;：App 登录→机身按键短按+长按 4 秒→同一 Wi‑Fi 下 App 自动配对（OTA V3.0 支持自动配对与断线重连）；已激活日常跳过。&lt;/li&gt;
@@ -1313,16 +1313,16 @@
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt;：低姿态→停止动作→退出 App→关遥控→长按电源。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;注意&lt;/strong&gt;：官方明确 Bumi &lt;strong&gt;暂不支持自动避障、暂不支持上下楼梯&lt;/strong&gt;，仅在平整硬质地面行走，遇到障碍物须用 App 操控绕行，避免碰撞损伤。背后把手仅用于应急场景下人工搬运/提起。支持群控的机型为 Bumi MAX/新春特别款/EDU 版，需二次开发实现。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="35-go2-pro"&gt;3.5 宇树 Go2 Pro（四足机器狗）&lt;/h3&gt;
+&lt;h3 id="35-yushu-go2-pro"&gt;3.5 yushu Go2 Pro（四足机器狗）&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt; ①放平整地面，确认腹部电池开关打开；②按机身电源等待自检；③长按手柄电源，打开 Unitree Go App 等待自动连接；④确认电量、急停状态与网络。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt; ①放平整地面，确认腹部电池开关打开；②按机身电源等待自检；③长按手柄电源，打开 yushu Go App 等待自动连接；④确认电量、急停状态与网络。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt; 仅首次：App 登录→手机连机器人 Wi‑Fi→扫机身二维码/输入序列号→按提示激活并升级固件。已激活后开机自动连接。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;切换状态&lt;/strong&gt; App 控制页选择“站立/趴下/阻尼/坐姿”等；先起立再行走。&lt;strong&gt;手柄常用组合（以贴纸/App 按键说明为准）&lt;/strong&gt;：L2+A 站立锁定（再按一次进入卧倒）、L2+B 阻尼（软急停）、L2+X 摔倒后恢复站立；START 单击唤醒/解锁、双击进入行走模式；SELECT 执行姿势指令（如坐下）。&lt;strong&gt;旧稿中的 L1+A/L1+B/L1+X 为跳舞等自定义动作，不能用于起立/趴下/阻尼。&lt;/strong&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;趴下&lt;/strong&gt; 松开摇杆等停止踏步→按趴下键或 App“趴下”→等腹部落地、关节锁定后再靠近。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;休息&lt;/strong&gt; 优先官方“坐姿”；无坐姿时用“趴下+阻尼/待机”，保持开机与急停可用。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt; 先趴下稳定→退 App→关手柄→长按机身电源/关电池开关，确认指示灯灭。长期存放每 3 个月补电一次（见 5.1）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="36-inffni-rover-x1"&gt;3.6 越疆 INFFNI Rover X1（轮足/点足四足机器狗）&lt;/h3&gt;
+&lt;h3 id="36-yuejiang-inffni-rover-x1"&gt;3.6 yuejiang INFFNI Rover X1（轮足/点足四足机器狗）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt;：打开电池/机身电源→INFFNI ROVER App 或手持遥控器开机→按提示蓝牙配对并连接 Wi‑Fi/4G→等待自检。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt;：首次用 INFFNI ROVER App 注册→蓝牙配对→扫描机身码/序列号→连接网络→按提示激活和 OTA。已激活跳过。Air/Standard/Pro 三个版本按配置（Pro 含 8000mAh 电池与 UWB）略有差异。&lt;/li&gt;
@@ -1330,9 +1330,9 @@
 &lt;li&gt;&lt;strong&gt;趴下&lt;/strong&gt;：停步→App“趴下/休息”→等机身稳定。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;休息&lt;/strong&gt;：趴下/待机并锁定轮足；保持急停可用。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt;：趴下→退 App→长按电源→指示灯灭。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;注意&lt;/strong&gt;：品牌为 &lt;strong&gt;INFFNI&lt;/strong&gt;（越疆 DOBOT 旗下消费品牌），App 名为 &lt;strong&gt;INFFNI ROVER&lt;/strong&gt;；官方标注工作温度 5–35℃、硬平地环境，无 IP 防护等级，勿在雨天/湿滑地面使用。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;注意&lt;/strong&gt;：品牌为 &lt;strong&gt;INFFNI&lt;/strong&gt;（yuejiang 旗下消费品牌），App 名为 &lt;strong&gt;INFFNI ROVER&lt;/strong&gt;；官方标注工作温度 5–35℃、硬平地环境，无 IP 防护等级，勿在雨天/湿滑地面使用。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="37-d1-pro-edu"&gt;3.7 智元酷拓 D1 Pro / Edu（四足机器狗）&lt;/h3&gt;
+&lt;h3 id="37-zhiyuan-kuotuo-d1-pro-edu"&gt;3.7 zhiyuan kuotuo D1 Pro / Edu（四足机器狗）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt;：电池→机身电源→遥控器/App 开机→等待连接和自检。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt;：遥控器对频、网络/固件按版本配置；已配置跳过。D1 Pro/Edu 面向文娱商演与教育科研，&lt;strong&gt;Edu 版提供 SDK&lt;/strong&gt;，工业级型号为 D1 Ultra（IP54）。&lt;/li&gt;
@@ -1342,10 +1342,10 @@
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt;：趴下→退 App→关遥控→长按机身电源。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;注意&lt;/strong&gt;：若加装巡检/云台/载荷，关机前先停止载荷动作并复位。D1 Pro 额定负载 5kg，勿超载。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="38-x30-pro"&gt;3.8 云深处 绝影 X30 Pro（四足工业机器狗）&lt;/h3&gt;
+&lt;h3 id="38-yunshenchu-x30-pro"&gt;3.8 yunshenchu 绝影 X30 Pro（四足工业机器狗）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt; ①放平稳地面，按官方要求收好膝关节、摆正髋关节，身体底部着地；②按机身侧面电源开关，电源开关常亮；③确认软急停灯灭、硬急停灯亮（以本机铭牌/手册定义为准），状态不对先复位急停；④长按手柄电源，打开 App 等待自动连接。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt; 无消费者式账号激活，出厂已配置；首次由云深处/集成商完成手柄配对、App 配置、网络与运动参数设置。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt; 无消费者式账号激活，出厂已配置；首次由yunshenchu/集成商完成手柄配对、App 配置、网络与运动参数设置。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;切换状态&lt;/strong&gt; 正确顺序：&lt;strong&gt;起立 → 力控 → 开始运动&lt;/strong&gt;。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;物理手柄键&lt;/strong&gt;：A（5）起立/趴下；B（6）切力控；C（7）行走步态；D（8）跑步步态；E（9）斜坡；F（10）普通楼梯；&lt;strong&gt;物理键（4）开始/停止运动&lt;/strong&gt;；SW1+SW4 同时上拨=软急停。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;App 界面按钮&lt;/strong&gt;：㉑ 起立/趴下；㉗ 力控；㉘ 开始/停止运动；㉒ 手动 / ㉓ 辅助 / ㉔ 导航；㉕ 身体高度（正常/匍匐）；㉖ 步态选择；⑲ 紧急停止（软急停）；⑳ 自主充电。&lt;/li&gt;
@@ -1356,15 +1356,15 @@
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt; ①务必先趴下；②按机身电源开关，所有指示灯灭；③长按手柄电源关机；④换电按官方流程，不要带电插拔。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;急停&lt;/strong&gt; 软急停：拍尾部软急停按钮、手柄同时上拨 SW1/SW4、或点 App ⑲；硬急停仅用于冒烟、进水、严重失控等紧急情况，触发后机器人会失去动力、可能直接下坠，解除后需重启。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id="39-unitree-a2"&gt;3.9 宇树 Unitree A2（星际猎影，中型工业四足）&lt;/h3&gt;
+&lt;h3 id="39-yushu-a2"&gt;3.9 yushu A2（星际猎影，中型工业四足）&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt;：电池→手柄→宇树 App 自动连接；按工业级机型执行 3 m 清场。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开机&lt;/strong&gt;：电池→手柄→yushu App 自动连接；按工业级机型执行 3 m 清场。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;激活&lt;/strong&gt;：App 登录→连接机器人 Wi‑Fi→扫码/序列号绑定→固件升级；已激活跳过。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;切换状态&lt;/strong&gt;：App 选择“站立/趴下/阻尼”，先起立再行走；A2 约 37–42kg、最大速度 5m/s、负载 25kg，注意保持安全距离。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;趴下&lt;/strong&gt;：停步→趴下键/App“趴下”→等落地。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;休息&lt;/strong&gt;：官方“坐姿”或“趴下+阻尼/待机”。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;关机&lt;/strong&gt;：趴下→退 App→关手柄→长按电源。&lt;strong&gt;A2 为双电池热插拔系统，日常关机无需关电池；换电按官方热插拔流程操作。&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;注意&lt;/strong&gt;：宇树&lt;strong&gt;同时有 As2（消费级/科研，约20kg）与 A2（行业级“星际猎影”，约37–42kg）两个独立型号&lt;/strong&gt;，请按机身铭牌区分，遥控器键位不可混用；As2 键位以官方《As2 遥控器说明》为准。A2 标配 R3 遥控器、双电池热插拔，可选轮腿转换组件，切换轮足须在静止状态下进行。按键详见配套《各机型操作快捷键速查表》。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;注意&lt;/strong&gt;：yushu&lt;strong&gt;同时有 As2（消费级/科研，约20kg）与 A2（行业级“星际猎影”，约37–42kg）两个独立型号&lt;/strong&gt;，请按机身铭牌区分，遥控器键位不可混用；As2 键位以官方《As2 遥控器说明》为准。A2 标配 R3 遥控器、双电池热插拔，可选轮腿转换组件，切换轮足须在静止状态下进行。按键详见配套《各机型操作快捷键速查表》。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;h2 id="4-30"&gt;4. 开机前 30 秒检查（建议贴在设备箱上）&lt;/h2&gt;
@@ -1374,7 +1374,7 @@
 &lt;li&gt;[ ] 地面平整、无油水，周围 2 m 清场（工业级 3 m）&lt;/li&gt;
 &lt;li&gt;[ ] 人形机器人有保护员；机器狗牵引/吊带就位&lt;/li&gt;
 &lt;li&gt;[ ] 遥控器/手机电量充足，App 已登录/已对频&lt;/li&gt;
-&lt;li&gt;[ ] 当前控制权唯一（App、遥控器、上位机不要同时控制；高擎设备确认已 &lt;code&gt;/request_control&lt;/code&gt;）&lt;/li&gt;
+&lt;li&gt;[ ] 当前控制权唯一（App、遥控器、上位机不要同时控制；gaoqing设备确认已 &lt;code&gt;/request_control&lt;/code&gt;）&lt;/li&gt;
 &lt;li&gt;[ ] 先起立、再行走；先停步、再趴下；先趴下、再关机&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
@@ -1383,7 +1383,7 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;使用中&lt;/strong&gt;：电量保持在 20%–80% 更利于寿命；避免过充过放，使用结束及时断电，不建议长期插着充电器。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;异常处置&lt;/strong&gt;：电池出现异味、发热、变色、变形、漏液，或在贮存/充电中出现异常，立即停止使用与充电，在安全前提下移出并隔离（与其他物品间隔 2 m 以上）；起火时用消防沙或大量水灭火。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;长期存放&lt;/strong&gt;：以 &lt;strong&gt;50%–70%（部分厂商 20%–50%）电量&lt;/strong&gt;存放，置于干燥、通风、无尘、0–30℃ 环境，湿度 ≤75% RH，远离腐蚀性气体、易燃品与强电磁源，避免阳光直射；&lt;strong&gt;每 2–3 个月补电一次&lt;/strong&gt;（海康建议每 3 个月充满维护后放电至 50%–60% 存放；众擎建议每 2 个月监控 SOC，低于 20% 补至 40%–50%）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;长期存放&lt;/strong&gt;：以 &lt;strong&gt;50%–70%（部分厂商 20%–50%）电量&lt;/strong&gt;存放，置于干燥、通风、无尘、0–30℃ 环境，湿度 ≤75% RH，远离腐蚀性气体、易燃品与强电磁源，避免阳光直射；&lt;strong&gt;每 2–3 个月补电一次&lt;/strong&gt;（haikang建议每 3 个月充满维护后放电至 50%–60% 存放；zhongqing建议每 2 个月监控 SOC，低于 20% 补至 40%–50%）。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;运输&lt;/strong&gt;：电池以 20%–50% SOC 运输，轻拿轻放、防碰撞、防短路，严禁与酸碱等腐蚀物混放。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;报废&lt;/strong&gt;：达到循环寿命（通常 800–1500 次）或老化/鼓包/续航急剧下降时停用并联系售后；按当地法规送专门回收点，勿与普通垃圾混弃。&lt;/li&gt;
 &lt;/ul&gt;
@@ -1393,7 +1393,7 @@
 &lt;li&gt;&lt;strong&gt;再评估&lt;/strong&gt;：观察有无冒烟/异味/漏液、关节是否变形、故障码提示；有异常则断电隔离，不要尝试扶起。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;按机型恢复&lt;/strong&gt;：
    - Go2：L2+X 可尝试自动恢复站立；失败先断电再人工帮扶。
-   - 启元 Q1：官方支持摔倒后自行爬起，仍须保护员确认周边无障碍。
+   - qiyuan Q1：官方支持摔倒后自行爬起，仍须保护员确认周边无障碍。
    - 人形 G1/Bumi/Mini Pi：先切阻尼，人工扶起时抓机身把手/关节护罩，&lt;strong&gt;不要抓关节活动部位或线缆&lt;/strong&gt;；扶起后按提示做零点/姿态校准。
    - 工业机型（X30 Pro/A2）：机体大、关节扭矩高，&lt;strong&gt;禁止单人徒手扶起&lt;/strong&gt;，使用吊带/助力设备或联系售后。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;恢复后&lt;/strong&gt;：低速空载验证站姿、步态与急停有效性，确认无误再恢复作业。&lt;/li&gt;
@@ -1409,7 +1409,7 @@
 &lt;h3 id="54"&gt;5.4 控制权管理（多入口设备）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;原则&lt;/strong&gt;：任何时刻只允许一个控制端下发运动指令（App / 遥控器 / 上位机 / SDK 四选一）。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;高擎 Mini Pi 系列&lt;/strong&gt;：通过 &lt;code&gt;/request_control&lt;/code&gt; 申请独占会话，拿到 uuid 后才可下发 &lt;code&gt;/control_command&lt;/code&gt;；结束用 &lt;code&gt;/release_control&lt;/code&gt; 释放。多客户端同时请求时以中间件仲裁结果为准。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;gaoqing Mini Pi 系列&lt;/strong&gt;：通过 &lt;code&gt;/request_control&lt;/code&gt; 申请独占会话，拿到 uuid 后才可下发 &lt;code&gt;/control_command&lt;/code&gt;；结束用 &lt;code&gt;/release_control&lt;/code&gt; 释放。多客户端同时请求时以中间件仲裁结果为准。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;切换控制端&lt;/strong&gt;：先让机器人停步、进入趴下或阻尼，再切换控制入口；不要在行走中抢控制权。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;交接班&lt;/strong&gt;：记录当前控制端、固件版本、已加载策略/动作，避免“上一班的 App 还连着”导致误操作。&lt;/li&gt;
 &lt;/ul&gt;
@@ -1482,7 +1482,7 @@
 &lt;li&gt;随机说明书/快速入门 PDF。&lt;/li&gt;
 &lt;li&gt;官方 App 名称和版本号。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;尤其是：宇树 G1 的遥控器批次、高擎设备的实际控制端与固件版本、第 9 项到底是 &lt;strong&gt;As2 还是 A2&lt;/strong&gt;（机身铭牌）、以及 As2 的官方遥控器键位表。&lt;/p&gt;
+&lt;p&gt;尤其是：yushu G1 的遥控器批次、gaoqing设备的实际控制端与固件版本、第 9 项到底是 &lt;strong&gt;As2 还是 A2&lt;/strong&gt;（机身铭牌）、以及 As2 的官方遥控器键位表。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id="a"&gt;附录 A：本次修订对照表&lt;/h2&gt;
 &lt;table&gt;
@@ -1498,14 +1498,14 @@
 &lt;tr&gt;
 &lt;td&gt;1&lt;/td&gt;
 &lt;td&gt;第 9 项“AS2（如实际为 A2）”&lt;/td&gt;
-&lt;td&gt;更正：宇树&lt;strong&gt;同时有 As2（消费级/科研）与 A2（行业级星际猎影）两个型号&lt;/strong&gt;，按铭牌区分、键位不可混用；补充 A2 双电池热插拔与工业级安全距离&lt;/td&gt;
-&lt;td&gt;宇树文档中心型号列表；unitree.com/A2&lt;/td&gt;
+&lt;td&gt;更正：yushu&lt;strong&gt;同时有 As2（消费级/科研）与 A2（行业级星际猎影）两个型号&lt;/strong&gt;，按铭牌区分、键位不可混用；补充 A2 双电池热插拔与工业级安全距离&lt;/td&gt;
+&lt;td&gt;yushu文档中心型号列表；unitree.com/A2&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;2&lt;/td&gt;
 &lt;td&gt;Go2 Pro：L1+A 起立、L1+B 趴下、L1+X 阻尼&lt;/td&gt;
 &lt;td&gt;&lt;strong&gt;L2+A 站立锁定、L2+B 阻尼、L2+X 摔倒恢复&lt;/strong&gt;；L1 组合为跳舞&lt;/td&gt;
-&lt;td&gt;宇树 Go2 手柄按键表（经销商/官方资料）&lt;/td&gt;
+&lt;td&gt;yushu Go2 手柄按键表（经销商/官方资料）&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;3&lt;/td&gt;
@@ -1515,39 +1515,39 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;4&lt;/td&gt;
-&lt;td&gt;越疆 &lt;strong&gt;INNFINI&lt;/strong&gt; Rover X1、DOBOT/INNFINI App&lt;/td&gt;
+&lt;td&gt;yuejiang &lt;strong&gt;INNFINI&lt;/strong&gt; Rover X1、yuejiang/INNFINI App&lt;/td&gt;
 &lt;td&gt;&lt;strong&gt;INFFNI&lt;/strong&gt; Rover X1；App 为 &lt;strong&gt;INFFNI ROVER&lt;/strong&gt;；Air/Standard/Pro 版本与 5–35℃ 环境&lt;/td&gt;
-&lt;td&gt;越疆官网；INFFNI ROVER 用户指南 v1.3&lt;/td&gt;
+&lt;td&gt;yuejiang官网；INFFNI ROVER 用户指南 v1.3&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;5&lt;/td&gt;
-&lt;td&gt;启元 Q1：“启元官方 App”&lt;/td&gt;
-&lt;td&gt;&lt;strong&gt;PrimeBOT / 启元机器人 App&lt;/strong&gt;；88cm/约16kg/22DOF，支持摔倒爬起&lt;/td&gt;
-&lt;td&gt;启元官网；PrimeBOT App 商店页&lt;/td&gt;
+&lt;td&gt;qiyuan Q1：“qiyuan官方 App”&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;PrimeBOT / qiyuan jiqiren App&lt;/strong&gt;；88cm/约16kg/22DOF，支持摔倒爬起&lt;/td&gt;
+&lt;td&gt;qiyuan官网；PrimeBOT App 商店页&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;6&lt;/td&gt;
-&lt;td&gt;松延 Bumi：“松延动力官方 App”；“关闭语音行走权限”&lt;/td&gt;
+&lt;td&gt;songyan Bumi：“songyan dongli官方 App”；“关闭语音行走权限”&lt;/td&gt;
 &lt;td&gt;App 为 &lt;strong&gt;NOETIX Run&lt;/strong&gt;；&lt;strong&gt;不支持语音驱动行走/VLA、不支持自动避障与上下楼梯&lt;/strong&gt;；语音仅唤醒/互动；OTA V3.0 侧边急停&lt;/td&gt;
-&lt;td&gt;松延动力官方 FAQ 与 OTA V3.0 公告&lt;/td&gt;
+&lt;td&gt;songyan dongli官方 FAQ 与 OTA V3.0 公告&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;7&lt;/td&gt;
-&lt;td&gt;高擎 Mini Pi：“高擎官方 App/遥控器/ROS2”&lt;/td&gt;
+&lt;td&gt;gaoqing Mini Pi：“gaoqing官方 App/遥控器/ROS2”&lt;/td&gt;
 &lt;td&gt;&lt;strong&gt;无通用消费 App&lt;/strong&gt;；以 SDK（Python/C++）+ ROS1/ROS2 + 上位机控制；须 &lt;code&gt;/request_control&lt;/code&gt; 取独占控制权&lt;/td&gt;
-&lt;td&gt;高擎官网与 From Scratch Doc / Interfaces 文档&lt;/td&gt;
+&lt;td&gt;gaoqing官网与 From Scratch Doc / Interfaces 文档&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;8&lt;/td&gt;
-&lt;td&gt;智元 D1 Pro：“智元/酷拓官方 App”；“工业/商用版本由集成商预配置”&lt;/td&gt;
+&lt;td&gt;zhiyuan D1 Pro：“zhiyuan/酷拓官方 App”；“工业/商用版本由集成商预配置”&lt;/td&gt;
 &lt;td&gt;以遥控器为主；&lt;strong&gt;Edu 版提供 SDK&lt;/strong&gt;；工业级型号为 D1 Ultra（IP54）&lt;/td&gt;
-&lt;td&gt;智元官网 D1 Pro/Edu 产品页&lt;/td&gt;
+&lt;td&gt;zhiyuan官网 D1 Pro/Edu 产品页&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;9&lt;/td&gt;
 &lt;td&gt;仅 Go2 一条“长期存放每 3 个月补电”&lt;/td&gt;
 &lt;td&gt;新增 5.1 电池安全专章（SOC 20%–80%、存放 50%–70%、每 2–3 个月补电、异常隔离、运输与报废）&lt;/td&gt;
-&lt;td&gt;优必选/众擎/海康机器人电池维护文档&lt;/td&gt;
+&lt;td&gt;youbixuan/zhongqing/haikang机器人电池维护文档&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;10&lt;/td&gt;
@@ -1559,26 +1559,26 @@
 &lt;/table&gt;
 &lt;h2 id="b"&gt;附录 B：参考来源&lt;/h2&gt;
 &lt;ol&gt;
-&lt;li&gt;宇树 Unitree A2 产品页：https://unitree.com/A2；宇树 A2 遥控器说明：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/a2_remote_control；宇树文档中心（As2/A2 型号列表）：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/as2_remote_control&lt;/li&gt;
-&lt;li&gt;宇树 Go2 手柄按键表（3DMart）：https://3dmart.com.tw/shop/unitree-go2&lt;/li&gt;
+&lt;li&gt;yushu A2 产品页：https://unitree.com/A2；yushu A2 遥控器说明：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/a2_remote_control；yushu文档中心（As2/A2 型号列表）：https://support.unitree.com/home/zh/A2_SDK_Development_Guide/as2_remote_control&lt;/li&gt;
+&lt;li&gt;yushu Go2 手柄按键表（3DMart）：https://3dmart.com.tw/shop/unitree-go2&lt;/li&gt;
 &lt;li&gt;《绝影 X30 Pro 产品手册 V1.0.0》：https://content.gitbook.com/content/kEc7qoKy3KbMgmzFTTQ9/blobs/t7uKscm9N2Qd87eRpIla/绝影X30%20Pro产品手册.pdf&lt;/li&gt;
-&lt;li&gt;云深处 绝影 X30 产品页：https://deeprobotics.cn/products/detail/6.html&lt;/li&gt;
-&lt;li&gt;越疆官网（Rover X1）：https://cn.dobot.cc/?p=1163&lt;/li&gt;
+&lt;li&gt;yunshenchu 绝影 X30 产品页：https://deeprobotics.cn/products/detail/6.html&lt;/li&gt;
+&lt;li&gt;yuejiang官网（Rover X1）：https://cn.dobot.cc/?p=1163&lt;/li&gt;
 &lt;li&gt;INFFNI Rover X1 资料（MERA Robotics）：https://merarobotics.com/blog/quadrupeds/dobot-rover-x1&lt;/li&gt;
 &lt;li&gt;PrimeBOT App（脚本之家）：https://www.jb51.net/softs/1032764.html&lt;/li&gt;
-&lt;li&gt;启元 Q1 资料（RobotHub）：https://www.robothub.app/zh/robots/swancor-q1&lt;/li&gt;
-&lt;li&gt;高擎 Mini Pi 产品页：https://www.hightorque.cn/pi&lt;/li&gt;
-&lt;li&gt;高擎 Mini Pi plus Interfaces 文档：https://www.hightorque.cn/pi-plus-from-scratch/reference/interfaces/&lt;/li&gt;
-&lt;li&gt;松延动力 Bumi FAQ：http://web.noetixrobotics.com/docs/其他使用文档/小布米常见问题FAQ&lt;/li&gt;
-&lt;li&gt;松延动力 Bumi 产品页：https://noetixrobotics.com/detail/Bumi&lt;/li&gt;
-&lt;li&gt;智元 D1 Pro/Edu 产品页：https://zhiyuan-robot.com/products/D1_Pro&lt;/li&gt;
-&lt;li&gt;优必选 日常维护与管理：https://docs.ubtrobot.com/walker-tienkung/docs/V2.0.4.x/user-guide/10&lt;/li&gt;
-&lt;li&gt;众擎 T800 电池维护：https://engineai.com.cn/open/docs/t800/05/08&lt;/li&gt;
-&lt;li&gt;海康机器人 保修承诺（电池存储）：https://www.hikrobotics.com/cn/mobilerobot/service/aftersale/guarantee&lt;/li&gt;
+&lt;li&gt;qiyuan Q1 资料（RobotHub）：https://www.robothub.app/zh/robots/swancor-q1&lt;/li&gt;
+&lt;li&gt;gaoqing Mini Pi 产品页：https://www.hightorque.cn/pi&lt;/li&gt;
+&lt;li&gt;gaoqing Mini Pi plus Interfaces 文档：https://www.hightorque.cn/pi-plus-from-scratch/reference/interfaces/&lt;/li&gt;
+&lt;li&gt;songyan dongli Bumi FAQ：http://web.noetixrobotics.com/docs/其他使用文档/小布米常见问题FAQ&lt;/li&gt;
+&lt;li&gt;songyan dongli Bumi 产品页：https://noetixrobotics.com/detail/Bumi&lt;/li&gt;
+&lt;li&gt;zhiyuan D1 Pro/Edu 产品页：https://zhiyuan-robot.com/products/D1_Pro&lt;/li&gt;
+&lt;li&gt;youbixuan 日常维护与管理：https://docs.ubtrobot.com/walker-tienkung/docs/V2.0.4.x/user-guide/10&lt;/li&gt;
+&lt;li&gt;zhongqing T800 电池维护：https://engineai.com.cn/open/docs/t800/05/08&lt;/li&gt;
+&lt;li&gt;haikang机器人 保修承诺（电池存储）：https://www.hikrobotics.com/cn/mobilerobot/service/aftersale/guarantee&lt;/li&gt;
 &lt;/ol&gt;
 &lt;blockquote&gt;
 &lt;p&gt;免责声明：本修订稿基于公开资料核对，不能替代厂商随机手册与现场培训。按键、菜单与参数以设备实物及官方最新文档为准；作业安全由现场负责人最终确认。&lt;/p&gt;
-&lt;/blockquote&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>绝影 X30 / X30 Pro 二次开发与实机操作说明</title><link href="https://shaohaiyang.github.io/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html" rel="alternate"/><published>2026-10-27T12:00:00+08:00</published><updated>2026-12-09T09:48:16.107675+08:00</updated><author><name>邵海杨</name></author><id>tag:shaohaiyang.github.io,2026-10-27:/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html</id><summary type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2. 操作总览 3. 设备、网络与端口 4.…&lt;/p&gt;</summary><content type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理
+&lt;/blockquote&gt;</content><category term="具身智能"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>绝影 X30 / X30 Pro 二次开发与实机操作说明</title><link href="https://shaohaiyang.github.io/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html" rel="alternate"/><published>2026-10-27T12:00:00+08:00</published><updated>2026-12-19T09:26:23.886670+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-27:/articles/20261027-jue-ying-x30proshi-ji-cao-zuo-shuo-ming.html</id><summary type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28 目录 1. 安全须知 2. 操作总览 3. 设备、网络与端口 4.…&lt;/p&gt;</summary><content type="html">&lt;p&gt;网络与远程维护 · 力控站立动作 · 手柄动作录制 · FastMCP 语音控制 · 安全操作与故障处理
 适用：X30 / X30 Pro 控制方式：运动主机 UDP 默认地址：192.168.1.103:43893 FastMCP / LLM Tools 更新：2026-10-28&lt;/p&gt;
 &lt;h2 id="_1"&gt;目录&lt;/h2&gt;
 &lt;p&gt;1. 安全须知 2. 操作总览 3. 设备、网络与端口 4. 开机并进入力控站立 5. SSH 登录与重启运动程序 6. 连接开发机与试运行 7. 单动作操作 8. 健康操组合动作 9. 手柄动作录制 10. FastMCP 与语音控制 11. 参数与安全基线 12. 紧急处理 13. 结束操作 14. 常见问题 附录：接口与状态速查&lt;/p&gt;
@@ -1660,25 +1660,75 @@
 &lt;li&gt;确认机器人当前不在楼梯、斜坡或狭窄区域。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id="32"&gt;3.2 网络连接&lt;/h3&gt;
-&lt;p&gt;本套姿态动作脚本只需要与&lt;strong&gt;运动主机&lt;/strong&gt; 通信。电脑通过机器狗 WiFi 或尾部网口接入同一网段。
-| 设备/服务      | 默认地址            | 用途                        |
-|------------|-----------------|---------------------------|
-| 运动主机       | &lt;code&gt;192.168.1.103&lt;/code&gt; | 接收 UDP 运动/姿态指令，端口 &lt;code&gt;43893&lt;/code&gt; |
-| 感知主机       | &lt;code&gt;192.168.1.105&lt;/code&gt; | 地形图、感知、充电；本套基础动作不依赖       |
-| 智能控制器/导航主机 | &lt;code&gt;192.168.1.106&lt;/code&gt; | 导航、建图、巡检业务；本套基础动作不依赖      |&lt;/p&gt;
+&lt;p&gt;本套姿态动作脚本只需要与&lt;strong&gt;运动主机&lt;/strong&gt; 通信。电脑通过机器狗 WiFi 或尾部网口接入同一网段。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;设备/服务&lt;/th&gt;
+&lt;th&gt;默认地址&lt;/th&gt;
+&lt;th&gt;用途&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;运动主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.103&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;接收 UDP 运动/姿态指令，端口 &lt;code&gt;43893&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;感知主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.105&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;地形图、感知、充电；本套基础动作不依赖&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;智能控制器/导航主机&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.106&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;导航、建图、巡检业务；本套基础动作不依赖&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ping 192.168.1.103
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;如果 ping 不通，先检查 WiFi/网线、电脑 IP 网段、路由器和机器狗电源，不要继续发送运动指令。&lt;/p&gt;
 &lt;h3 id="33-local_portports-bind-port"&gt;3.3 端口语义：local_port、ports 与 bind-port&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;不要混淆三个端口&lt;/strong&gt; &lt;code&gt;--bind-port&lt;/code&gt; 不是根据 &lt;code&gt;local_port&lt;/code&gt; 来的，而是必须等于 &lt;code&gt;network.toml&lt;/code&gt; 中 &lt;code&gt;ports&lt;/code&gt; 列表里分配给“开发机”的接收端口。
-| 位置                    | 含义                            | 示例                   |
-|-----------------------|-------------------------------|----------------------|
-| &lt;code&gt;192.168.1.103:43893&lt;/code&gt; | 运动主机 UDP 控制接收端口，开发机向机器狗发指令时使用 | 固定                   |
-| &lt;code&gt;local_port = 43893&lt;/code&gt;  | 运动主机本地 UDP 端口，不是开发机录制程序要绑定的端口 | 通常不修改                |
-| &lt;code&gt;ips = [...]&lt;/code&gt;         | 状态上报的目标设备 IP 列表               | &lt;code&gt;192.168.1.50&lt;/code&gt;       |
-| &lt;code&gt;ports = [...]&lt;/code&gt;       | 与 &lt;code&gt;ips&lt;/code&gt; 一一对应的目标接收端口           | &lt;code&gt;45000&lt;/code&gt;              |
-| &lt;code&gt;--bind-port&lt;/code&gt;         | 开发机程序在本机绑定的 UDP 接收端口          | 必须等于 &lt;code&gt;ports&lt;/code&gt; 中开发机对应项 |&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;不要混淆三个端口&lt;/strong&gt; &lt;code&gt;--bind-port&lt;/code&gt; 不是根据 &lt;code&gt;local_port&lt;/code&gt; 来的，而是必须等于 &lt;code&gt;network.toml&lt;/code&gt; 中 &lt;code&gt;ports&lt;/code&gt; 列表里分配给“开发机”的接收端口。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;位置&lt;/th&gt;
+&lt;th&gt;含义&lt;/th&gt;
+&lt;th&gt;示例&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.103:43893&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;运动主机 UDP 控制接收端口，开发机向机器狗发指令时使用&lt;/td&gt;
+&lt;td&gt;固定&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;local_port = 43893&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;运动主机本地 UDP 端口，不是开发机录制程序要绑定的端口&lt;/td&gt;
+&lt;td&gt;通常不修改&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;ips = [...]&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;状态上报的目标设备 IP 列表&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;192.168.1.50&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;ports = [...]&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;与 &lt;code&gt;ips&lt;/code&gt; 一一对应的目标接收端口&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;45000&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--bind-port&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;开发机程序在本机绑定的 UDP 接收端口&lt;/td&gt;
+&lt;td&gt;必须等于 &lt;code&gt;ports&lt;/code&gt; 中开发机对应项&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;示例：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ips   = [&amp;quot;192.168.1.105&amp;quot;, &amp;quot;192.168.1.106&amp;quot;, &amp;quot;192.168.1.50&amp;quot;]
 ports = [43897,           43897,           45000]
@@ -1887,16 +1937,53 @@ python3 force_stand_pitch_motion.py \
 &lt;/table&gt;
 &lt;h2 id="8"&gt;8多轴并发健康操&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;force_stand_dance.py&lt;/code&gt; 已改为基于 &lt;code&gt;x30_timeline.py&lt;/code&gt; 的时间轴调度器。每个控制周期同时发送 LX/LY/RX/RY 四个轴，动作之间使用缓动插值，不再是一个动作执行完才执行下一个动作。
-&lt;strong&gt;并发示例&lt;/strong&gt; 一个时间轴 step 的 &lt;code&gt;axes&lt;/code&gt; 可以同时写多个轴： &lt;code&gt;{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}&lt;/code&gt;。 播放器会在同一周期发送这四个轴，实现真正的同时动作。
-| 动作段        | 并发轴          | 说明                        |
-|------------|--------------|---------------------------|
-| 左三圈        | RX + LX      | 向左 Yaw 同时叠加侧倾，三次组合        |
-| 右三圈        | RX + LX      | 向右 Yaw 同时叠加反向侧倾           |
-| 身体扭扭       | LX + RX      | Roll 与 Yaw 同时反向扭动         |
-| 屁股扭扭       | RX + LY + RY | 左右 Yaw、身体升降和 Pitch 三轴并发   |
-| 抖抖手呀       | LX + RX      | 肩部 Roll 快速交替，叠加轻微 Yaw     |
-| 上下升降 / 抖抖脚 | LY + RY + LX | 身体高度随机升降，叠加小 Pitch 和 Roll |
-| 收尾点头       | RY           | 抬头/低头后回中                  |&lt;/p&gt;
+&lt;strong&gt;并发示例&lt;/strong&gt; 一个时间轴 step 的 &lt;code&gt;axes&lt;/code&gt; 可以同时写多个轴： &lt;code&gt;{"LX": 1200, "RX": -900, "LY": 22000, "RY": 300}&lt;/code&gt;。 播放器会在同一周期发送这四个轴，实现真正的同时动作。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;动作段&lt;/th&gt;
+&lt;th&gt;并发轴&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;左三圈&lt;/td&gt;
+&lt;td&gt;RX + LX&lt;/td&gt;
+&lt;td&gt;向左 Yaw 同时叠加侧倾，三次组合&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;右三圈&lt;/td&gt;
+&lt;td&gt;RX + LX&lt;/td&gt;
+&lt;td&gt;向右 Yaw 同时叠加反向侧倾&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;身体扭扭&lt;/td&gt;
+&lt;td&gt;LX + RX&lt;/td&gt;
+&lt;td&gt;Roll 与 Yaw 同时反向扭动&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;屁股扭扭&lt;/td&gt;
+&lt;td&gt;RX + LY + RY&lt;/td&gt;
+&lt;td&gt;左右 Yaw、身体升降和 Pitch 三轴并发&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;抖抖手呀&lt;/td&gt;
+&lt;td&gt;LX + RX&lt;/td&gt;
+&lt;td&gt;肩部 Roll 快速交替，叠加轻微 Yaw&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;上下升降 / 抖抖脚&lt;/td&gt;
+&lt;td&gt;LY + RY + LX&lt;/td&gt;
+&lt;td&gt;身体高度随机升降，叠加小 Pitch 和 Roll&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;收尾点头&lt;/td&gt;
+&lt;td&gt;RY&lt;/td&gt;
+&lt;td&gt;抬头/低头后回中&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;&lt;strong&gt;参考手柄录制数据修正幅度&lt;/strong&gt; 原先非身高动作只有约 3000，实机几乎不可见。新版所有非身高动作轴默认在 &lt;code&gt;22000~32000&lt;/code&gt; 之间随机，身体高度 LY 也默认使用 &lt;code&gt;22000~32000&lt;/code&gt;，并增加开场四轴并发大姿态和更长的保持时间。可用 &lt;code&gt;--amplitude-min/max&lt;/code&gt; 和 &lt;code&gt;--height-min/max&lt;/code&gt; 调整范围。&lt;/p&gt;
 &lt;h3 id="81"&gt;8.1 时间轴预览&lt;/h3&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python3 force_stand_dance.py --dry-run --seed 42
@@ -2495,7 +2582,7 @@ X30_MCP_DRY_RUN=1 python3 x30_mcp_server.py --transport stdio
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;strong&gt;文档依据&lt;/strong&gt; 《绝影X30接口规格书(beta) V0.0.10》《绝影X30巡检机器人本体监控协议 V1.0.9》《绝影X30 Pro应用手册 V0.0.8》《绝影X30Pro产品手册 V1.0.7》及本项目二次开发脚本。本文档为工程化整理，正式项目请以设备随附官方文档和现场固件为准。&lt;/p&gt;</content><category term="技术文章"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>数据中心建设方案汇报摘要</title><link href="https://shaohaiyang.github.io/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html" rel="alternate"/><published>2026-10-12T12:00:00+08:00</published><updated>2026-12-01T18:07:09.174016+08:00</updated><author><name>邵海杨</name></author><id>tag:shaohaiyang.github.io,2026-10-12:/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html</id><summary type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提 MySQL 主从，不是分布式数据库。 不做仲裁，不引入…&lt;/p&gt;</summary><content type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划
+&lt;p&gt;&lt;strong&gt;文档依据&lt;/strong&gt; 《绝影X30接口规格书(beta) V0.0.10》《绝影X30巡检机器人本体监控协议 V1.0.9》《绝影X30 Pro应用手册 V0.0.8》《绝影X30Pro产品手册 V1.0.7》及本项目二次开发脚本。本文档为工程化整理，正式项目请以设备随附官方文档和现场固件为准。&lt;/p&gt;</content><category term="技术文章"/><category term="机器人"/><category term="具身智能"/></entry><entry><title>数据中心建设方案汇报摘要</title><link href="https://shaohaiyang.github.io/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html" rel="alternate"/><published>2026-10-12T12:00:00+08:00</published><updated>2026-12-19T09:26:23.882670+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-10-12:/articles/20261012-shu-ju-zhong-xin-jian-she-fang-an-hui-bao-zhai-yao.html</id><summary type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提 MySQL 主从，不是分布式数据库。 不做仲裁，不引入…&lt;/p&gt;</summary><content type="html">&lt;p&gt;数据中心建设方案 · 3 年 / 5 年规划
 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS&lt;/p&gt;
 &lt;h2 id="_1"&gt;一、需求前提&lt;/h2&gt;
 &lt;h3 id="1"&gt;1. 服务器总量&lt;/h3&gt;
@@ -2553,13 +2640,33 @@ X30_MCP_DRY_RUN=1 python3 x30_mcp_server.py --transport stdio
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;资源总量：
-| 项目       | 数值                  |
-|----------|---------------------|
-| CPU      | 约 176C              |
-| 内存       | 约 704GB             |
-| 非数据库 ECS | 18 台 × 8C32G + 400G |
-| 数据库机器    | 2 台，可挂大容量 ESSD      |&lt;/p&gt;
+&lt;p&gt;资源总量：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;数值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CPU&lt;/td&gt;
+&lt;td&gt;约 176C&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;内存&lt;/td&gt;
+&lt;td&gt;约 704GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;非数据库 ECS&lt;/td&gt;
+&lt;td&gt;18 台 × 8C32G + 400G&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;数据库机器&lt;/td&gt;
+&lt;td&gt;2 台，可挂大容量 ESSD&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;h3 id="2"&gt;2. 图片数据前提&lt;/h3&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -2807,23 +2914,96 @@ X30_MCP_DRY_RUN=1 python3 x30_mcp_server.py --transport stdio
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;计算与内存：
-| 项目  | 5 台总量       | 故障 1 台后     | 需求    |
-|-----|-------------|-------------|-------|
-| CPU | 480C / 960T | 384C / 768T | 176C  |
-| 内存  | 1280GB      | 1024GB      | 704GB |&lt;/p&gt;
+&lt;p&gt;计算与内存：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;项目&lt;/th&gt;
+&lt;th&gt;5 台总量&lt;/th&gt;
+&lt;th&gt;故障 1 台后&lt;/th&gt;
+&lt;th&gt;需求&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CPU&lt;/td&gt;
+&lt;td&gt;480C / 960T&lt;/td&gt;
+&lt;td&gt;384C / 768T&lt;/td&gt;
+&lt;td&gt;176C&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;内存&lt;/td&gt;
+&lt;td&gt;1280GB&lt;/td&gt;
+&lt;td&gt;1024GB&lt;/td&gt;
+&lt;td&gt;704GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;结论：CPU、内存均满足；内存故障一台后余量不算大，建议不做内存超分。
-Ceph EC 3+2 容量：
-| 规划  | 逻辑容量 | EC 3+2 裸容量 | 加 Ceph 开销 15% 后建议 |
-|-----|------|------------|-------------------|
-| 3 年 | 75TB | 125TB      | 145～150TB         |
-| 5 年 | 92TB | 153.3TB    | 180TB             |&lt;/p&gt;
-&lt;p&gt;推荐硬盘配置：
-| 方案          | HDD  | 裸容量   | EC 3+2 可用 | 故障 1 台后可用 | 是否满足 5 年 92TB |
-|-------------|------|-------|-----------|-----------|---------------|
-| 每台 10 × 4TB | 50 块 | 200TB | 120TB     | 81.6TB    | 满足，但故障后偏紧     |
-| 每台 8 × 6TB  | 40 块 | 240TB | 144TB     | 97.9TB    | 满足，推荐         |
-| 每台 10 × 6TB | 50 块 | 300TB | 180TB     | 122.4TB   | 很充足           |&lt;/p&gt;
+Ceph EC 3+2 容量：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;规划&lt;/th&gt;
+&lt;th&gt;逻辑容量&lt;/th&gt;
+&lt;th&gt;EC 3+2 裸容量&lt;/th&gt;
+&lt;th&gt;加 Ceph 开销 15% 后建议&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;3 年&lt;/td&gt;
+&lt;td&gt;75TB&lt;/td&gt;
+&lt;td&gt;125TB&lt;/td&gt;
+&lt;td&gt;145～150TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5 年&lt;/td&gt;
+&lt;td&gt;92TB&lt;/td&gt;
+&lt;td&gt;153.3TB&lt;/td&gt;
+&lt;td&gt;180TB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;推荐硬盘配置：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;方案&lt;/th&gt;
+&lt;th&gt;HDD&lt;/th&gt;
+&lt;th&gt;裸容量&lt;/th&gt;
+&lt;th&gt;EC 3+2 可用&lt;/th&gt;
+&lt;th&gt;故障 1 台后可用&lt;/th&gt;
+&lt;th&gt;是否满足 5 年 92TB&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;每台 10 × 4TB&lt;/td&gt;
+&lt;td&gt;50 块&lt;/td&gt;
+&lt;td&gt;200TB&lt;/td&gt;
+&lt;td&gt;120TB&lt;/td&gt;
+&lt;td&gt;81.6TB&lt;/td&gt;
+&lt;td&gt;满足，但故障后偏紧&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;每台 8 × 6TB&lt;/td&gt;
+&lt;td&gt;40 块&lt;/td&gt;
+&lt;td&gt;240TB&lt;/td&gt;
+&lt;td&gt;144TB&lt;/td&gt;
+&lt;td&gt;97.9TB&lt;/td&gt;
+&lt;td&gt;满足，推荐&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;每台 10 × 6TB&lt;/td&gt;
+&lt;td&gt;50 块&lt;/td&gt;
+&lt;td&gt;300TB&lt;/td&gt;
+&lt;td&gt;180TB&lt;/td&gt;
+&lt;td&gt;122.4TB&lt;/td&gt;
+&lt;td&gt;很充足&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;推荐：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="mf"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;台&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;×&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="n"&gt;U12&lt;/span&gt;
 &lt;span class="n"&gt;单颗&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;EPYC&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;96&lt;/span&gt;&lt;span class="n"&gt;C&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;超线程&lt;/span&gt;

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>数据中心建设方案汇报摘要 · 邵海杨的技术博客</title>
+  <title>数据中心建设方案汇报摘要 · 海洋@悟空的技术博客</title>
   <meta name="description" content="数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提...">
   <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
-  <link rel="alternate" type="application/atom+xml" title="邵海杨的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
+  <link rel="alternate" type="application/atom+xml" title="海洋@悟空的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
   
 <meta name="description" content="数据中心建设方案 · 3 年 / 5 年规划 20 台 ECS 需求归纳 · 5 台自建物理服务器 · 单路 EPYC 96C + 超线程 · Ceph EC 3+2 · 图片 20GB/天 · 查询 10k QPS 一、需求前提 1. 服务器总量 资源总量： 2. 图片数据前提 3. 数据库与同步前提..."><meta name="keywords" content="云计算"><meta name="keywords" content="基础设施"><meta name="keywords" content="解决方案"><meta name="keywords" content="售前"></head>
 <body>
@@ -15,7 +15,7 @@
       <a class="brand" href="https://shaohaiyang.github.io/">
         <span class="brand-mark">S</span>
         <span class="brand-text">
-          <strong>邵海杨的技术博客</strong>
+          <strong>海洋@悟空的技术博客</strong>
 <small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
       </a>
       <nav class="site-nav" aria-label="主导航">
@@ -35,7 +35,7 @@
     <div class="post-meta">
       <time datetime="2026-10-12T12:00:00+08:00">2026-10-12</time>
         <span>·</span><a href="https://shaohaiyang.github.io/category/yun-yuan-sheng-yu-ji-chu-she-shi.html">云原生与基础设施</a>
-        <span>·</span><span>邵海杨</span>
+        <span>·</span><span>海洋@悟空</span>
     </div>
   </header>
 
@@ -98,13 +98,33 @@
 </tr>
 </tbody>
 </table>
-<p>资源总量：
-| 项目       | 数值                  |
-|----------|---------------------|
-| CPU      | 约 176C              |
-| 内存       | 约 704GB             |
-| 非数据库 ECS | 18 台 × 8C32G + 400G |
-| 数据库机器    | 2 台，可挂大容量 ESSD      |</p>
+<p>资源总量：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>约 176C</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>约 704GB</td>
+</tr>
+<tr>
+<td>非数据库 ECS</td>
+<td>18 台 × 8C32G + 400G</td>
+</tr>
+<tr>
+<td>数据库机器</td>
+<td>2 台，可挂大容量 ESSD</td>
+</tr>
+</tbody>
+</table>
 <h3 id="2">2. 图片数据前提</h3>
 <table>
 <thead>
@@ -352,23 +372,96 @@
 </tr>
 </tbody>
 </table>
-<p>计算与内存：
-| 项目  | 5 台总量       | 故障 1 台后     | 需求    |
-|-----|-------------|-------------|-------|
-| CPU | 480C / 960T | 384C / 768T | 176C  |
-| 内存  | 1280GB      | 1024GB      | 704GB |</p>
+<p>计算与内存：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>5 台总量</th>
+<th>故障 1 台后</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>480C / 960T</td>
+<td>384C / 768T</td>
+<td>176C</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>1280GB</td>
+<td>1024GB</td>
+<td>704GB</td>
+</tr>
+</tbody>
+</table>
 <p>结论：CPU、内存均满足；内存故障一台后余量不算大，建议不做内存超分。
-Ceph EC 3+2 容量：
-| 规划  | 逻辑容量 | EC 3+2 裸容量 | 加 Ceph 开销 15% 后建议 |
-|-----|------|------------|-------------------|
-| 3 年 | 75TB | 125TB      | 145～150TB         |
-| 5 年 | 92TB | 153.3TB    | 180TB             |</p>
-<p>推荐硬盘配置：
-| 方案          | HDD  | 裸容量   | EC 3+2 可用 | 故障 1 台后可用 | 是否满足 5 年 92TB |
-|-------------|------|-------|-----------|-----------|---------------|
-| 每台 10 × 4TB | 50 块 | 200TB | 120TB     | 81.6TB    | 满足，但故障后偏紧     |
-| 每台 8 × 6TB  | 40 块 | 240TB | 144TB     | 97.9TB    | 满足，推荐         |
-| 每台 10 × 6TB | 50 块 | 300TB | 180TB     | 122.4TB   | 很充足           |</p>
+Ceph EC 3+2 容量：</p>
+<table>
+<thead>
+<tr>
+<th>规划</th>
+<th>逻辑容量</th>
+<th>EC 3+2 裸容量</th>
+<th>加 Ceph 开销 15% 后建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 年</td>
+<td>75TB</td>
+<td>125TB</td>
+<td>145～150TB</td>
+</tr>
+<tr>
+<td>5 年</td>
+<td>92TB</td>
+<td>153.3TB</td>
+<td>180TB</td>
+</tr>
+</tbody>
+</table>
+<p>推荐硬盘配置：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>HDD</th>
+<th>裸容量</th>
+<th>EC 3+2 可用</th>
+<th>故障 1 台后可用</th>
+<th>是否满足 5 年 92TB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每台 10 × 4TB</td>
+<td>50 块</td>
+<td>200TB</td>
+<td>120TB</td>
+<td>81.6TB</td>
+<td>满足，但故障后偏紧</td>
+</tr>
+<tr>
+<td>每台 8 × 6TB</td>
+<td>40 块</td>
+<td>240TB</td>
+<td>144TB</td>
+<td>97.9TB</td>
+<td>满足，推荐</td>
+</tr>
+<tr>
+<td>每台 10 × 6TB</td>
+<td>50 块</td>
+<td>300TB</td>
+<td>180TB</td>
+<td>122.4TB</td>
+<td>很充足</td>
+</tr>
+</tbody>
+</table>
 <p>推荐：</p>
 <div class="highlight"><pre><span></span><code><span class="mf">5</span><span class="w"> </span><span class="n">台</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mf">2</span><span class="n">U12</span>
 <span class="n">单颗</span><span class="w"> </span><span class="n">EPYC</span><span class="w"> </span><span class="mf">96</span><span class="n">C</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">超线程</span>
@@ -423,7 +516,7 @@ Ceph EC 3+2 容量：
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 邵海杨 · 用 Pelican 构建</p>
+      <p>© 2026 海洋@悟空 · 用 Pelican 构建</p>
       <p class="footer-links">
           <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
           <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>
