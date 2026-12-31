@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh_cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 Python + curses 写了一个批量打印发票的 TUI 小工具 · 海洋@悟空的技术博客</title>
+  <meta name="description" content="最近遇到一个很实际的小麻烦：手头有一堆电子发票，有的是 PDF，有的是手机拍的图片（JPG/PNG），需要批量打印出来报销。系统里装了 CUPS，命令行 lp 当然能打，但每次都要手敲命令、选打印机、改纸张、一个个文件来，既重复又容易漏。 于是我干脆写了一个小工具：batchprinttui.py ——...">
+  <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="海洋@悟空的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
+  
+<meta name="description" content="最近遇到一个很实际的小麻烦：手头有一堆电子发票，有的是 PDF，有的是手机拍的图片（JPG/PNG），需要批量打印出来报销。系统里装了 CUPS，命令行 lp 当然能打，但每次都要手敲命令、选打印机、改纸张、一个个文件来，既重复又容易漏。 于是我干脆写了一个小工具：batchprinttui.py ——..."><meta name="keywords" content="AI"><meta name="keywords" content="算力"></head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://shaohaiyang.github.io/">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>海洋@悟空的技术博客</strong>
+<small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+          <a href="https://shaohaiyang.github.io/">首页</a>
+          <a href="https://shaohaiyang.github.io/reports.html">文章导览</a>
+          <a href="https://shaohaiyang.github.io/archives.html">文章归档</a>
+          <a href="https://shaohaiyang.github.io/tags.html">标签</a>
+          <a href="https://shaohaiyang.github.io/resume.html">个人简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+<article class="post">
+  <header class="post-header">
+    <p class="eyebrow">技术文章</p>
+    <h1>用 Python + curses 写了一个批量打印发票的 TUI 小工具</h1>
+    <div class="post-meta">
+      <time datetime="2026-12-31T15:19:52+08:00">2026-12-31</time>
+        <span>·</span><a href="https://shaohaiyang.github.io/category/ai-ji-chu-she-shi.html">AI 基础设施</a>
+        <span>·</span><span>海洋@悟空</span>
+    </div>
+  </header>
+
+
+  <div class="post-content">
+    <p>最近遇到一个很实际的小麻烦：手头有一堆电子发票，有的是 PDF，有的是手机拍的图片（JPG/PNG），需要批量打印出来报销。系统里装了 CUPS，命令行 <code>lp</code> 当然能打，但每次都要手敲命令、选打印机、改纸张、一个个文件来，既重复又容易漏。</p>
+<p>于是我干脆写了一个小工具：<strong><code>batch_print_tui.py</code></strong> —— 一个基于 Python <code>curses</code> 的终端 TUI（文本界面）批量打印程序，专门用来把一个文件夹里的 PDF/图片发票一股脑送到打印机。</p>
+<p>代码已放在 GitHub：<a href="https://github.com/shaohaiyang/easyPython/blob/master/batch_print_tui.py">https://github.com/shaohaiyang/easyPython/blob/master/batch_print_tui.py</a></p>
+<h2 id="_1">应用场景（脑补一下，其实很常见）</h2>
+<ol>
+<li><strong>财务报销打印</strong>：月底整理发票，文件夹里混着 PDF 电子发票和截图/照片，统一按 A5 或 A4 批量打印。</li>
+<li><strong>行政/前台批量出单</strong>：每天固定从某个目录取文件打印，不想反复在图形界面里点“打开-打印-确认”。</li>
+<li><strong>共享打印机环境</strong>：办公室有多台打印机（比如不同楼层的 HP LaserJet），希望快速切换目标打印机。</li>
+<li><strong>远程 SSH 场景</strong>：通过 SSH 连到一台 Linux 机器，没有图形界面，但机器连着打印机；用 TUI 比纯命令行更直观。</li>
+<li><strong>重复性打印任务</strong>：今天打完，明天还打同一台打印机。程序记住上次用的打印机，下次打开直接默认选中。</li>
+</ol>
+<p>核心诉求就一句话：<strong>少敲命令、少点鼠标、别漏文件、别选错打印机/纸张。</strong></p>
+<h2 id="idea">我的想法（Idea）</h2>
+<p>一开始想得很简单：</p>
+<ul>
+<li>默认就用我常用的那台打印机：<code>HP_LaserJet_Pro_MFP_4104_FA9053@HP24FBE3FA9053.local</code></li>
+<li>默认纸张 A5（发票打印 A5 很省纸），但要能一键切到 A4</li>
+<li>默认扫描当前目录下的所有 PDF 发票，列出来让我确认</li>
+<li>按一个键就批量打印</li>
+</ul>
+<p>做着做着，发现几个真实问题需要补齐：</p>
+<ul>
+<li>发票不只有 PDF，还有图片格式（JPG/PNG/截图等），也得支持。</li>
+<li>图片直接丢给 <code>lp</code> 在某些 CUPS/驱动链路下不稳定，最好转换成合适尺寸的 PDF 再打。</li>
+<li>机器上不止一台打印机，应该列出所有打印机让人选，而不是写死。</li>
+<li>不想引入数据库存配置；但“记住上次用的打印机”又很实用——那就用打印日志文件就够了。</li>
+<li>批量打印时，下方要能看到实时发送结果，而且日志要能滚动回看。</li>
+<li>连续提交任务时加个小间隔（比如 500ms），避免一瞬间把任务“砸”过去（虽然最终也是进 CUPS 队列）。</li>
+</ul>
+<h2 id="_2">实现过程</h2>
+<h3 id="1-python-curses">1. 技术选型：Python 标准库 <code>curses</code></h3>
+<p>目标是“开箱即用”，所以 TUI 直接用标准库 <code>curses</code>，不依赖 <code>textual/rich</code> 等第三方 UI 框架。只要系统有 Python3 和 CUPS（<code>lp/lpstat</code>），就能跑。</p>
+<p>文件扫描用 <code>pathlib.Path.rglob</code> 递归遍历当前目录（也支持按 <code>d</code> 切换目录），按文件名排序并默认全选。</p>
+<p>支持的文件类型：</p>
+<ul>
+<li>PDF：<code>.pdf</code></li>
+<li>图片：<code>.jpg/.jpeg/.png/.tif/.tiff/.bmp/.gif/.webp</code></li>
+</ul>
+<h3 id="2-cups-lp">2. 打印调用：CUPS <code>lp</code></h3>
+<p>实际打印通过 <code>subprocess</code> 调用 CUPS 命令：</p>
+<div class="highlight"><pre><span></span><code>lp<span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;&lt;打印机名&gt;&#39;</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">PageSize</span><span class="o">=</span>A5<span class="w"> </span>-o<span class="w"> </span>fit-to-page<span class="w"> </span>&lt;文件&gt;
+</code></pre></div>
+
+<p>纸张大小通过 <code>-o PageSize=A5</code> / <code>A4</code> 控制（打印机本身支持 A4/A5，从 <code>lpoptions -p &lt;printer&gt; -l</code> 确认过）。</p>
+<h3 id="3">3. 图片打印的坑与解决</h3>
+<p>第一次测试发现：PDF 正常，但图片“提交了却不出纸/不稳定”。原因和 CUPS 过滤链、图片格式处理有关，不同环境表现不一样。</p>
+<p>解决办法：<strong>图片先转成单页 PDF，再打印</strong>。</p>
+<p>实现上用 Pillow（<code>PIL</code>）：</p>
+<ul>
+<li>读取图片并处理 EXIF 方向（<code>ImageOps.exif_transpose</code>）</li>
+<li>处理透明通道（RGBA/带透明度 PNG 转白底 RGB）</li>
+<li>按所选纸张（A4/A5）生成画布，按 DPI 计算像素尺寸</li>
+<li>将图片等比缩放（<code>thumbnail</code>）并居中放置，留出边距</li>
+<li>导出为临时 PDF（<code>tempfile.mkstemp</code>），提交打印后清理临时文件</li>
+</ul>
+<p>这样图片打印的稳定性就好多了；如果转换失败，程序会提示警告并回退为直接打印原图，同时把实际 <code>lp</code> 命令显示出来方便排查。</p>
+<h3 id="4">4. 打印机列表与默认选择</h3>
+<p>打印机不再写死，而是从 CUPS 动态获取：</p>
+<ul>
+<li><code>lpstat -e</code> / <code>lpstat -a</code> 获取打印机列表</li>
+<li><code>lpstat -p</code> 获取状态（idle/disabled/processing 等）</li>
+<li><code>lpstat -d</code> 获取系统默认打印机（作为兜底参考）</li>
+</ul>
+<p>默认打印机策略（不使用数据库）：</p>
+<ul>
+<li>如果有日志文件 <code>~/.cache/batch_print_tui/print.log</code> 且非空：读取<strong>最后一条</strong>日志里的 <code>printer=...</code>，作为默认打印机（上次用的）。</li>
+<li>如果没有日志/日志为空：默认选择一个可用打印机（优先 idle），再不行就用系统默认或列表第一个。</li>
+</ul>
+<p>这样既简单又够用：日志本身就是“历史记录”，顺便承担了“记住上次选择”的功能。</p>
+<h3 id="5-500ms">5. 批量发送、滚动日志与 500ms 间隔</h3>
+<p>批量打印时，程序会逐个文件提交到打印队列，并在下方信息区实时显示：</p>
+<ul>
+<li><code>[1/N] 准备: xxx.pdf</code></li>
+<li><code>[1/N] 成功 ... request id ...</code> / <code>失败 ...</code></li>
+</ul>
+<p>下方日志区域支持滚动：</p>
+<ul>
+<li><code>[</code> 向上翻看旧日志</li>
+<li><code>]</code> 向下回到最新</li>
+</ul>
+<p>为了避免连续提交过快，每个文件提交后会 <code>sleep(0.5)</code>，也就是 <strong>500ms 间隔</strong>发送到打印队列（需求明确要求这个节奏）。</p>
+<h3 id="6-curses">6. 一个小插曲：curses 的右下角坑</h3>
+<p>开发中遇到一个报错：</p>
+<div class="highlight"><pre><span></span><code>_curses.error: addnwstr() returned ERR
+</code></pre></div>
+
+<p>原因是 <code>curses</code> 在写屏幕右下角/最后一行最后一列时容易抛错。解决方式是封装了一个 <code>_safe_addnstr()</code>：做边界裁剪，最后一行避开最右一个字符，并捕获 <code>curses.error</code>，避免界面因为一行输出而崩溃。</p>
+<h2 id="_3">最终效果</h2>
+<p>运行：</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>batch_print_tui.py
+</code></pre></div>
+
+<p>界面里能看到：</p>
+<ul>
+<li>当前打印机（可切换，显示状态）</li>
+<li>当前纸张（A5/A4）</li>
+<li>当前目录与扫描到的文件数量（PDF/图片）</li>
+<li>文件列表（默认全选，可逐个勾选）</li>
+<li>底部实时打印日志（可滚动）</li>
+</ul>
+<p>按键操作：</p>
+<ul>
+<li><code>↑/↓</code>（或 <code>j/k</code>）：移动</li>
+<li><code>空格</code>：勾选/取消</li>
+<li><code>a</code>：全选/全不选</li>
+<li><code>d</code>：切换目录</li>
+<li><code>c</code>：切换打印机</li>
+<li><code>l</code>：列出所有打印机及日志中的上次打印机</li>
+<li><code>s</code>：切换 A4/A5</li>
+<li><code>p</code>：开始批量打印</li>
+<li><code>[</code> / <code>]</code>：滚动打印信息</li>
+<li><code>r</code>：刷新</li>
+<li><code>q</code>：退出</li>
+</ul>
+<p>对我自己的场景来说，这个小工具已经够用了：打开终端进入发票目录，确认列表，按 <code>p</code>，就能把 PDF 和图片发票按 A5 批量送去打印，省了不少重复操作。</p>
+<h2 id="_4">小结</h2>
+<p>这不是一个复杂项目，但它解决的是一个很真实的“最后一公里”问题：<strong>把系统里已有的能力（CUPS + Python）用一个顺手的界面粘起来</strong>。</p>
+<p>如果你也经常在 Linux 下批量打印 PDF/图片（尤其是发票、单据），可以直接拿去改：打印机默认值、纸张、支持的后缀、日志路径、发送间隔，都在脚本顶部常量里。</p>
+<p>项目代码：<a href="https://github.com/shaohaiyang/easyPython/blob/master/batch_print_tui.py">https://github.com/shaohaiyang/easyPython/blob/master/batch_print_tui.py</a></p>
+  </div>
+
+  <footer class="post-footer">
+      <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ai.html">#AI</a><a href="https://shaohaiyang.github.io/tag/suan-li.html">#算力</a>      </div>
+    <p>
+      <a href="https://shaohaiyang.github.io/reports.html">← 返回报告导览</a>
+      <span> · </span>
+      <a href="https://shaohaiyang.github.io/">文章首页</a>
+    </p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 海洋@悟空 · 用 Pelican 构建</p>
+      <p class="footer-links">
+          <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
