@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh_cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我写了一个终端里的离线英汉词典：lex · 海洋@悟空的技术博客</title>
+  <meta name="description" content="做开发的时候，经常会在终端里碰到一些英文词：看日志里的 idempotent，看文档里的 throughput，查报错时遇到 segmentation fault，或者同事顺嘴说一句 “这个要做限流和熔断”。有些词认识但不确定准确含义，有些词见过很多次但总记不住。...">
+  <link rel="stylesheet" href="https://shaohaiyang.github.io/theme/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="海洋@悟空的技术博客 Atom" href="https://shaohaiyang.github.io/feeds/all.atom.xml">
+  
+<meta name="description" content="做开发的时候，经常会在终端里碰到一些英文词：看日志里的 idempotent，看文档里的 throughput，查报错时遇到 segmentation fault，或者同事顺嘴说一句 “这个要做限流和熔断”。有些词认识但不确定准确含义，有些词见过很多次但总记不住。..."><meta name="keywords" content="AI"><meta name="keywords" content="算力"><meta name="keywords" content="云计算"><meta name="keywords" content="基础设施"></head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://shaohaiyang.github.io/">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>海洋@悟空的技术博客</strong>
+<small>云计算 · AI 基础设施 · 具身智能 · 工程实践</small>        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+          <a href="https://shaohaiyang.github.io/">首页</a>
+          <a href="https://shaohaiyang.github.io/reports.html">文章导览</a>
+          <a href="https://shaohaiyang.github.io/archives.html">文章归档</a>
+          <a href="https://shaohaiyang.github.io/tags.html">标签</a>
+          <a href="https://shaohaiyang.github.io/resume.html">个人简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+<article class="post">
+  <header class="post-header">
+    <p class="eyebrow">技术文章</p>
+    <h1>我写了一个终端里的离线英汉词典：lex</h1>
+    <div class="post-meta">
+      <time datetime="2026-12-31T15:36:53+08:00">2026-12-31</time>
+        <span>·</span><a href="https://shaohaiyang.github.io/category/ai-ji-chu-she-shi.html">AI 基础设施</a>
+        <span>·</span><span>海洋@悟空</span>
+    </div>
+  </header>
+
+
+  <div class="post-content">
+    <p>做开发的时候，经常会在终端里碰到一些英文词：看日志里的 <code>idempotent</code>，看文档里的 <code>throughput</code>，查报错时遇到 <code>segmentation fault</code>，或者同事顺嘴说一句 “这个要做限流和熔断”。有些词认识但不确定准确含义，有些词见过很多次但总记不住。</p>
+<p>当然，打开浏览器查一下也不麻烦。但问题在于：<strong>查完就忘</strong>。下次还是要再查一遍。尤其是编程/技术场景里的词，通用词典要么没有，要么解释不贴合语境。</p>
+<p>于是我写了一个小工具：<strong><code>lex</code></strong> —— 一个跑在终端里的离线英汉查词 + 生词本工具，偏技术词汇场景。查词快、不中断工作流，查过的词自动进生词本，还能按遗忘曲线做复习。</p>
+<p>代码在 GitHub：<a href="https://github.com/shaohaiyang/lex">https://github.com/shaohaiyang/lex</a></p>
+<h2 id="_1">应用场景（脑补一下，程序员应该都懂）</h2>
+<ol>
+<li><strong>终端里看文档/日志时顺手查词</strong>：<code>man</code>、<code>git log</code>、报错堆栈、英文 README，看见不熟的词直接 <code>lex xxx</code>，不用切浏览器。</li>
+<li><strong>技术词汇积累</strong>：像 <code>concurrency</code>、<code>idempotency</code>、<code>backpressure</code>、<code>observability</code> 这种词，在技术语境里有固定味道，查一次就顺手存下来。</li>
+<li><strong>中文反查英文</strong>：写注释/文档/变量名时卡壳，想想“幂等”英文怎么说，直接 <code>lex 幂等</code> 反查。</li>
+<li><strong>碎片时间复习</strong>：通勤或摸鱼前打开 <code>lex</code> 的 TUI，刷几条生词，按“忘记/记得/轻松”打分，让它按间隔安排下次复习。</li>
+<li><strong>离线环境</strong>：服务器、内网机、火车上没网也能查（词库内置）。联网时遇到生词还能补充释义并缓存到本地。</li>
+<li><strong>SSH 远程机器</strong>：没有图形界面，TUI 比网页顺手，也比手机查词更贴合当前工作上下文。</li>
+</ol>
+<p>核心诉求还是那句话：<strong>别打断终端里的工作流，把“查词”和“记词”串起来。</strong></p>
+<h2 id="idea">我的想法（Idea）</h2>
+<p>一开始的目标很克制：</p>
+<ul>
+<li><strong>离线优先</strong>：内置词库，装上就能查，不依赖网络。</li>
+<li><strong>偏技术词汇</strong>：词库和例句尽量贴近编程/计算机场景。</li>
+<li><strong>单文件、少依赖</strong>：Python 标准库就能跑，复制一个文件到 PATH 就能用。</li>
+<li><strong>查完自动记</strong>：查词默认写入生词本（不想记就加 <code>--no-save</code>）。</li>
+<li><strong>能复习</strong>：不做复杂的背单词系统，只要一个够用的间隔复习队列。</li>
+<li><strong>有 TUI</strong>：命令行适合快速查，TUI 适合浏览生词本和复习。</li>
+</ul>
+<p>后面用着用着，又补了几个实用功能：</p>
+<ul>
+<li>中文关键词反查（写代码起名时真的有用）</li>
+<li>内置词库没命中时，可联网查词补充释义，并缓存到本地</li>
+<li>支持模糊匹配/词形匹配（拼错一点、复数/时态变化也尽量命中）</li>
+<li>导入/导出、发音（调用系统 <code>say/espeak</code> 等）</li>
+</ul>
+<h2 id="_2">实现过程</h2>
+<h3 id="1">1. 单文件分发：把词库“塞进”脚本里</h3>
+<p>这是我挺喜欢的一个设计。词库源数据放在 <code>words.tsv</code>（<code>word&lt;TAB&gt;pos&lt;TAB&gt;ipa&lt;TAB&gt;zh&lt;TAB&gt;tags&lt;TAB&gt;example</code>），但运行时不需要带着 TSV。</p>
+<p><code>build.py</code> 会把 <code>words.tsv</code> 读进来，合并重复词条，压缩成 JSON，再用 <code>zlib + base64</code> 编码，直接嵌入到 <code>lex</code> 脚本里的 <code>_DATA_B64</code> 字段：</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>build.py
+<span class="c1"># embedded 2245 words (xxx KiB payload)</span>
+</code></pre></div>
+
+<p>这样发布/安装就很简单：一个 <code>lex</code> 文件 + Python3 环境就够了。想更新词库，改 <code>words.tsv</code> 重新 build 一下即可。</p>
+<h3 id="2-">2. 查词流程：精确 -&gt; 词形 -&gt; 模糊</h3>
+<p>查词入口会先做规范化（小写、去空白等）。查找大致按这个顺序：</p>
+<ol>
+<li><strong>精确匹配</strong>：命中就直接返回。</li>
+<li><strong>短语/词形匹配</strong>：支持空格/连字符变体；对常见词形做候选还原（比如复数、时态）。</li>
+<li><strong>模糊匹配</strong>：基于编辑距离（Levenshtein）给出候选，拼写差一点也能找到。</li>
+</ol>
+<p>如果输入里有中文，则走中文反查逻辑，在释义/词条里搜索匹配。</p>
+<p>这个策略的目标不是“学术上完美”，而是<strong>终端里敲词时足够顺手</strong>。</p>
+<h3 id="3">3. 联网补词：只在需要时请求，并缓存</h3>
+<p>离线词库覆盖不了所有词（尤其是新词/冷门词）。所以当本地未命中时，<code>lex</code> 可以请求有道的公开接口补充释义。</p>
+<p>这里做了两件小事：</p>
+<ul>
+<li><strong>偏技术语境</strong>：解析结果时会优先挑选更像计算机/软件语境的释义（代码里有一组 CS 关键词做倾向判断）。</li>
+<li><strong>本地缓存</strong>：补到的结果写入 <code>~/.lex/dict.json</code>，下次离线也能查到。</li>
+</ul>
+<p>如果不想联网，<code>--offline</code> 或设置 <code>LEX_OFFLINE=1</code> 就行。</p>
+<h3 id="4">4. 生词本与间隔复习</h3>
+<p>生词本默认存在 <code>~/.lex/vocab.txt</code>（可用 <code>LEX_HOME</code> 改目录），是简单的文本格式，方便备份和同步。</p>
+<p>每条记录会带上复习信息（等级、上次复习时间、次数等）。复习间隔用了一组简单的阶梯：</p>
+<div class="highlight"><pre><span></span><code><span class="n">INTERVALS</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+</code></pre></div>
+
+<p>对应 <code>Lv0-Lv4</code> 的节奏。复习时只需要按三个键：</p>
+<ul>
+<li><code>1</code> 忘记</li>
+<li><code>2</code> 记得</li>
+<li><code>3</code> 轻松</li>
+</ul>
+<p>不追求复杂算法，够用、可解释、实现也简单。</p>
+<h3 id="5-tui-curses">5. TUI：用 curses 做三视图</h3>
+<p>TUI 也是标准库 <code>curses</code> 实现（和我前面那个批量打印工具一样，都是“能用系统自带能力就不引依赖”）。</p>
+<p>界面分三个视图：</p>
+<ul>
+<li>查词</li>
+<li>生词本</li>
+<li>复习</li>
+</ul>
+<p>常用按键：<code>Tab</code> 切换视图，<code>↑/↓</code> 选择，<code>Enter</code> 收藏/联网查询，<code>s</code> 朗读，<code>1/2/3</code> 复习评分，<code>d</code> 删除生词，<code>q</code> 退出。</p>
+<p>直接运行 <code>lex</code> 不带参数就进入 TUI；带参数就是普通命令行查词。</p>
+<h3 id="6-zig">6. 一个额外的小实验：Zig 版本</h3>
+<p>仓库里还有个 <code>src/main.zig</code>（以及构建出来的 <code>lex-zig</code>），算是实验性实现。初衷是想看看同样的思路用 Zig 写一遍会是什么体验：单二进制、启动快、分发更干脆。</p>
+<p>目前 Python 版是主力（功能完整、改起来快），Zig 版作为探索保留。</p>
+<h2 id="_3">最终效果</h2>
+<p>日常用法大概是这样：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 查词（默认记入生词本）</span>
+lex<span class="w"> </span>variable
+lex<span class="w"> </span><span class="s2">&quot;machine learning&quot;</span>
+
+<span class="c1"># 中文反查</span>
+lex<span class="w"> </span>机器人
+
+<span class="c1"># 不记入生词本 / 离线模式</span>
+lex<span class="w"> </span>--no-save<span class="w"> </span>kernel
+lex<span class="w"> </span>--offline<span class="w"> </span>kernel
+
+<span class="c1"># 生词本与复习</span>
+lex<span class="w"> </span>list
+lex<span class="w"> </span>review<span class="w"> </span><span class="m">20</span>
+
+<span class="c1"># 统计</span>
+lex<span class="w"> </span>stats
+</code></pre></div>
+
+<p>更常见的其实是：终端里遇到不会的词，随手 <code>lex xxx</code>，看一眼释义继续干活。过几天打开 <code>lex</code> 复习一下，发现“哦，这个词我上周查过”。</p>
+<h2 id="_4">小结</h2>
+<p><code>lex</code> 和我前面写的批量打印 TUI 小工具，其实思路挺像的：</p>
+<ul>
+<li>从自己真实的重复麻烦里找需求</li>
+<li>尽量用系统已有能力（终端/CUPS/Python 标准库）</li>
+<li>不做大而全，只把“最后一公里”打磨顺手</li>
+<li>能离线就离线，能单文件就单文件</li>
+</ul>
+<p>如果你也经常在终端里看英文技术内容，这个小工具也许能帮你少切几次浏览器，也顺便把那些“查过就忘”的词留下来。</p>
+<p>项目代码：<a href="https://github.com/shaohaiyang/lex">https://github.com/shaohaiyang/lex</a></p>
+  </div>
+
+  <footer class="post-footer">
+      <div class="tag-list">
+<a href="https://shaohaiyang.github.io/tag/ai.html">#AI</a><a href="https://shaohaiyang.github.io/tag/suan-li.html">#算力</a><a href="https://shaohaiyang.github.io/tag/yun-ji-suan.html">#云计算</a><a href="https://shaohaiyang.github.io/tag/ji-chu-she-shi.html">#基础设施</a>      </div>
+    <p>
+      <a href="https://shaohaiyang.github.io/reports.html">← 返回报告导览</a>
+      <span> · </span>
+      <a href="https://shaohaiyang.github.io/">文章首页</a>
+    </p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 海洋@悟空 · 用 Pelican 构建</p>
+      <p class="footer-links">
+          <a href="https://github.com/shaohaiyang" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://shaohaiyang.github.io/legacy/" target="_blank" rel="noopener">旧版简历</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

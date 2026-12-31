@@ -1,5 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 云计算</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-yun-ji-suan.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-19T10:22:24.065377+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title><link href="https://shaohaiyang.github.io/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html" rel="alternate"/><published>2026-12-04T12:00:00+08:00</published><updated>2026-12-19T10:21:59.358815+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-04:/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html</id><summary type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。 3 层 语音入口 / 桥接控制 / 机器人本体…&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;strong&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI&lt;/strong&gt;&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>海洋@悟空的技术博客 - 云计算</title><link href="https://shaohaiyang.github.io/" rel="alternate"/><link href="https://shaohaiyang.github.io/feeds/tag-yun-ji-suan.atom.xml" rel="self"/><id>https://shaohaiyang.github.io/</id><updated>2026-12-31T15:39:07.881218+08:00</updated><subtitle>云计算 · AI 基础设施 · 具身智能 · 工程实践</subtitle><entry><title>我写了一个终端里的离线英汉词典：lex</title><link href="https://shaohaiyang.github.io/articles/20261231-blog-lex.html" rel="alternate"/><published>2026-12-31T15:36:53+08:00</published><updated>2026-12-31T15:39:07.881218+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-31:/articles/20261231-blog-lex.html</id><summary type="html">&lt;p&gt;做开发的时候，经常会在终端里碰到一些英文词：看日志里的 idempotent，看文档里的 throughput，查报错时遇到 segmentation fault，或者同事顺嘴说一句 “这个要做限流和熔断”。有些词认识但不确定准确含义，有些词见过很多次但总记不住。 当然，打开浏览器查一下也不麻烦。但问题在于：查完就忘。下次还是要再查一遍。尤其是编程/技术场景…&lt;/p&gt;</summary><content type="html">&lt;p&gt;做开发的时候，经常会在终端里碰到一些英文词：看日志里的 &lt;code&gt;idempotent&lt;/code&gt;，看文档里的 &lt;code&gt;throughput&lt;/code&gt;，查报错时遇到 &lt;code&gt;segmentation fault&lt;/code&gt;，或者同事顺嘴说一句 “这个要做限流和熔断”。有些词认识但不确定准确含义，有些词见过很多次但总记不住。&lt;/p&gt;
+&lt;p&gt;当然，打开浏览器查一下也不麻烦。但问题在于：&lt;strong&gt;查完就忘&lt;/strong&gt;。下次还是要再查一遍。尤其是编程/技术场景里的词，通用词典要么没有，要么解释不贴合语境。&lt;/p&gt;
+&lt;p&gt;于是我写了一个小工具：&lt;strong&gt;&lt;code&gt;lex&lt;/code&gt;&lt;/strong&gt; —— 一个跑在终端里的离线英汉查词 + 生词本工具，偏技术词汇场景。查词快、不中断工作流，查过的词自动进生词本，还能按遗忘曲线做复习。&lt;/p&gt;
+&lt;p&gt;代码在 GitHub：&lt;a href="https://github.com/shaohaiyang/lex"&gt;https://github.com/shaohaiyang/lex&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="_1"&gt;应用场景（脑补一下，程序员应该都懂）&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;终端里看文档/日志时顺手查词&lt;/strong&gt;：&lt;code&gt;man&lt;/code&gt;、&lt;code&gt;git log&lt;/code&gt;、报错堆栈、英文 README，看见不熟的词直接 &lt;code&gt;lex xxx&lt;/code&gt;，不用切浏览器。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;技术词汇积累&lt;/strong&gt;：像 &lt;code&gt;concurrency&lt;/code&gt;、&lt;code&gt;idempotency&lt;/code&gt;、&lt;code&gt;backpressure&lt;/code&gt;、&lt;code&gt;observability&lt;/code&gt; 这种词，在技术语境里有固定味道，查一次就顺手存下来。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;中文反查英文&lt;/strong&gt;：写注释/文档/变量名时卡壳，想想“幂等”英文怎么说，直接 &lt;code&gt;lex 幂等&lt;/code&gt; 反查。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;碎片时间复习&lt;/strong&gt;：通勤或摸鱼前打开 &lt;code&gt;lex&lt;/code&gt; 的 TUI，刷几条生词，按“忘记/记得/轻松”打分，让它按间隔安排下次复习。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;离线环境&lt;/strong&gt;：服务器、内网机、火车上没网也能查（词库内置）。联网时遇到生词还能补充释义并缓存到本地。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SSH 远程机器&lt;/strong&gt;：没有图形界面，TUI 比网页顺手，也比手机查词更贴合当前工作上下文。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;核心诉求还是那句话：&lt;strong&gt;别打断终端里的工作流，把“查词”和“记词”串起来。&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id="idea"&gt;我的想法（Idea）&lt;/h2&gt;
+&lt;p&gt;一开始的目标很克制：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;离线优先&lt;/strong&gt;：内置词库，装上就能查，不依赖网络。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;偏技术词汇&lt;/strong&gt;：词库和例句尽量贴近编程/计算机场景。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;单文件、少依赖&lt;/strong&gt;：Python 标准库就能跑，复制一个文件到 PATH 就能用。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;查完自动记&lt;/strong&gt;：查词默认写入生词本（不想记就加 &lt;code&gt;--no-save&lt;/code&gt;）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;能复习&lt;/strong&gt;：不做复杂的背单词系统，只要一个够用的间隔复习队列。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;有 TUI&lt;/strong&gt;：命令行适合快速查，TUI 适合浏览生词本和复习。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;后面用着用着，又补了几个实用功能：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;中文关键词反查（写代码起名时真的有用）&lt;/li&gt;
+&lt;li&gt;内置词库没命中时，可联网查词补充释义，并缓存到本地&lt;/li&gt;
+&lt;li&gt;支持模糊匹配/词形匹配（拼错一点、复数/时态变化也尽量命中）&lt;/li&gt;
+&lt;li&gt;导入/导出、发音（调用系统 &lt;code&gt;say/espeak&lt;/code&gt; 等）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="_2"&gt;实现过程&lt;/h2&gt;
+&lt;h3 id="1"&gt;1. 单文件分发：把词库“塞进”脚本里&lt;/h3&gt;
+&lt;p&gt;这是我挺喜欢的一个设计。词库源数据放在 &lt;code&gt;words.tsv&lt;/code&gt;（&lt;code&gt;word&amp;lt;TAB&amp;gt;pos&amp;lt;TAB&amp;gt;ipa&amp;lt;TAB&amp;gt;zh&amp;lt;TAB&amp;gt;tags&amp;lt;TAB&amp;gt;example&lt;/code&gt;），但运行时不需要带着 TSV。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;build.py&lt;/code&gt; 会把 &lt;code&gt;words.tsv&lt;/code&gt; 读进来，合并重复词条，压缩成 JSON，再用 &lt;code&gt;zlib + base64&lt;/code&gt; 编码，直接嵌入到 &lt;code&gt;lex&lt;/code&gt; 脚本里的 &lt;code&gt;_DATA_B64&lt;/code&gt; 字段：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;python3&lt;span class="w"&gt; &lt;/span&gt;build.py
+&lt;span class="c1"&gt;# embedded 2245 words (xxx KiB payload)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;这样发布/安装就很简单：一个 &lt;code&gt;lex&lt;/code&gt; 文件 + Python3 环境就够了。想更新词库，改 &lt;code&gt;words.tsv&lt;/code&gt; 重新 build 一下即可。&lt;/p&gt;
+&lt;h3 id="2-"&gt;2. 查词流程：精确 -&amp;gt; 词形 -&amp;gt; 模糊&lt;/h3&gt;
+&lt;p&gt;查词入口会先做规范化（小写、去空白等）。查找大致按这个顺序：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;精确匹配&lt;/strong&gt;：命中就直接返回。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;短语/词形匹配&lt;/strong&gt;：支持空格/连字符变体；对常见词形做候选还原（比如复数、时态）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;模糊匹配&lt;/strong&gt;：基于编辑距离（Levenshtein）给出候选，拼写差一点也能找到。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;如果输入里有中文，则走中文反查逻辑，在释义/词条里搜索匹配。&lt;/p&gt;
+&lt;p&gt;这个策略的目标不是“学术上完美”，而是&lt;strong&gt;终端里敲词时足够顺手&lt;/strong&gt;。&lt;/p&gt;
+&lt;h3 id="3"&gt;3. 联网补词：只在需要时请求，并缓存&lt;/h3&gt;
+&lt;p&gt;离线词库覆盖不了所有词（尤其是新词/冷门词）。所以当本地未命中时，&lt;code&gt;lex&lt;/code&gt; 可以请求有道的公开接口补充释义。&lt;/p&gt;
+&lt;p&gt;这里做了两件小事：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;偏技术语境&lt;/strong&gt;：解析结果时会优先挑选更像计算机/软件语境的释义（代码里有一组 CS 关键词做倾向判断）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;本地缓存&lt;/strong&gt;：补到的结果写入 &lt;code&gt;~/.lex/dict.json&lt;/code&gt;，下次离线也能查到。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;如果不想联网，&lt;code&gt;--offline&lt;/code&gt; 或设置 &lt;code&gt;LEX_OFFLINE=1&lt;/code&gt; 就行。&lt;/p&gt;
+&lt;h3 id="4"&gt;4. 生词本与间隔复习&lt;/h3&gt;
+&lt;p&gt;生词本默认存在 &lt;code&gt;~/.lex/vocab.txt&lt;/code&gt;（可用 &lt;code&gt;LEX_HOME&lt;/code&gt; 改目录），是简单的文本格式，方便备份和同步。&lt;/p&gt;
+&lt;p&gt;每条记录会带上复习信息（等级、上次复习时间、次数等）。复习间隔用了一组简单的阶梯：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;INTERVALS&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;7&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;15&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;30&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;对应 &lt;code&gt;Lv0-Lv4&lt;/code&gt; 的节奏。复习时只需要按三个键：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;1&lt;/code&gt; 忘记&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;2&lt;/code&gt; 记得&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;3&lt;/code&gt; 轻松&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;不追求复杂算法，够用、可解释、实现也简单。&lt;/p&gt;
+&lt;h3 id="5-tui-curses"&gt;5. TUI：用 curses 做三视图&lt;/h3&gt;
+&lt;p&gt;TUI 也是标准库 &lt;code&gt;curses&lt;/code&gt; 实现（和我前面那个批量打印工具一样，都是“能用系统自带能力就不引依赖”）。&lt;/p&gt;
+&lt;p&gt;界面分三个视图：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;查词&lt;/li&gt;
+&lt;li&gt;生词本&lt;/li&gt;
+&lt;li&gt;复习&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;常用按键：&lt;code&gt;Tab&lt;/code&gt; 切换视图，&lt;code&gt;↑/↓&lt;/code&gt; 选择，&lt;code&gt;Enter&lt;/code&gt; 收藏/联网查询，&lt;code&gt;s&lt;/code&gt; 朗读，&lt;code&gt;1/2/3&lt;/code&gt; 复习评分，&lt;code&gt;d&lt;/code&gt; 删除生词，&lt;code&gt;q&lt;/code&gt; 退出。&lt;/p&gt;
+&lt;p&gt;直接运行 &lt;code&gt;lex&lt;/code&gt; 不带参数就进入 TUI；带参数就是普通命令行查词。&lt;/p&gt;
+&lt;h3 id="6-zig"&gt;6. 一个额外的小实验：Zig 版本&lt;/h3&gt;
+&lt;p&gt;仓库里还有个 &lt;code&gt;src/main.zig&lt;/code&gt;（以及构建出来的 &lt;code&gt;lex-zig&lt;/code&gt;），算是实验性实现。初衷是想看看同样的思路用 Zig 写一遍会是什么体验：单二进制、启动快、分发更干脆。&lt;/p&gt;
+&lt;p&gt;目前 Python 版是主力（功能完整、改起来快），Zig 版作为探索保留。&lt;/p&gt;
+&lt;h2 id="_3"&gt;最终效果&lt;/h2&gt;
+&lt;p&gt;日常用法大概是这样：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# 查词（默认记入生词本）&lt;/span&gt;
+lex&lt;span class="w"&gt; &lt;/span&gt;variable
+lex&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;machine learning&amp;quot;&lt;/span&gt;
+
+&lt;span class="c1"&gt;# 中文反查&lt;/span&gt;
+lex&lt;span class="w"&gt; &lt;/span&gt;机器人
+
+&lt;span class="c1"&gt;# 不记入生词本 / 离线模式&lt;/span&gt;
+lex&lt;span class="w"&gt; &lt;/span&gt;--no-save&lt;span class="w"&gt; &lt;/span&gt;kernel
+lex&lt;span class="w"&gt; &lt;/span&gt;--offline&lt;span class="w"&gt; &lt;/span&gt;kernel
+
+&lt;span class="c1"&gt;# 生词本与复习&lt;/span&gt;
+lex&lt;span class="w"&gt; &lt;/span&gt;list
+lex&lt;span class="w"&gt; &lt;/span&gt;review&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;20&lt;/span&gt;
+
+&lt;span class="c1"&gt;# 统计&lt;/span&gt;
+lex&lt;span class="w"&gt; &lt;/span&gt;stats
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;更常见的其实是：终端里遇到不会的词，随手 &lt;code&gt;lex xxx&lt;/code&gt;，看一眼释义继续干活。过几天打开 &lt;code&gt;lex&lt;/code&gt; 复习一下，发现“哦，这个词我上周查过”。&lt;/p&gt;
+&lt;h2 id="_4"&gt;小结&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;lex&lt;/code&gt; 和我前面写的批量打印 TUI 小工具，其实思路挺像的：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;从自己真实的重复麻烦里找需求&lt;/li&gt;
+&lt;li&gt;尽量用系统已有能力（终端/CUPS/Python 标准库）&lt;/li&gt;
+&lt;li&gt;不做大而全，只把“最后一公里”打磨顺手&lt;/li&gt;
+&lt;li&gt;能离线就离线，能单文件就单文件&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;如果你也经常在终端里看英文技术内容，这个小工具也许能帮你少切几次浏览器，也顺便把那些“查过就忘”的词留下来。&lt;/p&gt;
+&lt;p&gt;项目代码：&lt;a href="https://github.com/shaohaiyang/lex"&gt;https://github.com/shaohaiyang/lex&lt;/a&gt;&lt;/p&gt;</content><category term="AI 基础设施"/><category term="AI"/><category term="算力"/><category term="云计算"/><category term="基础设施"/></entry><entry><title>Go2 Air + ESP32 小智｜语音控制架构与网络拓扑</title><link href="https://shaohaiyang.github.io/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html" rel="alternate"/><published>2026-12-04T12:00:00+08:00</published><updated>2026-12-19T10:21:59.358815+08:00</updated><author><name>海洋@悟空</name></author><id>tag:shaohaiyang.github.io,2026-12-04:/articles/20261204-go2-air-esp32-xiao-zhi-yu-yin-kong-zhi-jia-gou.html</id><summary type="html">&lt;p&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI Go2 Air 语音控制 架构与网络拓扑 不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 unitreewebrtcconnect，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。 3 层 语音入口 / 桥接控制 / 机器人本体…&lt;/p&gt;</summary><content type="html">&lt;p&gt;&lt;strong&gt;UNITREE GO2 AIR × ESP32-S3 × XIAOZHI AI&lt;/strong&gt;&lt;/p&gt;
 &lt;h1 id="go2-air"&gt;Go2 Air 语音控制&lt;/h1&gt;
 &lt;p&gt;架构与网络拓扑&lt;/p&gt;
 &lt;p&gt;不拆机、不刷机、不改线束：外挂 ESP32 小智语音终端，通过一台桥接主机运行 &lt;code&gt;unitree_webrtc_connect&lt;/code&gt;，把自然语言意图转换成 Go2 Air 的 WebRTC 控制指令。&lt;/p&gt;
